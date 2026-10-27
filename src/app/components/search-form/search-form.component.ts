@@ -1,71 +1,74 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  output,
-  signal,
-} from '@angular/core';
-import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Lote, lotesFicticios } from '../../data/lotes-ficticios';
-import { MapComponent } from '../map/map.component';
-
-export interface BusquedaCatastro {
-  readonly codigoCatastral: string;
-  readonly direccion: string;
-}
-
-function normalizar(texto: string): string {
-  return texto
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[\s-]/g, '');
-}
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
+import type { CatastroSearchResult } from '../../data/catastro.types';
+import { CatastroDataService } from '../../services/catastro-data.service';
 
 @Component({
   selector: 'app-search-form',
-  imports: [ReactiveFormsModule, MapComponent],
+  imports: [ReactiveFormsModule],
   templateUrl: './search-form.component.html',
   styleUrl: './search-form.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchFormComponent {
   private readonly fb = inject(NonNullableFormBuilder);
-
-  readonly search = output<BusquedaCatastro>();
-
-  readonly showMap = signal(false);
-  readonly loteEncontrado = signal<Lote | null>(null);
-  readonly coordsLote = computed(() => this.loteEncontrado()?.coords ?? null);
+  private readonly dataService = inject(CatastroDataService);
 
   readonly form = this.fb.group({
-    codigoCatastral: ['', [Validators.required]],
-    direccion: ['', [Validators.required]],
+    codigoCatastral: [''],
+    direccion: [''],
   });
 
+  readonly searching = signal(false);
+  readonly searchError = signal<string | null>(null);
+  readonly resultados = signal<readonly CatastroSearchResult[]>([]);
+  readonly busquedaRealizada = signal(false);
+  readonly busquedaVacia = signal(false);
+
   onSubmit(): void {
-    if (this.form.invalid) {
+    const { codigoCatastral, direccion } = this.form.getRawValue();
+
+    if (codigoCatastral.trim().length === 0 && direccion.trim().length === 0) {
+      this.busquedaVacia.set(true);
       this.form.markAllAsTouched();
       return;
     }
 
-    const valores = this.form.getRawValue();
-    this.loteEncontrado.set(this.buscarLote(valores.codigoCatastral, valores.direccion));
-    this.showMap.set(true);
-    this.search.emit(valores);
+    this.busquedaVacia.set(false);
+    this.busquedaRealizada.set(true);
+    this.searching.set(true);
+    this.searchError.set(null);
+    this.resultados.set([]);
+
+    void this.dataService
+      .search(codigoCatastral, direccion)
+      .then((resultados) => {
+        this.resultados.set(resultados);
+      })
+      .catch((error: unknown) => {
+        this.searchError.set(
+          error instanceof Error ? error.message : 'No se pudo realizar la búsqueda.',
+        );
+      })
+      .finally(() => {
+        this.searching.set(false);
+      });
   }
 
-  private buscarLote(codigoCatastral: string, direccion: string): Lote | null {
-    const codigo = normalizar(codigoCatastral);
-    const direccionBuscada = normalizar(direccion);
+  seleccionar(resultado: CatastroSearchResult): void {
+    void this.dataService.selectSearchResult(resultado).catch((error: unknown) => {
+      this.searchError.set(
+        error instanceof Error ? error.message : 'No se pudo abrir la entidad seleccionada.',
+      );
+    });
+  }
 
-    return (
-      lotesFicticios.find(
-        (lote) =>
-          normalizar(lote.id) === codigo ||
-          (direccionBuscada.length > 0 && normalizar(lote.direccion).includes(direccionBuscada)),
-      ) ?? null
-    );
+  limpiar(): void {
+    this.form.reset();
+    this.resultados.set([]);
+    this.busquedaRealizada.set(false);
+    this.busquedaVacia.set(false);
+    this.searchError.set(null);
+    this.dataService.clearSelection();
   }
 }

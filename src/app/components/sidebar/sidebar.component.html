@@ -1,18 +1,128 @@
-<aside class="flex min-h-screen w-64 flex-col gap-2 bg-gray-900 p-4 text-white">
-  <h2 class="mb-4 text-sm font-semibold tracking-wide text-gray-400 uppercase">Capas del mapa</h2>
+<aside
+  class="flex h-screen w-72 shrink-0 flex-col gap-3 overflow-hidden bg-gray-900 p-4 text-white"
+>
+  <div>
+    <h2 class="text-sm font-semibold tracking-wide text-gray-400 uppercase">Capas del plano</h2>
+    <p class="mt-1 text-xs text-gray-400">
+      {{ totalVisible() }} de {{ manifest()?.layers?.length ?? 0 }} capas activas
+    </p>
+  </div>
 
-  @for (capa of capas; track capa.id) {
+  <input
+    type="search"
+    [value]="query()"
+    (input)="setQuery($event)"
+    placeholder="Filtrar capas..."
+    class="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder:text-gray-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/40 focus:outline-none"
+  />
+
+  <div class="grid grid-cols-2 gap-2">
     <button
       type="button"
-      (click)="selectLayer(capa.id)"
-      class="w-full rounded-lg px-4 py-2 text-left text-sm transition-colors"
-      [class]="
-        mapLayerService.activeLayer() === capa.id
-          ? 'bg-blue-600 hover:bg-blue-700'
-          : 'hover:bg-gray-700'
-      "
+      (click)="activateCatastro()"
+      class="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium transition-colors hover:bg-blue-700"
     >
-      {{ capa.label }}
+      Catastro
     </button>
-  }
+    <button
+      type="button"
+      (click)="clearLayers()"
+      class="rounded-lg bg-gray-700 px-3 py-1.5 text-xs font-medium transition-colors hover:bg-gray-600"
+    >
+      Limpiar
+    </button>
+  </div>
+
+  <label class="flex items-start gap-2 rounded-lg bg-gray-800 p-2.5 text-xs text-gray-200">
+    <input
+      type="checkbox"
+      class="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-500 bg-gray-700 accent-amber-500"
+      [checked]="mapLayerService.includeLocal()"
+      (change)="toggleLocal($event)"
+    />
+    <span>
+      Incluir copias locales
+      <span class="mt-0.5 block text-[10px] leading-snug text-gray-400">
+        Añade las copias dibujadas fuera de la zona georreferenciada. Puede ser pesado.
+      </span>
+    </span>
+  </label>
+
+  <div class="min-h-0 flex-1 overflow-y-auto pr-1">
+    @if (loading()) {
+      <p class="rounded-lg bg-gray-800 p-3 text-xs text-gray-300">Cargando capas...</p>
+    } @else if (error()) {
+      <p class="rounded-lg bg-red-950 p-3 text-xs text-red-200">{{ error() }}</p>
+    } @else if (grupos().length === 0) {
+      <p class="rounded-lg bg-gray-800 p-3 text-xs text-gray-300">No hay capas que coincidan.</p>
+    } @else {
+      <div class="flex flex-col gap-3">
+        @for (grupo of grupos(); track grupo.categoria) {
+          <section>
+            <button
+              type="button"
+              (click)="toggleGroup(grupo.categoria)"
+              class="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs font-semibold tracking-wide text-gray-300 uppercase transition-colors hover:bg-gray-800"
+            >
+              <span class="flex items-center gap-2">
+                <span
+                  class="h-2 w-2 rounded-full"
+                  [style.background-color]="colorFor(grupo.categoria)"
+                ></span>
+                {{ grupo.categoria }}
+              </span>
+              <span class="text-[10px] text-gray-500">{{ grupo.capas.length }}</span>
+            </button>
+
+            @if (!isCollapsed(grupo.categoria)) {
+              <div class="mt-1 flex flex-col gap-0.5">
+                @for (capa of grupo.capas; track capa.id) {
+                  <label
+                    class="flex cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 transition-colors hover:bg-gray-800"
+                  >
+                    <input
+                      type="checkbox"
+                      class="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-500 bg-gray-700 accent-blue-600"
+                      [checked]="isVisible(capa.id)"
+                      (change)="toggle(capa.id)"
+                    />
+                    <span class="min-w-0 flex-1">
+                      <span class="block truncate text-xs text-gray-100" [title]="capa.name">
+                        {{ capa.name }}
+                      </span>
+                      <span class="mt-0.5 block text-[10px] text-gray-400">
+                        @if (capa.geoCount > 0) {
+                          {{ capa.geoCount }} en mapa
+                        } @else {
+                          Solo detalle local
+                        }
+                        @if (capa.localCount > 0 && capa.geoCount > 0) {
+                          · {{ capa.localCount }} locales
+                        }
+                      </span>
+                    </span>
+                    @if (capa.geoCount === 0) {
+                      <span
+                        class="mt-0.5 rounded bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-medium text-amber-300"
+                        title="Esta capa usa coordenadas locales y no está georreferenciada"
+                      >
+                        local
+                      </span>
+                    }
+                  </label>
+                }
+              </div>
+            }
+          </section>
+        }
+      </div>
+    }
+  </div>
+
+  <p class="border-t border-gray-800 pt-3 text-[10px] leading-relaxed text-gray-500">
+    Fuente: plano catastral de Pocoata · {{ manifest()?.crs ?? 'EPSG:32719' }}.
+    <br />
+    Las capas marcadas como <span class="text-amber-300">local</span> se dibujan en su sistema de
+    coordenadas interno, sin georreferenciar.
+  </p>
 </aside>

@@ -1,82 +1,102 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { BusquedaCatastro, SearchFormComponent } from './search-form.component';
+import { signal } from '@angular/core';
+import type { CatastroLayer, CatastroSearchResult } from '../../data/catastro.types';
+import { CatastroDataService } from '../../services/catastro-data.service';
+import { SearchFormComponent } from './search-form.component';
+
+const layer: CatastroLayer = {
+  index: 1,
+  id: 'layer-1-5-predios',
+  name: '5_PREDIOS',
+  label: '5_PREDIOS',
+  category: 'Catastro',
+  file: 'layers/layer-1-5-predios.geojson',
+  count: 10,
+  geoCount: 8,
+  localCount: 2,
+  types: ['Polygon'],
+};
+
+const result: CatastroSearchResult = {
+  handle: '256FF7',
+  layerIndex: 1,
+  layer,
+  label: 'Predio 12',
+  searchText: 'predio 12 5_predios 256ff7',
+  lat: -18.7,
+  lng: -66.16,
+  geo: true,
+  geometryType: 'Polygon',
+  score: 120,
+};
 
 describe('SearchFormComponent', () => {
   let component: SearchFormComponent;
   let fixture: ComponentFixture<SearchFormComponent>;
+  let searchMock: ReturnType<typeof vi.fn>;
+  let selectMock: ReturnType<typeof vi.fn>;
 
   beforeEach(async () => {
+    searchMock = vi.fn().mockResolvedValue([result]);
+    selectMock = vi.fn().mockResolvedValue(undefined);
+
     await TestBed.configureTestingModule({
       imports: [SearchFormComponent],
+      providers: [
+        {
+          provide: CatastroDataService,
+          useValue: {
+            search: searchMock,
+            selectSearchResult: selectMock,
+            clearSelection: vi.fn(),
+            manifest: signal(null).asReadonly(),
+          },
+        },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(SearchFormComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-  it('no muestra el mapa ni emite búsqueda si los campos están vacíos', () => {
-    let busqueda: BusquedaCatastro | undefined;
-    component.search.subscribe((valor) => (busqueda = valor));
-
+  it('no busca si los dos campos están vacíos', async () => {
     component.onSubmit();
+    await fixture.whenStable();
 
-    expect(component.showMap()).toBe(false);
-    expect(busqueda).toBeUndefined();
+    expect(component.busquedaVacia()).toBe(true);
+    expect(searchMock).not.toHaveBeenCalled();
   });
 
-  it('muestra el mapa y emite los valores con un formulario válido', () => {
-    let busqueda: BusquedaCatastro | undefined;
-    component.search.subscribe((valor) => (busqueda = valor));
-
-    component.form.setValue({
-      codigoCatastral: '9872023VH5797S0001WX',
-      direccion: 'Calle Mayor 1, Madrid',
-    });
+  it('busca con el código y expone los resultados', async () => {
+    component.form.setValue({ codigoCatastral: '256FF7', direccion: '' });
     component.onSubmit();
+    await fixture.whenStable();
+    await Promise.resolve();
 
-    expect(component.showMap()).toBe(true);
-    expect(busqueda).toEqual({
-      codigoCatastral: '9872023VH5797S0001WX',
-      direccion: 'Calle Mayor 1, Madrid',
-    });
+    expect(searchMock).toHaveBeenCalledWith('256FF7', '');
+    expect(component.resultados()).toEqual([result]);
+    expect(component.busquedaRealizada()).toBe(true);
   });
 
-  it('encuentra un lote ficticio por código catastral y expone sus coordenadas', () => {
-    component.form.setValue({
-      codigoCatastral: '5-6-7',
-      direccion: 'Av. Mariscal Santa Cruz #1230',
-    });
-    component.onSubmit();
+  it('selecciona un resultado y delega en el servicio', async () => {
+    component.seleccionar(result);
+    await fixture.whenStable();
 
-    expect(component.loteEncontrado()?.id).toBe('5-6-7');
-    expect(component.loteEncontrado()?.propietario).toBe('Juan Carlos Mamani');
-    expect(component.coordsLote()).toEqual([-16.4897, -68.1193]);
+    expect(selectMock).toHaveBeenCalledWith(result);
   });
 
-  it('encuentra un lote por dirección aunque el código no coincida', () => {
-    component.form.setValue({
-      codigoCatastral: '0000',
-      direccion: 'calle mercado esq. socabaya',
-    });
-    component.onSubmit();
+  it('limpiar() borra el estado de búsqueda', () => {
+    component.resultados.set([result]);
+    component.busquedaRealizada.set(true);
+    component.limpiar();
 
-    expect(component.loteEncontrado()?.id).toBe('5-6-8');
-  });
-
-  it('deja el lote en null si no hay coincidencias', () => {
-    component.form.setValue({
-      codigoCatastral: '999-9-9',
-      direccion: 'Dirección inexistente',
-    });
-    component.onSubmit();
-
-    expect(component.showMap()).toBe(true);
-    expect(component.loteEncontrado()).toBeNull();
-    expect(component.coordsLote()).toBeNull();
+    expect(component.resultados()).toEqual([]);
+    expect(component.busquedaRealizada()).toBe(false);
   });
 });

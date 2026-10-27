@@ -1,0 +1,138 @@
+<aside
+  class="flex h-full min-h-[420px] flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md"
+>
+  <header class="flex items-start justify-between gap-3 border-b border-gray-100 px-4 py-3">
+    <div>
+      <h3 class="text-sm font-semibold text-gray-800">Detalle de entidad</h3>
+      <p class="mt-0.5 text-xs text-gray-500">Todos los atributos originales del DWG</p>
+    </div>
+    @if (selected()) {
+      <button
+        type="button"
+        (click)="cerrar()"
+        class="rounded-lg px-2 py-1 text-lg leading-none text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700"
+        aria-label="Cerrar detalle"
+      >
+        ×
+      </button>
+    }
+  </header>
+
+  <div class="min-h-0 flex-1 overflow-y-auto p-4">
+    @if (selected(); as sel) {
+      <div class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span
+            class="rounded-full px-2 py-0.5 text-[10px] font-semibold text-white"
+            [style.background-color]="colorFor(sel.layer.category)"
+          >
+            {{ sel.layer.category }}
+          </span>
+          <span class="text-xs font-medium text-gray-700">{{ sel.layer.name }}</span>
+          @if (esLocal()) {
+            <span class="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-medium text-amber-700">
+              coordenada local
+            </span>
+          }
+        </div>
+
+        <dl class="grid grid-cols-2 gap-3 text-xs">
+          <div>
+            <dt class="font-medium text-gray-500">Handle</dt>
+            <dd class="break-all font-mono text-gray-800">
+              {{ sel.feature.properties['EntityHandle'] ?? sel.feature.properties['_id'] ?? '—' }}
+            </dd>
+          </div>
+          <div>
+            <dt class="font-medium text-gray-500">Tipo</dt>
+            <dd class="text-gray-800">{{ sel.feature.geometry?.type ?? 'Sin geometría' }}</dd>
+          </div>
+          <div class="col-span-2">
+            <dt class="font-medium text-gray-500">Centro WGS84</dt>
+            <dd class="font-mono text-gray-800">
+              @if (centro(); as c) {
+                {{ c[0] | number: '1.7-7' }}, {{ c[1] | number: '1.7-7' }}
+              } @else {
+                —
+              }
+            </dd>
+          </div>
+        </dl>
+
+        @if (esLocalEnCapaMixta()) {
+          <p class="rounded-lg bg-amber-50 p-3 text-xs text-amber-800">
+            Esta entidad pertenece a una copia local de la capa y no se dibuja sobre el mapa
+            georreferenciado. Sus atributos y geometría local se conservan aquí.
+          </p>
+        }
+
+        @if (textoLimpio()) {
+          <section>
+            <h4 class="mb-1 text-xs font-semibold tracking-wide text-gray-500 uppercase">
+              Texto de la entidad
+            </h4>
+            <p class="rounded-lg bg-gray-50 p-3 text-xs text-gray-800">{{ textoLimpio() }}</p>
+            @if (textoOriginal() !== textoLimpio()) {
+              <details class="mt-2">
+                <summary class="cursor-pointer text-[11px] text-gray-500">Texto original</summary>
+                <pre
+                  class="mt-1 overflow-x-auto rounded-lg bg-gray-900 p-3 text-[10px] text-gray-100"
+                  >{{ textoOriginal() }}</pre>
+              </details>
+            }
+          </section>
+        }
+
+        <section>
+          <h4 class="mb-1 text-xs font-semibold tracking-wide text-gray-500 uppercase">
+            Atributos ({{ propiedades().length }})
+          </h4>
+          <div class="overflow-hidden rounded-lg border border-gray-200">
+            <table class="w-full table-fixed text-left text-xs">
+              <tbody>
+                @for (propiedad of propiedades(); track propiedad.key) {
+                  <tr class="border-b border-gray-100 last:border-b-0">
+                    <th
+                      class="w-2/5 break-all bg-gray-50 px-3 py-2 align-top font-medium text-gray-600"
+                    >
+                      {{ propiedad.key }}
+                    </th>
+                    <td class="break-words px-3 py-2 align-top text-gray-800">
+                      {{ propiedad.value }}
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <details>
+          <summary class="cursor-pointer text-[11px] font-medium text-gray-500">
+            Geometría GeoJSON
+          </summary>
+          <pre
+            class="mt-2 max-h-64 overflow-auto rounded-lg bg-gray-900 p-3 text-[10px] text-gray-100"
+            >{{ geometryJson() }}</pre>
+        </details>
+
+        <details>
+          <summary class="cursor-pointer text-[11px] font-medium text-gray-500">
+            Entidad completa (JSON)
+          </summary>
+          <pre
+            class="mt-2 max-h-64 overflow-auto rounded-lg bg-gray-900 p-3 text-[10px] text-gray-100"
+            >{{ entityJson() }}</pre>
+        </details>
+      </div>
+    } @else {
+      <div class="flex h-full flex-col items-center justify-center gap-2 py-10 text-center">
+        <p class="text-sm font-medium text-gray-700">Ninguna entidad seleccionada</p>
+        <p class="max-w-xs text-xs leading-relaxed text-gray-500">
+          Haz clic sobre una entidad del mapa o usa el buscador para ver todos sus atributos y su
+          geometría original.
+        </p>
+      </div>
+    }
+  </div>
+</aside>

@@ -6,11 +6,14 @@
   <div class="flex h-screen overflow-hidden">
     <app-sidebar />
 
-    <div class="relative flex h-full flex-1 flex-col overflow-y-auto bg-gray-100">
+    <div class="relative flex h-full flex-1 flex-col overflow-hidden bg-gray-100">
       <header class="z-10 flex items-center justify-between bg-white p-4 shadow-sm">
-        <span class="text-lg font-bold text-gray-700">
-          SIT - Sistema de Información Territorial
-        </span>
+        <div>
+          <span class="text-lg font-bold text-gray-700">
+            SIT - Sistema de Información Territorial
+          </span>
+          <p class="text-xs text-gray-500">Plano catastral de Pocoata · WGS 84 / UTM 19S</p>
+        </div>
         <button
           (click)="authService.logout()"
           class="rounded-lg bg-red-500 px-4 py-1.5 text-sm text-white transition-colors hover:bg-red-600"
@@ -19,10 +22,22 @@
         </button>
       </header>
 
-      <main class="mx-auto w-full max-w-6xl p-6">
-        <app-search-form />
+      <main class="min-h-0 flex-1 overflow-y-auto p-4 lg:p-6">
+        <div class="mx-auto flex w-full max-w-[1600px] flex-col gap-4">
+          <section class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+            <app-search-form />
+          </section>
+
+          <div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
+            <div
+              class="min-h-[420px] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md"
+            >
+              <app-map class="block h-[62vh] min-h-[420px] w-full" />
+            </div>
+            <app-feature-details class="block" />
+          </div>
+        </div>
       </main>
     </div>
   </div>
 }
-
