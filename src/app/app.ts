@@ -1,12 +1,15 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { AuthComponent } from './components/auth/auth.component';
+import { SearchFormComponent } from './components/search-form/search-form.component';
+import { SidebarComponent } from './components/sidebar/sidebar.component';
+import { AuthService } from './services/auth.service';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [AuthComponent, SearchFormComponent, SidebarComponent],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('mi-clon-catastro');
+  protected readonly authService = inject(AuthService);
 }
