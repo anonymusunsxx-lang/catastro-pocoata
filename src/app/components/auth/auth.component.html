@@ -1,13 +1,16 @@
-<section class="w-full max-w-md rounded-xl bg-white p-8 shadow-md">
+
+<section
+  class="w-full max-w-md rounded-xl bg-linear-to-br from-green-300 to-yellow-500 p-8 shadow-xl ring-1"
+>
     <header class="mb-6 text-center">
       <h1 class="text-2xl font-semibold text-gray-900">Iniciar sesión</h1>
       <p class="mt-1 text-sm text-gray-500">Accede con tu cuenta para continuar.</p>
     </header>
-
+    
     <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="flex flex-col gap-4">
       <div class="flex flex-col">
         <label for="usuario" class="mb-1 text-sm font-medium text-gray-700">
-          Usuario / Correo Electrónico
+          Usuario
         </label>
         <input
           id="usuario"
