@@ -1,1 +1,38 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"2C904F","properties":{"SubClasses":"AcDbEntity : AcDbMText","Layer":"NUEVOS","Color":30,"Text":"\\pxqr;{\\fBauhaus 93|b0|i0|c0|p82;MANZANOS PROPUESTOS}","EntityHandle":"2C904F","_geo":true,"_id":"2C904F"},"geometry":{"type":"Point","coordinates":[-66.1485876,-18.6944809]}},{"type":"Feature","id":"2C9051","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"NUEVOS","Color":30,"EntityHandle":"2C9051","_geo":true,"_id":"2C9051"},"geometry":{"type":"LineString","coordinates":[[-66.1503337,-18.6944085],[-66.148283,-18.6943773]]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "2C904F",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbMText",
+        "Layer": "NUEVOS",
+        "Color": 30,
+        "Text": "\\pxqr;{\\fBauhaus 93|b0|i0|c0|p82;MANZANOS PROPUESTOS}",
+        "EntityHandle": "2C904F",
+        "_geo": true,
+        "_id": "2C904F"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1485876, -18.6944809] }
+    },
+    {
+      "type": "Feature",
+      "id": "2C9051",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "NUEVOS",
+        "Color": 30,
+        "EntityHandle": "2C9051",
+        "_geo": true,
+        "_id": "2C9051"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1503337, -18.6944085],
+          [-66.148283, -18.6943773]
+        ]
+      }
+    }
+  ]
+}

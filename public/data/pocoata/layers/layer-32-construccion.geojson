@@ -1,1 +1,727 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"292B32","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B32","_geo":false,"_id":"292B32"},"geometry":{"type":"Polygon","coordinates":[[[-159.1246296,-85.5337578],[-159.1246663,-85.5337619],[-159.1248572,-85.5337516],[-159.1248205,-85.5337475],[-159.1246296,-85.5337578]]]}},{"type":"Feature","id":"292B33","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B33","_geo":false,"_id":"292B33"},"geometry":{"type":"Polygon","coordinates":[[[-159.1253298,-85.5337192],[-159.1253665,-85.5337233],[-159.1255573,-85.533713],[-159.1255206,-85.5337089],[-159.1253298,-85.5337192]]]}},{"type":"Feature","id":"292B34","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B34","_geo":false,"_id":"292B34"},"geometry":{"type":"Polygon","coordinates":[[[-159.1278987,-85.5335795],[-159.1279354,-85.5335836],[-159.1281262,-85.5335732],[-159.1280895,-85.5335691],[-159.1278987,-85.5335795]]]}},{"type":"Feature","id":"292B35","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B35","_geo":false,"_id":"292B35"},"geometry":{"type":"Polygon","coordinates":[[[-159.1270096,-85.5336287],[-159.1270463,-85.5336328],[-159.1272371,-85.5336225],[-159.1272004,-85.5336184],[-159.1270096,-85.5336287]]]}},{"type":"Feature","id":"292B36","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B36","_geo":false,"_id":"292B36"},"geometry":{"type":"Polygon","coordinates":[[[-159.127388,-85.5341975],[-159.1274247,-85.5342016],[-159.1276155,-85.5341913],[-159.1275788,-85.5341872],[-159.127388,-85.5341975]]]}},{"type":"Feature","id":"292B37","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B37","_geo":false,"_id":"292B37"},"geometry":{"type":"Polygon","coordinates":[[[-159.1282626,-85.5341534],[-159.1282993,-85.5341575],[-159.1284901,-85.5341471],[-159.1284534,-85.534143],[-159.1282626,-85.5341534]]]}},{"type":"Feature","id":"292B38","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B38","_geo":false,"_id":"292B38"},"geometry":{"type":"Polygon","coordinates":[[[-159.129934,-85.5340693],[-159.1299707,-85.5340734],[-159.1301616,-85.5340631],[-159.1301249,-85.534059],[-159.129934,-85.5340693]]]}},{"type":"Feature","id":"292B39","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B39","_geo":false,"_id":"292B39"},"geometry":{"type":"Polygon","coordinates":[[[-159.1306803,-85.5340314],[-159.130717,-85.5340355],[-159.1309079,-85.5340251],[-159.1308712,-85.534021],[-159.1306803,-85.5340314]]]}},{"type":"Feature","id":"292B3A","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B3A","_geo":false,"_id":"292B3A"},"geometry":{"type":"Polygon","coordinates":[[[-159.1271418,-85.5338663],[-159.1271939,-85.5338692],[-159.1273298,-85.5338545],[-159.1272777,-85.5338515],[-159.1271418,-85.5338663]]]}},{"type":"Feature","id":"292B3B","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B3B","_geo":false,"_id":"292B3B"},"geometry":{"type":"Polygon","coordinates":[[[-159.1270517,-85.5339096],[-159.1271155,-85.5339091],[-159.1270947,-85.5338911],[-159.1270309,-85.5338915],[-159.1270517,-85.5339096]]]}},{"type":"Feature","id":"292B3C","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B3C","_geo":false,"_id":"292B3C"},"geometry":{"type":"Polygon","coordinates":[[[-159.1274286,-85.5339416],[-159.1273873,-85.5339454],[-159.1272092,-85.5339338],[-159.1272505,-85.53393],[-159.1274286,-85.5339416]]]}},{"type":"Feature","id":"292B3D","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B3D","_geo":false,"_id":"292B3D"},"geometry":{"type":"Polygon","coordinates":[[[-159.1276784,-85.533948],[-159.1276931,-85.5339528],[-159.1279197,-85.5339487],[-159.1279049,-85.5339438],[-159.1276784,-85.533948]]]}},{"type":"Feature","id":"292B3E","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B3E","_geo":false,"_id":"292B3E"},"geometry":{"type":"Polygon","coordinates":[[[-159.1281271,-85.5339318],[-159.1281802,-85.5339346],[-159.1283106,-85.5339196],[-159.1282575,-85.5339168],[-159.1281271,-85.5339318]]]}},{"type":"Feature","id":"292B3F","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B3F","_geo":false,"_id":"292B3F"},"geometry":{"type":"Polygon","coordinates":[[[-159.1281668,-85.5338653],[-159.1282142,-85.533862],[-159.1280575,-85.5338485],[-159.1280101,-85.5338519],[-159.1281668,-85.5338653]]]}},{"type":"Feature","id":"292B40","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B40","_geo":false,"_id":"292B40"},"geometry":{"type":"Polygon","coordinates":[[[-159.1277723,-85.5338401],[-159.1277722,-85.5338451],[-159.1275394,-85.5338451],[-159.1275395,-85.5338401],[-159.1277723,-85.5338401]]]}},{"type":"Feature","id":"292B41","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B41","_geo":false,"_id":"292B41"},"geometry":{"type":"Polygon","coordinates":[[[-159.1284101,-85.5338949],[-159.1284741,-85.5338947],[-159.1284657,-85.5338766],[-159.1284016,-85.5338768],[-159.1284101,-85.5338949]]]}},{"type":"Feature","id":"292B42","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B42","_geo":false,"_id":"292B42"},"geometry":{"type":"Polygon","coordinates":[[[-159.1309229,-85.5338484],[-159.130981,-85.5338463],[-159.1308827,-85.5338299],[-159.1308246,-85.533832],[-159.1309229,-85.5338484]]]}},{"type":"Feature","id":"292B43","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B43","_geo":false,"_id":"292B43"},"geometry":{"type":"Polygon","coordinates":[[[-159.1312424,-85.5339044],[-159.1312969,-85.5339018],[-159.1311746,-85.5338864],[-159.1311201,-85.533889],[-159.1312424,-85.5339044]]]}},{"type":"Feature","id":"292B44","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B44","_geo":false,"_id":"292B44"},"geometry":{"type":"Polygon","coordinates":[[[-159.1295385,-85.5336125],[-159.129597,-85.5336105],[-159.1295021,-85.5335939],[-159.1294436,-85.533596],[-159.1295385,-85.5336125]]]}},{"type":"Feature","id":"292B45","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B45","_geo":false,"_id":"292B45"},"geometry":{"type":"Polygon","coordinates":[[[-159.1243757,-85.5338955],[-159.1244328,-85.5338932],[-159.1243275,-85.5338771],[-159.1242703,-85.5338793],[-159.1243757,-85.5338955]]]}},{"type":"Feature","id":"292B46","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B46","_geo":false,"_id":"292B46"},"geometry":{"type":"Polygon","coordinates":[[[-159.1247746,-85.5339633],[-159.1248312,-85.533961],[-159.1247218,-85.533945],[-159.1246652,-85.5339473],[-159.1247746,-85.5339633]]]}},{"type":"Feature","id":"292B47","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B47","_geo":false,"_id":"292B47"},"geometry":{"type":"Polygon","coordinates":[[[-159.1256079,-85.5340974],[-159.1256677,-85.5340953],[-159.125582,-85.534081],[-159.1255222,-85.5340831],[-159.1256079,-85.5340974]]]}},{"type":"Feature","id":"292B48","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B48","_geo":false,"_id":"292B48"},"geometry":{"type":"Polygon","coordinates":[[[-159.1260286,-85.53417],[-159.1260853,-85.5341677],[-159.1259763,-85.5341517],[-159.1259197,-85.534154],[-159.1260286,-85.53417]]]}},{"type":"Feature","id":"292B49","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B49","_geo":false,"_id":"292B49"},"geometry":{"type":"Polygon","coordinates":[[[-159.1320645,-85.534004],[-159.1320954,-85.5340051],[-159.1321864,-85.5339821],[-159.1321477,-85.5339814],[-159.1320645,-85.534004]]]}},{"type":"Feature","id":"292B4A","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B4A","_geo":false,"_id":"292B4A"},"geometry":{"type":"Polygon","coordinates":[[[-159.1293345,-85.5342509],[-159.1294048,-85.5342513],[-159.1294108,-85.5342458],[-159.1293405,-85.5342453],[-159.1293345,-85.5342509]]]}},{"type":"Feature","id":"292B4B","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292B4B","_geo":false,"_id":"292B4B"},"geometry":{"type":"Polygon","coordinates":[[[-159.129881,-85.5342265],[-159.1298843,-85.5342207],[-159.129818,-85.5342205],[-159.1298148,-85.5342263],[-159.129881,-85.5342265]]]}},{"type":"Feature","id":"292CA8","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292CA8","_geo":false,"_id":"292CA8"},"geometry":{"type":"Polygon","coordinates":[[[-159.1588041,-85.5359586],[-159.1587056,-85.5359439],[-159.1586516,-85.5359359],[-159.1585431,-85.5359198],[-159.1590191,-85.5359018],[-159.159259,-85.535942],[-159.1588041,-85.5359586]]]}},{"type":"Feature","id":"292CA9","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":30,"EntityHandle":"292CA9","_geo":false,"_id":"292CA9"},"geometry":{"type":"Polygon","coordinates":[[[-159.1587056,-85.5359439],[-159.1586195,-85.5359471],[-159.1585677,-85.535939],[-159.1586516,-85.5359359],[-159.1587056,-85.5359439]]]}},{"type":"Feature","id":"292CE7","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":256,"EntityHandle":"292CE7","_geo":false,"_id":"292CE7"},"geometry":{"type":"Polygon","coordinates":[[[-159.132169,-85.5284689],[-159.1307653,-85.5290134],[-159.1303777,-85.5290077],[-159.1317755,-85.5284626],[-159.132169,-85.5284689]]]}},{"type":"Feature","id":"292CE8","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CONSTRUCCION","Color":256,"EntityHandle":"292CE8","_geo":false,"_id":"292CE8"},"geometry":{"type":"Polygon","coordinates":[[[-159.132169,-85.5284689],[-159.1321825,-85.528461],[-159.1318002,-85.5284553],[-159.1317755,-85.5284626],[-159.132169,-85.5284689]]]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "292B32",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B32",
+        "_geo": false,
+        "_id": "292B32"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1246296, -85.5337578],
+            [-159.1246663, -85.5337619],
+            [-159.1248572, -85.5337516],
+            [-159.1248205, -85.5337475],
+            [-159.1246296, -85.5337578]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B33",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B33",
+        "_geo": false,
+        "_id": "292B33"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1253298, -85.5337192],
+            [-159.1253665, -85.5337233],
+            [-159.1255573, -85.533713],
+            [-159.1255206, -85.5337089],
+            [-159.1253298, -85.5337192]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B34",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B34",
+        "_geo": false,
+        "_id": "292B34"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1278987, -85.5335795],
+            [-159.1279354, -85.5335836],
+            [-159.1281262, -85.5335732],
+            [-159.1280895, -85.5335691],
+            [-159.1278987, -85.5335795]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B35",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B35",
+        "_geo": false,
+        "_id": "292B35"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1270096, -85.5336287],
+            [-159.1270463, -85.5336328],
+            [-159.1272371, -85.5336225],
+            [-159.1272004, -85.5336184],
+            [-159.1270096, -85.5336287]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B36",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B36",
+        "_geo": false,
+        "_id": "292B36"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.127388, -85.5341975],
+            [-159.1274247, -85.5342016],
+            [-159.1276155, -85.5341913],
+            [-159.1275788, -85.5341872],
+            [-159.127388, -85.5341975]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B37",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B37",
+        "_geo": false,
+        "_id": "292B37"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1282626, -85.5341534],
+            [-159.1282993, -85.5341575],
+            [-159.1284901, -85.5341471],
+            [-159.1284534, -85.534143],
+            [-159.1282626, -85.5341534]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B38",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B38",
+        "_geo": false,
+        "_id": "292B38"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.129934, -85.5340693],
+            [-159.1299707, -85.5340734],
+            [-159.1301616, -85.5340631],
+            [-159.1301249, -85.534059],
+            [-159.129934, -85.5340693]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B39",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B39",
+        "_geo": false,
+        "_id": "292B39"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1306803, -85.5340314],
+            [-159.130717, -85.5340355],
+            [-159.1309079, -85.5340251],
+            [-159.1308712, -85.534021],
+            [-159.1306803, -85.5340314]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B3A",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B3A",
+        "_geo": false,
+        "_id": "292B3A"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1271418, -85.5338663],
+            [-159.1271939, -85.5338692],
+            [-159.1273298, -85.5338545],
+            [-159.1272777, -85.5338515],
+            [-159.1271418, -85.5338663]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B3B",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B3B",
+        "_geo": false,
+        "_id": "292B3B"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1270517, -85.5339096],
+            [-159.1271155, -85.5339091],
+            [-159.1270947, -85.5338911],
+            [-159.1270309, -85.5338915],
+            [-159.1270517, -85.5339096]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B3C",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B3C",
+        "_geo": false,
+        "_id": "292B3C"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1274286, -85.5339416],
+            [-159.1273873, -85.5339454],
+            [-159.1272092, -85.5339338],
+            [-159.1272505, -85.53393],
+            [-159.1274286, -85.5339416]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B3D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B3D",
+        "_geo": false,
+        "_id": "292B3D"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1276784, -85.533948],
+            [-159.1276931, -85.5339528],
+            [-159.1279197, -85.5339487],
+            [-159.1279049, -85.5339438],
+            [-159.1276784, -85.533948]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B3E",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B3E",
+        "_geo": false,
+        "_id": "292B3E"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1281271, -85.5339318],
+            [-159.1281802, -85.5339346],
+            [-159.1283106, -85.5339196],
+            [-159.1282575, -85.5339168],
+            [-159.1281271, -85.5339318]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B3F",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B3F",
+        "_geo": false,
+        "_id": "292B3F"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1281668, -85.5338653],
+            [-159.1282142, -85.533862],
+            [-159.1280575, -85.5338485],
+            [-159.1280101, -85.5338519],
+            [-159.1281668, -85.5338653]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B40",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B40",
+        "_geo": false,
+        "_id": "292B40"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1277723, -85.5338401],
+            [-159.1277722, -85.5338451],
+            [-159.1275394, -85.5338451],
+            [-159.1275395, -85.5338401],
+            [-159.1277723, -85.5338401]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B41",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B41",
+        "_geo": false,
+        "_id": "292B41"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1284101, -85.5338949],
+            [-159.1284741, -85.5338947],
+            [-159.1284657, -85.5338766],
+            [-159.1284016, -85.5338768],
+            [-159.1284101, -85.5338949]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B42",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B42",
+        "_geo": false,
+        "_id": "292B42"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1309229, -85.5338484],
+            [-159.130981, -85.5338463],
+            [-159.1308827, -85.5338299],
+            [-159.1308246, -85.533832],
+            [-159.1309229, -85.5338484]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B43",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B43",
+        "_geo": false,
+        "_id": "292B43"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1312424, -85.5339044],
+            [-159.1312969, -85.5339018],
+            [-159.1311746, -85.5338864],
+            [-159.1311201, -85.533889],
+            [-159.1312424, -85.5339044]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B44",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B44",
+        "_geo": false,
+        "_id": "292B44"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1295385, -85.5336125],
+            [-159.129597, -85.5336105],
+            [-159.1295021, -85.5335939],
+            [-159.1294436, -85.533596],
+            [-159.1295385, -85.5336125]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B45",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B45",
+        "_geo": false,
+        "_id": "292B45"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1243757, -85.5338955],
+            [-159.1244328, -85.5338932],
+            [-159.1243275, -85.5338771],
+            [-159.1242703, -85.5338793],
+            [-159.1243757, -85.5338955]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B46",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B46",
+        "_geo": false,
+        "_id": "292B46"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1247746, -85.5339633],
+            [-159.1248312, -85.533961],
+            [-159.1247218, -85.533945],
+            [-159.1246652, -85.5339473],
+            [-159.1247746, -85.5339633]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B47",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B47",
+        "_geo": false,
+        "_id": "292B47"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1256079, -85.5340974],
+            [-159.1256677, -85.5340953],
+            [-159.125582, -85.534081],
+            [-159.1255222, -85.5340831],
+            [-159.1256079, -85.5340974]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B48",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B48",
+        "_geo": false,
+        "_id": "292B48"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1260286, -85.53417],
+            [-159.1260853, -85.5341677],
+            [-159.1259763, -85.5341517],
+            [-159.1259197, -85.534154],
+            [-159.1260286, -85.53417]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B49",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B49",
+        "_geo": false,
+        "_id": "292B49"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1320645, -85.534004],
+            [-159.1320954, -85.5340051],
+            [-159.1321864, -85.5339821],
+            [-159.1321477, -85.5339814],
+            [-159.1320645, -85.534004]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B4A",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B4A",
+        "_geo": false,
+        "_id": "292B4A"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1293345, -85.5342509],
+            [-159.1294048, -85.5342513],
+            [-159.1294108, -85.5342458],
+            [-159.1293405, -85.5342453],
+            [-159.1293345, -85.5342509]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292B4B",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292B4B",
+        "_geo": false,
+        "_id": "292B4B"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.129881, -85.5342265],
+            [-159.1298843, -85.5342207],
+            [-159.129818, -85.5342205],
+            [-159.1298148, -85.5342263],
+            [-159.129881, -85.5342265]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292CA8",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292CA8",
+        "_geo": false,
+        "_id": "292CA8"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1588041, -85.5359586],
+            [-159.1587056, -85.5359439],
+            [-159.1586516, -85.5359359],
+            [-159.1585431, -85.5359198],
+            [-159.1590191, -85.5359018],
+            [-159.159259, -85.535942],
+            [-159.1588041, -85.5359586]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292CA9",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 30,
+        "EntityHandle": "292CA9",
+        "_geo": false,
+        "_id": "292CA9"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.1587056, -85.5359439],
+            [-159.1586195, -85.5359471],
+            [-159.1585677, -85.535939],
+            [-159.1586516, -85.5359359],
+            [-159.1587056, -85.5359439]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292CE7",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 256,
+        "EntityHandle": "292CE7",
+        "_geo": false,
+        "_id": "292CE7"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.132169, -85.5284689],
+            [-159.1307653, -85.5290134],
+            [-159.1303777, -85.5290077],
+            [-159.1317755, -85.5284626],
+            [-159.132169, -85.5284689]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "292CE8",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CONSTRUCCION",
+        "Color": 256,
+        "EntityHandle": "292CE8",
+        "_geo": false,
+        "_id": "292CE8"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-159.132169, -85.5284689],
+            [-159.1321825, -85.528461],
+            [-159.1318002, -85.5284553],
+            [-159.1317755, -85.5284626],
+            [-159.132169, -85.5284689]
+          ]
+        ]
+      }
+    }
+  ]
+}

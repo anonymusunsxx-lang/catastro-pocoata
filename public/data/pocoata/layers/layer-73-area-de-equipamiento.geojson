@@ -1,1 +1,90 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"2C904C","properties":{"SubClasses":"AcDbEntity : AcDbMText","Layer":"AREA DE EQUIPAMIENTO","Color":5,"Text":"{\\fBauhaus 93|b0|i0|c0|p82;MANZANOS ANTIGUOS}","EntityHandle":"2C904C","_geo":true,"_id":"2C904C"},"geometry":{"type":"Point","coordinates":[-66.1485797,-18.6948575]}},{"type":"Feature","id":"2C904E","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"AREA DE EQUIPAMIENTO","Color":5,"EntityHandle":"2C904E","_geo":true,"_id":"2C904E"},"geometry":{"type":"LineString","coordinates":[[-66.1503018,-18.6947847],[-66.1482511,-18.6947535]]}},{"type":"Feature","id":"2C9055","properties":{"SubClasses":"AcDbEntity : AcDbMText","Layer":"AREA DE EQUIPAMIENTO","Color":6,"Text":"{\\fBauhaus 93|b0|i0|c0|p82;DELIMITACION DE RADIO URBANO}","EntityHandle":"2C9055","_geo":true,"_id":"2C9055"},"geometry":{"type":"Point","coordinates":[-66.1488996,-18.695239]}},{"type":"Feature","id":"2C9057","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"AREA DE EQUIPAMIENTO","Color":6,"EntityHandle":"2C9057","_geo":true,"_id":"2C9057"},"geometry":{"type":"LineString","coordinates":[[-66.1502955,-18.6951612],[-66.1482448,-18.69513]]}},{"type":"Feature","id":"2C912B","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"AREA DE EQUIPAMIENTO","Color":152,"EntityHandle":"2C912B","_geo":true,"_id":"2C912B"},"geometry":{"type":"LineString","coordinates":[[-66.1504193,-18.7017962],[-66.1483685,-18.701765]]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "2C904C",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbMText",
+        "Layer": "AREA DE EQUIPAMIENTO",
+        "Color": 5,
+        "Text": "{\\fBauhaus 93|b0|i0|c0|p82;MANZANOS ANTIGUOS}",
+        "EntityHandle": "2C904C",
+        "_geo": true,
+        "_id": "2C904C"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1485797, -18.6948575] }
+    },
+    {
+      "type": "Feature",
+      "id": "2C904E",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "AREA DE EQUIPAMIENTO",
+        "Color": 5,
+        "EntityHandle": "2C904E",
+        "_geo": true,
+        "_id": "2C904E"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1503018, -18.6947847],
+          [-66.1482511, -18.6947535]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2C9055",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbMText",
+        "Layer": "AREA DE EQUIPAMIENTO",
+        "Color": 6,
+        "Text": "{\\fBauhaus 93|b0|i0|c0|p82;DELIMITACION DE RADIO URBANO}",
+        "EntityHandle": "2C9055",
+        "_geo": true,
+        "_id": "2C9055"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1488996, -18.695239] }
+    },
+    {
+      "type": "Feature",
+      "id": "2C9057",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "AREA DE EQUIPAMIENTO",
+        "Color": 6,
+        "EntityHandle": "2C9057",
+        "_geo": true,
+        "_id": "2C9057"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1502955, -18.6951612],
+          [-66.1482448, -18.69513]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2C912B",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "AREA DE EQUIPAMIENTO",
+        "Color": 152,
+        "EntityHandle": "2C912B",
+        "_geo": true,
+        "_id": "2C912B"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1504193, -18.7017962],
+          [-66.1483685, -18.701765]
+        ]
+      }
+    }
+  ]
+}

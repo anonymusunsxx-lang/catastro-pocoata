@@ -1,1 +1,163 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"2A3064","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"C-ROAD-CNTR","Color":3,"EntityHandle":"2A3064","_geo":true,"_id":"2A3064"},"geometry":{"type":"LineString","coordinates":[[-66.1656523,-18.6988711],[-66.1657069,-18.6988482]]}},{"type":"Feature","id":"2A306D","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"C-ROAD-CNTR","Color":3,"EntityHandle":"2A306D","_geo":true,"_id":"2A306D"},"geometry":{"type":"LineString","coordinates":[[-66.1658134,-18.699043],[-66.1657578,-18.6989939]]}},{"type":"Feature","id":"2A6A7F","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"C-ROAD-CNTR","Color":3,"EntityHandle":"2A6A7F","_geo":true,"_id":"2A6A7F"},"geometry":{"type":"LineString","coordinates":[[-66.1690311,-18.6976638],[-66.1692197,-18.6975545],[-66.169496,-18.6978929],[-66.1692723,-18.6980107],[-66.1690316,-18.6976635]]}},{"type":"Feature","id":"2A6A80","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"C-ROAD-CNTR","Color":3,"EntityHandle":"2A6A80","_geo":true,"_id":"2A6A80"},"geometry":{"type":"LineString","coordinates":[[-66.1692723,-18.6980107],[-66.1690793,-18.6982217],[-66.1693232,-18.6984774],[-66.169427,-18.6984357],[-66.1694623,-18.6985614],[-66.1696794,-18.6983342],[-66.169496,-18.6978929],[-66.1692723,-18.6980107]]}},{"type":"Feature","id":"2A6A81","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"C-ROAD-CNTR","Color":3,"EntityHandle":"2A6A81","_geo":true,"_id":"2A6A81"},"geometry":{"type":"LineString","coordinates":[[-66.1696666,-18.6983475],[-66.1696369,-18.6982685],[-66.169427,-18.6984357],[-66.1694623,-18.6985614],[-66.1696666,-18.6983475]]}},{"type":"Feature","id":"2BAE62","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"C-ROAD-CNTR","Color":3,"EntityHandle":"2BAE62","_geo":true,"_id":"2BAE62"},"geometry":{"type":"LineString","coordinates":[[-66.1650874,-18.6999569],[-66.1652371,-18.6999007]]}},{"type":"Feature","id":"2BAECE","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"C-ROAD-CNTR","Color":3,"EntityHandle":"2BAECE","_geo":true,"_id":"2BAECE"},"geometry":{"type":"LineString","coordinates":[[-66.166485,-18.6985643],[-66.16586,-18.6987901]]}},{"type":"Feature","id":"2BB0AF","properties":{"SubClasses":"AcDbEntity : AcDbPoint","Layer":"C-ROAD-CNTR","Color":3,"EntityHandle":"2BB0AF","_geo":true,"_id":"2BB0AF"},"geometry":{"type":"Point","coordinates":[-66.1625716,-18.698676]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "2A3064",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "C-ROAD-CNTR",
+        "Color": 3,
+        "EntityHandle": "2A3064",
+        "_geo": true,
+        "_id": "2A3064"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1656523, -18.6988711],
+          [-66.1657069, -18.6988482]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2A306D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "C-ROAD-CNTR",
+        "Color": 3,
+        "EntityHandle": "2A306D",
+        "_geo": true,
+        "_id": "2A306D"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1658134, -18.699043],
+          [-66.1657578, -18.6989939]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2A6A7F",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "C-ROAD-CNTR",
+        "Color": 3,
+        "EntityHandle": "2A6A7F",
+        "_geo": true,
+        "_id": "2A6A7F"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1690311, -18.6976638],
+          [-66.1692197, -18.6975545],
+          [-66.169496, -18.6978929],
+          [-66.1692723, -18.6980107],
+          [-66.1690316, -18.6976635]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2A6A80",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "C-ROAD-CNTR",
+        "Color": 3,
+        "EntityHandle": "2A6A80",
+        "_geo": true,
+        "_id": "2A6A80"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1692723, -18.6980107],
+          [-66.1690793, -18.6982217],
+          [-66.1693232, -18.6984774],
+          [-66.169427, -18.6984357],
+          [-66.1694623, -18.6985614],
+          [-66.1696794, -18.6983342],
+          [-66.169496, -18.6978929],
+          [-66.1692723, -18.6980107]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2A6A81",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "C-ROAD-CNTR",
+        "Color": 3,
+        "EntityHandle": "2A6A81",
+        "_geo": true,
+        "_id": "2A6A81"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1696666, -18.6983475],
+          [-66.1696369, -18.6982685],
+          [-66.169427, -18.6984357],
+          [-66.1694623, -18.6985614],
+          [-66.1696666, -18.6983475]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2BAE62",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "C-ROAD-CNTR",
+        "Color": 3,
+        "EntityHandle": "2BAE62",
+        "_geo": true,
+        "_id": "2BAE62"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1650874, -18.6999569],
+          [-66.1652371, -18.6999007]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2BAECE",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "C-ROAD-CNTR",
+        "Color": 3,
+        "EntityHandle": "2BAECE",
+        "_geo": true,
+        "_id": "2BAECE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.166485, -18.6985643],
+          [-66.16586, -18.6987901]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2BB0AF",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbPoint",
+        "Layer": "C-ROAD-CNTR",
+        "Color": 3,
+        "EntityHandle": "2BB0AF",
+        "_geo": true,
+        "_id": "2BB0AF"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1625716, -18.698676] }
+    }
+  ]
+}

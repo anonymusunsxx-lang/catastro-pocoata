@@ -1,1 +1,54 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"2B22D2","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CAR ACERA","Color":9,"EntityHandle":"2B22D2","_geo":true,"_id":"2B22D2"},"geometry":{"type":"Polygon","coordinates":[[[-66.1676279,-18.6978083],[-66.1676341,-18.6978141],[-66.1676365,-18.6978165],[-66.1676766,-18.6977776],[-66.1676681,-18.6977697],[-66.1676279,-18.6978083]]]}},{"type":"Feature","id":"2B22D3","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CAR ACERA","Color":9,"EntityHandle":"2B22D3","_geo":true,"_id":"2B22D3"},"geometry":{"type":"Polygon","coordinates":[[[-66.167518,-18.697932],[-66.1675303,-18.6979447],[-66.1675681,-18.697907],[-66.167557,-18.6978924],[-66.167518,-18.697932]]]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "2B22D2",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CAR ACERA",
+        "Color": 9,
+        "EntityHandle": "2B22D2",
+        "_geo": true,
+        "_id": "2B22D2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-66.1676279, -18.6978083],
+            [-66.1676341, -18.6978141],
+            [-66.1676365, -18.6978165],
+            [-66.1676766, -18.6977776],
+            [-66.1676681, -18.6977697],
+            [-66.1676279, -18.6978083]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B22D3",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CAR ACERA",
+        "Color": 9,
+        "EntityHandle": "2B22D3",
+        "_geo": true,
+        "_id": "2B22D3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-66.167518, -18.697932],
+            [-66.1675303, -18.6979447],
+            [-66.1675681, -18.697907],
+            [-66.167557, -18.6978924],
+            [-66.167518, -18.697932]
+          ]
+        ]
+      }
+    }
+  ]
+}

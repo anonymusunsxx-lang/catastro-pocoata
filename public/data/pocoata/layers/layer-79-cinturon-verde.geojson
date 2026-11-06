@@ -1,1 +1,43 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"2C912A","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CINTURON VERDE","Color":114,"EntityHandle":"2C912A","_geo":true,"_id":"2C912A"},"geometry":{"type":"LineString","coordinates":[[-66.1504284,-18.7012548],[-66.1483775,-18.7012236]]}},{"type":"Feature","id":"2C912C","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"CINTURON VERDE","Color":30,"EntityHandle":"2C912C","_geo":true,"_id":"2C912C"},"geometry":{"type":"LineString","coordinates":[[-66.150446,-18.7001999],[-66.1483952,-18.7001687]]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "2C912A",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CINTURON VERDE",
+        "Color": 114,
+        "EntityHandle": "2C912A",
+        "_geo": true,
+        "_id": "2C912A"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1504284, -18.7012548],
+          [-66.1483775, -18.7012236]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2C912C",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "CINTURON VERDE",
+        "Color": 30,
+        "EntityHandle": "2C912C",
+        "_geo": true,
+        "_id": "2C912C"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.150446, -18.7001999],
+          [-66.1483952, -18.7001687]
+        ]
+      }
+    }
+  ]
+}

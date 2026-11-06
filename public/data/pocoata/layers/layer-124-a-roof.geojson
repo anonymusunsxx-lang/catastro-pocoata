@@ -1,1 +1,1352 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"3490A7","properties":{"SubClasses":"AcDbEntity : AcDbBlockReference","Layer":"A-ROOF","Color":256,"name":"FP_1-04 PLANO DE CUBIERTA","EntityHandle":"3490A7","_geo":false,"_id":"3490A7"},"geometry":{"type":"Point","coordinates":[-159.0465375,-85.570635]}},{"type":"Feature","id":"3490A8","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"3490A8","_geo":false,"_id":"3490A8"},"geometry":{"type":"LineString","coordinates":[[-159.0427322,-85.5717653],[-159.0427322,-85.5717654]]}},{"type":"Feature","id":"3490A9","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"3490A9","_geo":false,"_id":"3490A9"},"geometry":{"type":"LineString","coordinates":[[-159.0427427,-85.5717693],[-159.0427428,-85.5717693]]}},{"type":"Feature","id":"3490AA","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"3490AA","_geo":false,"_id":"3490AA"},"geometry":{"type":"LineString","coordinates":[[-159.0427542,-85.5717732],[-159.0427543,-85.5717732]]}},{"type":"Feature","id":"34929A","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"34929A","_geo":false,"_id":"34929A"},"geometry":{"type":"LineString","coordinates":[[-159.042734,-85.5716885],[-159.0427263,-85.5716921],[-159.0427261,-85.5716922]]}},{"type":"Feature","id":"34929B","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"34929B","_geo":false,"_id":"34929B"},"geometry":{"type":"LineString","coordinates":[[-159.0427237,-85.5716934],[-159.0427194,-85.5716957],[-159.042719,-85.5716959]]}},{"type":"Feature","id":"34929C","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"34929C","_geo":false,"_id":"34929C"},"geometry":{"type":"LineString","coordinates":[[-159.0427165,-85.5716974],[-159.0427133,-85.5716993],[-159.0427128,-85.5716996]]}},{"type":"Feature","id":"34929D","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"34929D","_geo":false,"_id":"34929D"},"geometry":{"type":"LineString","coordinates":[[-159.0427104,-85.5717012],[-159.042708,-85.571703],[-159.0427075,-85.5717033]]}},{"type":"Feature","id":"34929E","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"34929E","_geo":false,"_id":"34929E"},"geometry":{"type":"LineString","coordinates":[[-159.0427054,-85.571705],[-159.0427035,-85.5717066],[-159.042703,-85.5717071]]}},{"type":"Feature","id":"34929F","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"34929F","_geo":false,"_id":"34929F"},"geometry":{"type":"LineString","coordinates":[[-159.0427012,-85.5717088],[-159.0426999,-85.5717102],[-159.0426993,-85.5717108]]}},{"type":"Feature","id":"3492A0","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"3492A0","_geo":false,"_id":"3492A0"},"geometry":{"type":"LineString","coordinates":[[-159.042698,-85.5717125],[-159.042697,-85.5717139],[-159.0426966,-85.5717146]]}},{"type":"Feature","id":"3492A1","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"3492A1","_geo":false,"_id":"3492A1"},"geometry":{"type":"LineString","coordinates":[[-159.0426956,-85.5717163],[-159.042695,-85.5717175],[-159.0426947,-85.5717183]]}},{"type":"Feature","id":"3492A2","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"3492A2","_geo":false,"_id":"3492A2"},"geometry":{"type":"LineString","coordinates":[[-159.0426941,-85.57172],[-159.0426938,-85.5717211],[-159.0426936,-85.5717221]]}},{"type":"Feature","id":"3492A3","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"3492A3","_geo":false,"_id":"3492A3"},"geometry":{"type":"LineString","coordinates":[[-159.0426935,-85.5717238],[-159.0426934,-85.5717248]]}},{"type":"Feature","id":"3492A4","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"3492A4","_geo":false,"_id":"3492A4"},"geometry":{"type":"LineString","coordinates":[[-159.0426934,-85.5717248],[-159.0416762,-85.5717249]]}},{"type":"Feature","id":"3492A5","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"3492A5","_geo":false,"_id":"3492A5"},"geometry":{"type":"LineString","coordinates":[[-159.0426934,-85.5717248],[-159.0426935,-85.5717258]]}},{"type":"Feature","id":"3492A6","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"3492A6","_geo":false,"_id":"3492A6"},"geometry":{"type":"LineString","coordinates":[[-159.0426937,-85.5717275],[-159.0426939,-85.5717284],[-159.0426942,-85.5717296]]}},{"type":"Feature","id":"3492A7","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"3492A7","_geo":false,"_id":"3492A7"},"geometry":{"type":"LineString","coordinates":[[-159.0426948,-85.5717313],[-159.0426952,-85.5717321],[-159.0426958,-85.5717333]]}},{"type":"Feature","id":"3492A8","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"3492A8","_geo":false,"_id":"3492A8"},"geometry":{"type":"LineString","coordinates":[[-159.0426968,-85.571735],[-159.0426972,-85.5717357],[-159.0426982,-85.5717371]]}},{"type":"Feature","id":"3492A9","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"3492A9","_geo":false,"_id":"3492A9"},"geometry":{"type":"LineString","coordinates":[[-159.0426996,-85.5717388],[-159.0427001,-85.5717394],[-159.0427015,-85.5717408]]}},{"type":"Feature","id":"3492AA","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"3492AA","_geo":false,"_id":"3492AA"},"geometry":{"type":"LineString","coordinates":[[-159.0427033,-85.5717425],[-159.0427039,-85.571743],[-159.0427058,-85.5717446]]}},{"type":"Feature","id":"3492AB","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"3492AB","_geo":false,"_id":"3492AB"},"geometry":{"type":"LineString","coordinates":[[-159.0427079,-85.5717462],[-159.0427084,-85.5717466],[-159.0427109,-85.5717484]]}},{"type":"Feature","id":"3492AC","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"3492AC","_geo":false,"_id":"3492AC"},"geometry":{"type":"LineString","coordinates":[[-159.0427133,-85.57175],[-159.0427138,-85.5717503],[-159.042717,-85.5717522]]}},{"type":"Feature","id":"3492AD","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"3492AD","_geo":false,"_id":"3492AD"},"geometry":{"type":"LineString","coordinates":[[-159.0427196,-85.5717537],[-159.0427199,-85.5717539],[-159.0427243,-85.5717562]]}},{"type":"Feature","id":"3492AE","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"3492AE","_geo":false,"_id":"3492AE"},"geometry":{"type":"LineString","coordinates":[[-159.0427267,-85.5717574],[-159.0427269,-85.5717575],[-159.0427347,-85.5717611]]}},{"type":"Feature","id":"349399","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"349399","_geo":false,"_id":"349399"},"geometry":{"type":"LineString","coordinates":[[-159.0440228,-85.5718774],[-159.0443379,-85.5718944]]}},{"type":"Feature","id":"34939B","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"34939B","_geo":false,"_id":"34939B"},"geometry":{"type":"LineString","coordinates":[[-159.0443663,-85.5718986],[-159.0445232,-85.5719071]]}},{"type":"Feature","id":"34939D","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"34939D","_geo":false,"_id":"34939D"},"geometry":{"type":"LineString","coordinates":[[-159.0445961,-85.5718985],[-159.0444325,-85.5718898]]}},{"type":"Feature","id":"34939F","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"34939F","_geo":false,"_id":"34939F"},"geometry":{"type":"LineString","coordinates":[[-159.0443809,-85.5718896],[-159.0440848,-85.5718718]]}},{"type":"Feature","id":"3497A9","properties":{"SubClasses":"AcDbEntity : AcDbBlockReference","Layer":"A-ROOF","Color":256,"name":"FP_56-04 PLANO DE CUBIERTA","EntityHandle":"3497A9","_geo":false,"_id":"3497A9"},"geometry":{"type":"Point","coordinates":[-159.0465375,-85.570635]}},{"type":"Feature","id":"3497BD","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"3497BD","_geo":false,"_id":"3497BD"},"geometry":{"type":"LineString","coordinates":[[-159.0444307,-85.5719465],[-159.0444303,-85.5719465]]}},{"type":"Feature","id":"34986B","properties":{"SubClasses":"AcDbEntity : AcDbBlockReference","Layer":"A-ROOF","Color":256,"name":"FP_57-04 PLANO DE CUBIERTA","EntityHandle":"34986B","_geo":false,"_id":"34986B"},"geometry":{"type":"Point","coordinates":[-159.0465375,-85.570635]}},{"type":"Feature","id":"34986C","properties":{"SubClasses":"AcDbEntity : AcDbBlockReference","Layer":"A-ROOF","Color":256,"name":"FP_58-04 PLANO DE CUBIERTA","EntityHandle":"34986C","_geo":false,"_id":"34986C"},"geometry":{"type":"Point","coordinates":[-159.0465375,-85.570635]}},{"type":"Feature","id":"34986D","properties":{"SubClasses":"AcDbEntity : AcDbBlockReference","Layer":"A-ROOF","Color":256,"name":"FP_59-04 PLANO DE CUBIERTA","EntityHandle":"34986D","_geo":false,"_id":"34986D"},"geometry":{"type":"Point","coordinates":[-159.0465375,-85.570635]}},{"type":"Feature","id":"34986E","properties":{"SubClasses":"AcDbEntity : AcDbBlockReference","Layer":"A-ROOF","Color":256,"name":"FP_60-04 PLANO DE CUBIERTA","EntityHandle":"34986E","_geo":false,"_id":"34986E"},"geometry":{"type":"Point","coordinates":[-159.0465375,-85.570635]}},{"type":"Feature","id":"34986F","properties":{"SubClasses":"AcDbEntity : AcDbBlockReference","Layer":"A-ROOF","Color":256,"name":"FP_61-04 PLANO DE CUBIERTA","EntityHandle":"34986F","_geo":false,"_id":"34986F"},"geometry":{"type":"Point","coordinates":[-159.0465375,-85.570635]}},{"type":"Feature","id":"349870","properties":{"SubClasses":"AcDbEntity : AcDbBlockReference","Layer":"A-ROOF","Color":256,"name":"FP_62-04 PLANO DE CUBIERTA","EntityHandle":"349870","_geo":false,"_id":"349870"},"geometry":{"type":"Point","coordinates":[-159.0465375,-85.570635]}},{"type":"Feature","id":"349871","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"349871","_geo":false,"_id":"349871"},"geometry":{"type":"LineString","coordinates":[[-159.0457509,-85.5720425],[-159.0457353,-85.5720424],[-159.0457197,-85.5720423],[-159.0457041,-85.5720422],[-159.0456885,-85.5720421],[-159.0456729,-85.572042],[-159.0456572,-85.5720419],[-159.0456416,-85.5720417],[-159.045626,-85.5720416],[-159.0456104,-85.5720415]]}},{"type":"Feature","id":"349874","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"349874","_geo":false,"_id":"349874"},"geometry":{"type":"LineString","coordinates":[[-159.0464951,-85.5720475],[-159.0457509,-85.5720425]]}},{"type":"Feature","id":"34987D","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"34987D","_geo":false,"_id":"34987D"},"geometry":{"type":"LineString","coordinates":[[-159.0467342,-85.5720491],[-159.0467076,-85.5720489],[-159.0466811,-85.5720487],[-159.0466545,-85.5720485],[-159.0466279,-85.5720483],[-159.0466014,-85.5720482],[-159.0465748,-85.572048],[-159.0465482,-85.5720478],[-159.0465216,-85.5720476],[-159.0464951,-85.5720475]]}},{"type":"Feature","id":"349881","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"349881","_geo":false,"_id":"349881"},"geometry":{"type":"LineString","coordinates":[[-159.0427886,-85.5717758],[-159.0427888,-85.5717759]]}},{"type":"Feature","id":"349882","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"349882","_geo":false,"_id":"349882"},"geometry":{"type":"LineString","coordinates":[[-159.0427937,-85.5717774],[-159.0427939,-85.5717774]]}},{"type":"Feature","id":"349883","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"349883","_geo":false,"_id":"349883"},"geometry":{"type":"LineString","coordinates":[[-159.0427991,-85.5717789],[-159.0427993,-85.571779]]}},{"type":"Feature","id":"349884","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"349884","_geo":false,"_id":"349884"},"geometry":{"type":"LineString","coordinates":[[-159.0428047,-85.5717805],[-159.0428049,-85.5717806]]}},{"type":"Feature","id":"349885","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"349885","_geo":false,"_id":"349885"},"geometry":{"type":"LineString","coordinates":[[-159.0428105,-85.5717821],[-159.0428107,-85.5717822]]}},{"type":"Feature","id":"349886","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"349886","_geo":false,"_id":"349886"},"geometry":{"type":"LineString","coordinates":[[-159.0428166,-85.5717838],[-159.0428167,-85.5717838]]}},{"type":"Feature","id":"349887","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"349887","_geo":false,"_id":"349887"},"geometry":{"type":"LineString","coordinates":[[-159.0428229,-85.5717854],[-159.042823,-85.5717854]]}},{"type":"Feature","id":"349888","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"349888","_geo":false,"_id":"349888"},"geometry":{"type":"LineString","coordinates":[[-159.0428294,-85.571787],[-159.0428295,-85.5717871]]}},{"type":"Feature","id":"349889","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"349889","_geo":false,"_id":"349889"},"geometry":{"type":"LineString","coordinates":[[-159.0428361,-85.5717887],[-159.0428362,-85.5717887]]}},{"type":"Feature","id":"34988A","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"34988A","_geo":false,"_id":"34988A"},"geometry":{"type":"LineString","coordinates":[[-159.0428431,-85.5717903],[-159.0428432,-85.5717904]]}},{"type":"Feature","id":"34988B","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"34988B","_geo":false,"_id":"34988B"},"geometry":{"type":"LineString","coordinates":[[-159.0428503,-85.571792],[-159.0428504,-85.571792]]}},{"type":"Feature","id":"34988C","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"34988C","_geo":false,"_id":"34988C"},"geometry":{"type":"LineString","coordinates":[[-159.0428576,-85.5717937],[-159.0428577,-85.5717937]]}},{"type":"Feature","id":"34988D","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"34988D","_geo":false,"_id":"34988D"},"geometry":{"type":"LineString","coordinates":[[-159.0428653,-85.5717953],[-159.0428653,-85.5717953]]}},{"type":"Feature","id":"34988E","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"34988E","_geo":false,"_id":"34988E"},"geometry":{"type":"LineString","coordinates":[[-159.0428731,-85.571797],[-159.0428731,-85.571797]]}},{"type":"Feature","id":"34988F","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"34988F","_geo":false,"_id":"34988F"},"geometry":{"type":"LineString","coordinates":[[-159.0428811,-85.5717987],[-159.0428811,-85.5717987]]}},{"type":"Feature","id":"349890","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"349890","_geo":false,"_id":"349890"},"geometry":{"type":"LineString","coordinates":[[-159.0428893,-85.5718003],[-159.0428894,-85.5718003]]}},{"type":"Feature","id":"34989A","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"34989A","_geo":false,"_id":"34989A"},"geometry":{"type":"LineString","coordinates":[[-159.0427224,-85.5717472],[-159.0427224,-85.5717473]]}},{"type":"Feature","id":"34989B","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"34989B","_geo":false,"_id":"34989B"},"geometry":{"type":"LineString","coordinates":[[-159.0427237,-85.5717481],[-159.0427237,-85.5717481]]}},{"type":"Feature","id":"34989C","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"34989C","_geo":false,"_id":"34989C"},"geometry":{"type":"LineString","coordinates":[[-159.042725,-85.571749],[-159.042725,-85.571749]]}},{"type":"Feature","id":"34989D","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"34989D","_geo":false,"_id":"34989D"},"geometry":{"type":"LineString","coordinates":[[-159.0427263,-85.5717498],[-159.0427263,-85.5717499]]}},{"type":"Feature","id":"34989E","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"34989E","_geo":false,"_id":"34989E"},"geometry":{"type":"LineString","coordinates":[[-159.0427277,-85.5717507],[-159.0427277,-85.5717507]]}},{"type":"Feature","id":"34989F","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"34989F","_geo":false,"_id":"34989F"},"geometry":{"type":"LineString","coordinates":[[-159.0427291,-85.5717516],[-159.0427291,-85.5717516]]}},{"type":"Feature","id":"3498C1","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"3498C1","_geo":false,"_id":"3498C1"},"geometry":{"type":"LineString","coordinates":[[-159.0408738,-85.571662],[-159.0417231,-85.5716736]]}},{"type":"Feature","id":"3498C2","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"3498C2","_geo":false,"_id":"3498C2"},"geometry":{"type":"LineString","coordinates":[[-159.0417231,-85.5716736],[-159.0417225,-85.5716739]]}},{"type":"Feature","id":"3498C3","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"3498C3","_geo":false,"_id":"3498C3"},"geometry":{"type":"LineString","coordinates":[[-159.0417172,-85.5716762],[-159.0417147,-85.5716773],[-159.0417122,-85.5716785]]}},{"type":"Feature","id":"3498C4","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"3498C4","_geo":false,"_id":"3498C4"},"geometry":{"type":"LineString","coordinates":[[-159.0417084,-85.5716804],[-159.041707,-85.5716811],[-159.0417035,-85.5716829]]}},{"type":"Feature","id":"3498C5","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"3498C5","_geo":false,"_id":"3498C5"},"geometry":{"type":"LineString","coordinates":[[-159.0417004,-85.5716845],[-159.0416999,-85.5716848],[-159.0416943,-85.5716881]]}},{"type":"Feature","id":"3498C6","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"A-ROOF","Color":256,"EntityHandle":"3498C6","_geo":false,"_id":"3498C6"},"geometry":{"type":"LineString","coordinates":[[-159.0416936,-85.5716885],[-159.0416935,-85.5716886],[-159.0416934,-85.5716887]]}},{"type":"Feature","id":"3498C7","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"3498C7","_geo":false,"_id":"3498C7"},"geometry":{"type":"LineString","coordinates":[[-159.0416921,-85.5716894],[-159.0416877,-85.5716923]]}},{"type":"Feature","id":"3498C8","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"3498C8","_geo":false,"_id":"3498C8"},"geometry":{"type":"LineString","coordinates":[[-159.0416877,-85.5716923],[-159.0408312,-85.5716807]]}},{"type":"Feature","id":"3498C9","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"A-ROOF","Color":256,"EntityHandle":"3498C9","_geo":false,"_id":"3498C9"},"geometry":{"type":"LineString","coordinates":[[-159.0408312,-85.5716807],[-159.0408738,-85.571662]]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "3490A7",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbBlockReference",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "name": "FP_1-04 PLANO DE CUBIERTA",
+        "EntityHandle": "3490A7",
+        "_geo": false,
+        "_id": "3490A7"
+      },
+      "geometry": { "type": "Point", "coordinates": [-159.0465375, -85.570635] }
+    },
+    {
+      "type": "Feature",
+      "id": "3490A8",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3490A8",
+        "_geo": false,
+        "_id": "3490A8"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427322, -85.5717653],
+          [-159.0427322, -85.5717654]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3490A9",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3490A9",
+        "_geo": false,
+        "_id": "3490A9"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427427, -85.5717693],
+          [-159.0427428, -85.5717693]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3490AA",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3490AA",
+        "_geo": false,
+        "_id": "3490AA"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427542, -85.5717732],
+          [-159.0427543, -85.5717732]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34929A",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34929A",
+        "_geo": false,
+        "_id": "34929A"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.042734, -85.5716885],
+          [-159.0427263, -85.5716921],
+          [-159.0427261, -85.5716922]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34929B",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34929B",
+        "_geo": false,
+        "_id": "34929B"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427237, -85.5716934],
+          [-159.0427194, -85.5716957],
+          [-159.042719, -85.5716959]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34929C",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34929C",
+        "_geo": false,
+        "_id": "34929C"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427165, -85.5716974],
+          [-159.0427133, -85.5716993],
+          [-159.0427128, -85.5716996]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34929D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34929D",
+        "_geo": false,
+        "_id": "34929D"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427104, -85.5717012],
+          [-159.042708, -85.571703],
+          [-159.0427075, -85.5717033]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34929E",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34929E",
+        "_geo": false,
+        "_id": "34929E"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427054, -85.571705],
+          [-159.0427035, -85.5717066],
+          [-159.042703, -85.5717071]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34929F",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34929F",
+        "_geo": false,
+        "_id": "34929F"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427012, -85.5717088],
+          [-159.0426999, -85.5717102],
+          [-159.0426993, -85.5717108]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3492A0",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3492A0",
+        "_geo": false,
+        "_id": "3492A0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.042698, -85.5717125],
+          [-159.042697, -85.5717139],
+          [-159.0426966, -85.5717146]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3492A1",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3492A1",
+        "_geo": false,
+        "_id": "3492A1"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0426956, -85.5717163],
+          [-159.042695, -85.5717175],
+          [-159.0426947, -85.5717183]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3492A2",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3492A2",
+        "_geo": false,
+        "_id": "3492A2"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0426941, -85.57172],
+          [-159.0426938, -85.5717211],
+          [-159.0426936, -85.5717221]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3492A3",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3492A3",
+        "_geo": false,
+        "_id": "3492A3"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0426935, -85.5717238],
+          [-159.0426934, -85.5717248]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3492A4",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3492A4",
+        "_geo": false,
+        "_id": "3492A4"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0426934, -85.5717248],
+          [-159.0416762, -85.5717249]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3492A5",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3492A5",
+        "_geo": false,
+        "_id": "3492A5"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0426934, -85.5717248],
+          [-159.0426935, -85.5717258]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3492A6",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3492A6",
+        "_geo": false,
+        "_id": "3492A6"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0426937, -85.5717275],
+          [-159.0426939, -85.5717284],
+          [-159.0426942, -85.5717296]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3492A7",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3492A7",
+        "_geo": false,
+        "_id": "3492A7"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0426948, -85.5717313],
+          [-159.0426952, -85.5717321],
+          [-159.0426958, -85.5717333]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3492A8",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3492A8",
+        "_geo": false,
+        "_id": "3492A8"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0426968, -85.571735],
+          [-159.0426972, -85.5717357],
+          [-159.0426982, -85.5717371]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3492A9",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3492A9",
+        "_geo": false,
+        "_id": "3492A9"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0426996, -85.5717388],
+          [-159.0427001, -85.5717394],
+          [-159.0427015, -85.5717408]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3492AA",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3492AA",
+        "_geo": false,
+        "_id": "3492AA"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427033, -85.5717425],
+          [-159.0427039, -85.571743],
+          [-159.0427058, -85.5717446]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3492AB",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3492AB",
+        "_geo": false,
+        "_id": "3492AB"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427079, -85.5717462],
+          [-159.0427084, -85.5717466],
+          [-159.0427109, -85.5717484]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3492AC",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3492AC",
+        "_geo": false,
+        "_id": "3492AC"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427133, -85.57175],
+          [-159.0427138, -85.5717503],
+          [-159.042717, -85.5717522]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3492AD",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3492AD",
+        "_geo": false,
+        "_id": "3492AD"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427196, -85.5717537],
+          [-159.0427199, -85.5717539],
+          [-159.0427243, -85.5717562]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3492AE",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3492AE",
+        "_geo": false,
+        "_id": "3492AE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427267, -85.5717574],
+          [-159.0427269, -85.5717575],
+          [-159.0427347, -85.5717611]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "349399",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "349399",
+        "_geo": false,
+        "_id": "349399"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0440228, -85.5718774],
+          [-159.0443379, -85.5718944]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34939B",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34939B",
+        "_geo": false,
+        "_id": "34939B"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0443663, -85.5718986],
+          [-159.0445232, -85.5719071]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34939D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34939D",
+        "_geo": false,
+        "_id": "34939D"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0445961, -85.5718985],
+          [-159.0444325, -85.5718898]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34939F",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34939F",
+        "_geo": false,
+        "_id": "34939F"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0443809, -85.5718896],
+          [-159.0440848, -85.5718718]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3497A9",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbBlockReference",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "name": "FP_56-04 PLANO DE CUBIERTA",
+        "EntityHandle": "3497A9",
+        "_geo": false,
+        "_id": "3497A9"
+      },
+      "geometry": { "type": "Point", "coordinates": [-159.0465375, -85.570635] }
+    },
+    {
+      "type": "Feature",
+      "id": "3497BD",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3497BD",
+        "_geo": false,
+        "_id": "3497BD"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0444307, -85.5719465],
+          [-159.0444303, -85.5719465]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34986B",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbBlockReference",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "name": "FP_57-04 PLANO DE CUBIERTA",
+        "EntityHandle": "34986B",
+        "_geo": false,
+        "_id": "34986B"
+      },
+      "geometry": { "type": "Point", "coordinates": [-159.0465375, -85.570635] }
+    },
+    {
+      "type": "Feature",
+      "id": "34986C",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbBlockReference",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "name": "FP_58-04 PLANO DE CUBIERTA",
+        "EntityHandle": "34986C",
+        "_geo": false,
+        "_id": "34986C"
+      },
+      "geometry": { "type": "Point", "coordinates": [-159.0465375, -85.570635] }
+    },
+    {
+      "type": "Feature",
+      "id": "34986D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbBlockReference",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "name": "FP_59-04 PLANO DE CUBIERTA",
+        "EntityHandle": "34986D",
+        "_geo": false,
+        "_id": "34986D"
+      },
+      "geometry": { "type": "Point", "coordinates": [-159.0465375, -85.570635] }
+    },
+    {
+      "type": "Feature",
+      "id": "34986E",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbBlockReference",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "name": "FP_60-04 PLANO DE CUBIERTA",
+        "EntityHandle": "34986E",
+        "_geo": false,
+        "_id": "34986E"
+      },
+      "geometry": { "type": "Point", "coordinates": [-159.0465375, -85.570635] }
+    },
+    {
+      "type": "Feature",
+      "id": "34986F",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbBlockReference",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "name": "FP_61-04 PLANO DE CUBIERTA",
+        "EntityHandle": "34986F",
+        "_geo": false,
+        "_id": "34986F"
+      },
+      "geometry": { "type": "Point", "coordinates": [-159.0465375, -85.570635] }
+    },
+    {
+      "type": "Feature",
+      "id": "349870",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbBlockReference",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "name": "FP_62-04 PLANO DE CUBIERTA",
+        "EntityHandle": "349870",
+        "_geo": false,
+        "_id": "349870"
+      },
+      "geometry": { "type": "Point", "coordinates": [-159.0465375, -85.570635] }
+    },
+    {
+      "type": "Feature",
+      "id": "349871",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "349871",
+        "_geo": false,
+        "_id": "349871"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0457509, -85.5720425],
+          [-159.0457353, -85.5720424],
+          [-159.0457197, -85.5720423],
+          [-159.0457041, -85.5720422],
+          [-159.0456885, -85.5720421],
+          [-159.0456729, -85.572042],
+          [-159.0456572, -85.5720419],
+          [-159.0456416, -85.5720417],
+          [-159.045626, -85.5720416],
+          [-159.0456104, -85.5720415]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "349874",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "349874",
+        "_geo": false,
+        "_id": "349874"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0464951, -85.5720475],
+          [-159.0457509, -85.5720425]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34987D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34987D",
+        "_geo": false,
+        "_id": "34987D"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0467342, -85.5720491],
+          [-159.0467076, -85.5720489],
+          [-159.0466811, -85.5720487],
+          [-159.0466545, -85.5720485],
+          [-159.0466279, -85.5720483],
+          [-159.0466014, -85.5720482],
+          [-159.0465748, -85.572048],
+          [-159.0465482, -85.5720478],
+          [-159.0465216, -85.5720476],
+          [-159.0464951, -85.5720475]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "349881",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "349881",
+        "_geo": false,
+        "_id": "349881"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427886, -85.5717758],
+          [-159.0427888, -85.5717759]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "349882",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "349882",
+        "_geo": false,
+        "_id": "349882"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427937, -85.5717774],
+          [-159.0427939, -85.5717774]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "349883",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "349883",
+        "_geo": false,
+        "_id": "349883"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427991, -85.5717789],
+          [-159.0427993, -85.571779]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "349884",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "349884",
+        "_geo": false,
+        "_id": "349884"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0428047, -85.5717805],
+          [-159.0428049, -85.5717806]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "349885",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "349885",
+        "_geo": false,
+        "_id": "349885"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0428105, -85.5717821],
+          [-159.0428107, -85.5717822]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "349886",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "349886",
+        "_geo": false,
+        "_id": "349886"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0428166, -85.5717838],
+          [-159.0428167, -85.5717838]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "349887",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "349887",
+        "_geo": false,
+        "_id": "349887"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0428229, -85.5717854],
+          [-159.042823, -85.5717854]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "349888",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "349888",
+        "_geo": false,
+        "_id": "349888"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0428294, -85.571787],
+          [-159.0428295, -85.5717871]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "349889",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "349889",
+        "_geo": false,
+        "_id": "349889"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0428361, -85.5717887],
+          [-159.0428362, -85.5717887]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34988A",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34988A",
+        "_geo": false,
+        "_id": "34988A"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0428431, -85.5717903],
+          [-159.0428432, -85.5717904]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34988B",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34988B",
+        "_geo": false,
+        "_id": "34988B"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0428503, -85.571792],
+          [-159.0428504, -85.571792]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34988C",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34988C",
+        "_geo": false,
+        "_id": "34988C"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0428576, -85.5717937],
+          [-159.0428577, -85.5717937]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34988D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34988D",
+        "_geo": false,
+        "_id": "34988D"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0428653, -85.5717953],
+          [-159.0428653, -85.5717953]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34988E",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34988E",
+        "_geo": false,
+        "_id": "34988E"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0428731, -85.571797],
+          [-159.0428731, -85.571797]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34988F",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34988F",
+        "_geo": false,
+        "_id": "34988F"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0428811, -85.5717987],
+          [-159.0428811, -85.5717987]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "349890",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "349890",
+        "_geo": false,
+        "_id": "349890"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0428893, -85.5718003],
+          [-159.0428894, -85.5718003]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34989A",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34989A",
+        "_geo": false,
+        "_id": "34989A"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427224, -85.5717472],
+          [-159.0427224, -85.5717473]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34989B",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34989B",
+        "_geo": false,
+        "_id": "34989B"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427237, -85.5717481],
+          [-159.0427237, -85.5717481]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34989C",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34989C",
+        "_geo": false,
+        "_id": "34989C"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.042725, -85.571749],
+          [-159.042725, -85.571749]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34989D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34989D",
+        "_geo": false,
+        "_id": "34989D"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427263, -85.5717498],
+          [-159.0427263, -85.5717499]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34989E",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34989E",
+        "_geo": false,
+        "_id": "34989E"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427277, -85.5717507],
+          [-159.0427277, -85.5717507]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34989F",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "34989F",
+        "_geo": false,
+        "_id": "34989F"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0427291, -85.5717516],
+          [-159.0427291, -85.5717516]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3498C1",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3498C1",
+        "_geo": false,
+        "_id": "3498C1"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0408738, -85.571662],
+          [-159.0417231, -85.5716736]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3498C2",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3498C2",
+        "_geo": false,
+        "_id": "3498C2"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0417231, -85.5716736],
+          [-159.0417225, -85.5716739]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3498C3",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3498C3",
+        "_geo": false,
+        "_id": "3498C3"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0417172, -85.5716762],
+          [-159.0417147, -85.5716773],
+          [-159.0417122, -85.5716785]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3498C4",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3498C4",
+        "_geo": false,
+        "_id": "3498C4"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0417084, -85.5716804],
+          [-159.041707, -85.5716811],
+          [-159.0417035, -85.5716829]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3498C5",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3498C5",
+        "_geo": false,
+        "_id": "3498C5"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0417004, -85.5716845],
+          [-159.0416999, -85.5716848],
+          [-159.0416943, -85.5716881]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3498C6",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3498C6",
+        "_geo": false,
+        "_id": "3498C6"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0416936, -85.5716885],
+          [-159.0416935, -85.5716886],
+          [-159.0416934, -85.5716887]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3498C7",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3498C7",
+        "_geo": false,
+        "_id": "3498C7"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0416921, -85.5716894],
+          [-159.0416877, -85.5716923]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3498C8",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3498C8",
+        "_geo": false,
+        "_id": "3498C8"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0416877, -85.5716923],
+          [-159.0408312, -85.5716807]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3498C9",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "A-ROOF",
+        "Color": 256,
+        "EntityHandle": "3498C9",
+        "_geo": false,
+        "_id": "3498C9"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.0408312, -85.5716807],
+          [-159.0408738, -85.571662]
+        ]
+      }
+    }
+  ]
+}

@@ -1,1 +1,58 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"31AAFB","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"AREA COLCAPAMPA","Color":0,"EntityHandle":"31AAFB","_geo":true,"_id":"31AAFB"},"geometry":{"type":"LineString","coordinates":[[-66.169331,-18.6983616],[-66.1694301,-18.6985414],[-66.1695978,-18.6983092],[-66.1695492,-18.6982356],[-66.169331,-18.6983616]]}},{"type":"Feature","id":"31AAFC","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"AREA COLCAPAMPA","Color":0,"EntityHandle":"31AAFC","_geo":true,"_id":"31AAFC"},"geometry":{"type":"Polygon","coordinates":[[[-66.1690305,-18.6982219],[-66.169251,-18.698481],[-66.1692516,-18.6984817],[-66.1693625,-18.6984066],[-66.1693529,-18.6983911],[-66.1694331,-18.6983459],[-66.1694133,-18.6983151],[-66.1695491,-18.6982385],[-66.1694514,-18.6979054],[-66.1692326,-18.698006],[-66.1691669,-18.6980696],[-66.1690305,-18.6982219]]]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "31AAFB",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "AREA COLCAPAMPA",
+        "Color": 0,
+        "EntityHandle": "31AAFB",
+        "_geo": true,
+        "_id": "31AAFB"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.169331, -18.6983616],
+          [-66.1694301, -18.6985414],
+          [-66.1695978, -18.6983092],
+          [-66.1695492, -18.6982356],
+          [-66.169331, -18.6983616]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "31AAFC",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "AREA COLCAPAMPA",
+        "Color": 0,
+        "EntityHandle": "31AAFC",
+        "_geo": true,
+        "_id": "31AAFC"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-66.1690305, -18.6982219],
+            [-66.169251, -18.698481],
+            [-66.1692516, -18.6984817],
+            [-66.1693625, -18.6984066],
+            [-66.1693529, -18.6983911],
+            [-66.1694331, -18.6983459],
+            [-66.1694133, -18.6983151],
+            [-66.1695491, -18.6982385],
+            [-66.1694514, -18.6979054],
+            [-66.1692326, -18.698006],
+            [-66.1691669, -18.6980696],
+            [-66.1690305, -18.6982219]
+          ]
+        ]
+      }
+    }
+  ]
+}

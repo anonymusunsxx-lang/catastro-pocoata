@@ -1,1 +1,311 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"2B22CC","properties":{"SubClasses":"AcDbEntity : AcDbPoint","Layer":"lotes interior","Color":256,"EntityHandle":"2B22CC","_geo":true,"_id":"2B22CC"},"geometry":{"type":"Point","coordinates":[-66.1641344,-18.7011852]}},{"type":"Feature","id":"2B22CE","properties":{"SubClasses":"AcDbEntity : AcDbPoint","Layer":"lotes interior","Color":256,"EntityHandle":"2B22CE","_geo":true,"_id":"2B22CE"},"geometry":{"type":"Point","coordinates":[-66.1666435,-18.7003336]}},{"type":"Feature","id":"2B230C","properties":{"SubClasses":"AcDbEntity : AcDbPoint","Layer":"lotes interior","Color":256,"EntityHandle":"2B230C","_geo":true,"_id":"2B230C"},"geometry":{"type":"Point","coordinates":[-66.1665665,-18.7003723]}},{"type":"Feature","id":"2B230D","properties":{"SubClasses":"AcDbEntity : AcDbPoint","Layer":"lotes interior","Color":5,"EntityHandle":"2B230D","_geo":true,"_id":"2B230D"},"geometry":{"type":"Point","coordinates":[-66.1667226,-18.7002989]}},{"type":"Feature","id":"2B230E","properties":{"SubClasses":"AcDbEntity : AcDbPoint","Layer":"lotes interior","Color":256,"EntityHandle":"2B230E","_geo":true,"_id":"2B230E"},"geometry":{"type":"Point","coordinates":[-66.1654698,-18.7004879]}},{"type":"Feature","id":"2B230F","properties":{"SubClasses":"AcDbEntity : AcDbPoint","Layer":"lotes interior","Color":256,"EntityHandle":"2B230F","_geo":true,"_id":"2B230F"},"geometry":{"type":"Point","coordinates":[-66.1655618,-18.7004372]}},{"type":"Feature","id":"2B2346","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"lotes interior","Color":256,"EntityHandle":"2B2346","_geo":true,"_id":"2B2346"},"geometry":{"type":"LineString","coordinates":[[-66.1692403,-18.6983238],[-66.1691588,-18.6983824]]}},{"type":"Feature","id":"2B2349","properties":{"SubClasses":"AcDbEntity : AcDbPoint","Layer":"lotes interior","Color":256,"EntityHandle":"2B2349","_geo":true,"_id":"2B2349"},"geometry":{"type":"Point","coordinates":[-66.1641331,-18.7011859]}},{"type":"Feature","id":"2B238F","properties":{"SubClasses":"AcDbEntity : AcDbPoint","Layer":"lotes interior","Color":256,"EntityHandle":"2B238F","_geo":true,"_id":"2B238F"},"geometry":{"type":"Point","coordinates":[-66.1641331,-18.7011859]}},{"type":"Feature","id":"2B2390","properties":{"SubClasses":"AcDbEntity : AcDbPoint","Layer":"lotes interior","Color":256,"EntityHandle":"2B2390","_geo":true,"_id":"2B2390"},"geometry":{"type":"Point","coordinates":[-66.1648243,-18.700822]}},{"type":"Feature","id":"2B2391","properties":{"SubClasses":"AcDbEntity : AcDbPoint","Layer":"lotes interior","Color":256,"EntityHandle":"2B2391","_geo":true,"_id":"2B2391"},"geometry":{"type":"Point","coordinates":[-66.1654685,-18.7004886]}},{"type":"Feature","id":"2B2392","properties":{"SubClasses":"AcDbEntity : AcDbPoint","Layer":"lotes interior","Color":256,"EntityHandle":"2B2392","_geo":true,"_id":"2B2392"},"geometry":{"type":"Point","coordinates":[-66.1655605,-18.700438]}},{"type":"Feature","id":"2B2393","properties":{"SubClasses":"AcDbEntity : AcDbPoint","Layer":"lotes interior","Color":256,"EntityHandle":"2B2393","_geo":true,"_id":"2B2393"},"geometry":{"type":"Point","coordinates":[-66.1656525,-18.7003873]}},{"type":"Feature","id":"2B23B4","properties":{"SubClasses":"AcDbEntity : AcDbPoint","Layer":"lotes interior","Color":256,"EntityHandle":"2B23B4","_geo":true,"_id":"2B23B4"},"geometry":{"type":"Point","coordinates":[-66.1678886,-18.7012342]}},{"type":"Feature","id":"2B23B5","properties":{"SubClasses":"AcDbEntity : AcDbPoint","Layer":"lotes interior","Color":256,"EntityHandle":"2B23B5","_geo":true,"_id":"2B23B5"},"geometry":{"type":"Point","coordinates":[-66.1678998,-18.7011289]}},{"type":"Feature","id":"2B85D2","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"lotes interior","Color":256,"EntityHandle":"2B85D2","_geo":true,"_id":"2B85D2"},"geometry":{"type":"LineString","coordinates":[[-66.1555751,-18.6987894],[-66.1555518,-18.6989404],[-66.1555362,-18.6989375],[-66.1554996,-18.6989278],[-66.1554392,-18.698917],[-66.1554047,-18.6989137],[-66.1553499,-18.6989136],[-66.1553278,-18.6989125],[-66.1553113,-18.6989085],[-66.1552352,-18.6988768],[-66.1551629,-18.6988296],[-66.155097,-18.6987724],[-66.1550326,-18.6987168],[-66.1549474,-18.6986273],[-66.1549015,-18.6985756],[-66.1548756,-18.6985531],[-66.154719,-18.6984502],[-66.1545701,-18.6983588],[-66.154498,-18.6983124],[-66.1542599,-18.6981446],[-66.1541723,-18.6980702],[-66.1540722,-18.6979675],[-66.1539476,-18.697816],[-66.1537878,-18.6975779],[-66.1537016,-18.6974428],[-66.1535757,-18.6972753],[-66.1535356,-18.6972242],[-66.1534914,-18.697181],[-66.1534372,-18.6971399],[-66.1534018,-18.6971185],[-66.1533489,-18.6970987],[-66.1532946,-18.6970756],[-66.1531921,-18.6969825],[-66.153139,-18.6968947],[-66.1529501,-18.6965695],[-66.1528723,-18.6963669],[-66.1527644,-18.6960031],[-66.1526846,-18.6957599],[-66.1526465,-18.6955971],[-66.1526316,-18.6954295],[-66.1526422,-18.6953007],[-66.1526421,-18.695206],[-66.1526533,-18.6949347],[-66.1526523,-18.6947351],[-66.1526284,-18.694627],[-66.1525753,-18.6945004],[-66.1525535,-18.6944077],[-66.1525804,-18.6943341],[-66.1527371,-18.6941207],[-66.1528538,-18.6939615],[-66.1529411,-18.6938101],[-66.1529941,-18.6937409],[-66.1530322,-18.6937095],[-66.1530565,-18.6937028],[-66.1530814,-18.6937135],[-66.1531151,-18.6937459],[-66.1531494,-18.6937942],[-66.1531925,-18.6938633],[-66.1532258,-18.6939187],[-66.1532774,-18.6939918],[-66.1534982,-18.6942261],[-66.1536943,-18.6945155],[-66.1538476,-18.6947656],[-66.1539091,-18.6949149],[-66.1539679,-18.6950236],[-66.153971,-18.695041],[-66.1539605,-18.6950743],[-66.1539577,-18.6950906],[-66.1539623,-18.6951028],[-66.1540636,-18.6952556],[-66.1541266,-18.6953382],[-66.154134,-18.6953624],[-66.154147,-18.6954342],[-66.1541548,-18.6954547],[-66.1541958,-18.6955162],[-66.1542528,-18.6955918],[-66.1542583,-18.6956238],[-66.154258,-18.6956437],[-66.1542688,-18.6956582],[-66.1543158,-18.6956868],[-66.1543764,-18.6957052],[-66.1545763,-18.6957377],[-66.1546354,-18.6957505],[-66.1546721,-18.6957646],[-66.1546959,-18.6957849],[-66.1547368,-18.6958333],[-66.1547693,-18.6958522],[-66.154862,-18.6958788]]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "2B22CC",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbPoint",
+        "Layer": "lotes interior",
+        "Color": 256,
+        "EntityHandle": "2B22CC",
+        "_geo": true,
+        "_id": "2B22CC"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1641344, -18.7011852] }
+    },
+    {
+      "type": "Feature",
+      "id": "2B22CE",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbPoint",
+        "Layer": "lotes interior",
+        "Color": 256,
+        "EntityHandle": "2B22CE",
+        "_geo": true,
+        "_id": "2B22CE"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1666435, -18.7003336] }
+    },
+    {
+      "type": "Feature",
+      "id": "2B230C",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbPoint",
+        "Layer": "lotes interior",
+        "Color": 256,
+        "EntityHandle": "2B230C",
+        "_geo": true,
+        "_id": "2B230C"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1665665, -18.7003723] }
+    },
+    {
+      "type": "Feature",
+      "id": "2B230D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbPoint",
+        "Layer": "lotes interior",
+        "Color": 5,
+        "EntityHandle": "2B230D",
+        "_geo": true,
+        "_id": "2B230D"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1667226, -18.7002989] }
+    },
+    {
+      "type": "Feature",
+      "id": "2B230E",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbPoint",
+        "Layer": "lotes interior",
+        "Color": 256,
+        "EntityHandle": "2B230E",
+        "_geo": true,
+        "_id": "2B230E"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1654698, -18.7004879] }
+    },
+    {
+      "type": "Feature",
+      "id": "2B230F",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbPoint",
+        "Layer": "lotes interior",
+        "Color": 256,
+        "EntityHandle": "2B230F",
+        "_geo": true,
+        "_id": "2B230F"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1655618, -18.7004372] }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2346",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "lotes interior",
+        "Color": 256,
+        "EntityHandle": "2B2346",
+        "_geo": true,
+        "_id": "2B2346"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1692403, -18.6983238],
+          [-66.1691588, -18.6983824]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2349",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbPoint",
+        "Layer": "lotes interior",
+        "Color": 256,
+        "EntityHandle": "2B2349",
+        "_geo": true,
+        "_id": "2B2349"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1641331, -18.7011859] }
+    },
+    {
+      "type": "Feature",
+      "id": "2B238F",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbPoint",
+        "Layer": "lotes interior",
+        "Color": 256,
+        "EntityHandle": "2B238F",
+        "_geo": true,
+        "_id": "2B238F"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1641331, -18.7011859] }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2390",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbPoint",
+        "Layer": "lotes interior",
+        "Color": 256,
+        "EntityHandle": "2B2390",
+        "_geo": true,
+        "_id": "2B2390"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1648243, -18.700822] }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2391",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbPoint",
+        "Layer": "lotes interior",
+        "Color": 256,
+        "EntityHandle": "2B2391",
+        "_geo": true,
+        "_id": "2B2391"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1654685, -18.7004886] }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2392",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbPoint",
+        "Layer": "lotes interior",
+        "Color": 256,
+        "EntityHandle": "2B2392",
+        "_geo": true,
+        "_id": "2B2392"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1655605, -18.700438] }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2393",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbPoint",
+        "Layer": "lotes interior",
+        "Color": 256,
+        "EntityHandle": "2B2393",
+        "_geo": true,
+        "_id": "2B2393"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1656525, -18.7003873] }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23B4",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbPoint",
+        "Layer": "lotes interior",
+        "Color": 256,
+        "EntityHandle": "2B23B4",
+        "_geo": true,
+        "_id": "2B23B4"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1678886, -18.7012342] }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23B5",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbPoint",
+        "Layer": "lotes interior",
+        "Color": 256,
+        "EntityHandle": "2B23B5",
+        "_geo": true,
+        "_id": "2B23B5"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1678998, -18.7011289] }
+    },
+    {
+      "type": "Feature",
+      "id": "2B85D2",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "lotes interior",
+        "Color": 256,
+        "EntityHandle": "2B85D2",
+        "_geo": true,
+        "_id": "2B85D2"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1555751, -18.6987894],
+          [-66.1555518, -18.6989404],
+          [-66.1555362, -18.6989375],
+          [-66.1554996, -18.6989278],
+          [-66.1554392, -18.698917],
+          [-66.1554047, -18.6989137],
+          [-66.1553499, -18.6989136],
+          [-66.1553278, -18.6989125],
+          [-66.1553113, -18.6989085],
+          [-66.1552352, -18.6988768],
+          [-66.1551629, -18.6988296],
+          [-66.155097, -18.6987724],
+          [-66.1550326, -18.6987168],
+          [-66.1549474, -18.6986273],
+          [-66.1549015, -18.6985756],
+          [-66.1548756, -18.6985531],
+          [-66.154719, -18.6984502],
+          [-66.1545701, -18.6983588],
+          [-66.154498, -18.6983124],
+          [-66.1542599, -18.6981446],
+          [-66.1541723, -18.6980702],
+          [-66.1540722, -18.6979675],
+          [-66.1539476, -18.697816],
+          [-66.1537878, -18.6975779],
+          [-66.1537016, -18.6974428],
+          [-66.1535757, -18.6972753],
+          [-66.1535356, -18.6972242],
+          [-66.1534914, -18.697181],
+          [-66.1534372, -18.6971399],
+          [-66.1534018, -18.6971185],
+          [-66.1533489, -18.6970987],
+          [-66.1532946, -18.6970756],
+          [-66.1531921, -18.6969825],
+          [-66.153139, -18.6968947],
+          [-66.1529501, -18.6965695],
+          [-66.1528723, -18.6963669],
+          [-66.1527644, -18.6960031],
+          [-66.1526846, -18.6957599],
+          [-66.1526465, -18.6955971],
+          [-66.1526316, -18.6954295],
+          [-66.1526422, -18.6953007],
+          [-66.1526421, -18.695206],
+          [-66.1526533, -18.6949347],
+          [-66.1526523, -18.6947351],
+          [-66.1526284, -18.694627],
+          [-66.1525753, -18.6945004],
+          [-66.1525535, -18.6944077],
+          [-66.1525804, -18.6943341],
+          [-66.1527371, -18.6941207],
+          [-66.1528538, -18.6939615],
+          [-66.1529411, -18.6938101],
+          [-66.1529941, -18.6937409],
+          [-66.1530322, -18.6937095],
+          [-66.1530565, -18.6937028],
+          [-66.1530814, -18.6937135],
+          [-66.1531151, -18.6937459],
+          [-66.1531494, -18.6937942],
+          [-66.1531925, -18.6938633],
+          [-66.1532258, -18.6939187],
+          [-66.1532774, -18.6939918],
+          [-66.1534982, -18.6942261],
+          [-66.1536943, -18.6945155],
+          [-66.1538476, -18.6947656],
+          [-66.1539091, -18.6949149],
+          [-66.1539679, -18.6950236],
+          [-66.153971, -18.695041],
+          [-66.1539605, -18.6950743],
+          [-66.1539577, -18.6950906],
+          [-66.1539623, -18.6951028],
+          [-66.1540636, -18.6952556],
+          [-66.1541266, -18.6953382],
+          [-66.154134, -18.6953624],
+          [-66.154147, -18.6954342],
+          [-66.1541548, -18.6954547],
+          [-66.1541958, -18.6955162],
+          [-66.1542528, -18.6955918],
+          [-66.1542583, -18.6956238],
+          [-66.154258, -18.6956437],
+          [-66.1542688, -18.6956582],
+          [-66.1543158, -18.6956868],
+          [-66.1543764, -18.6957052],
+          [-66.1545763, -18.6957377],
+          [-66.1546354, -18.6957505],
+          [-66.1546721, -18.6957646],
+          [-66.1546959, -18.6957849],
+          [-66.1547368, -18.6958333],
+          [-66.1547693, -18.6958522],
+          [-66.154862, -18.6958788]
+        ]
+      }
+    }
+  ]
+}

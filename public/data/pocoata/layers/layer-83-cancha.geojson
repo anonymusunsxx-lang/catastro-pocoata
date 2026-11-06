@@ -1,1 +1,61 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"2D1E65","properties":{"SubClasses":"AcDbEntity : AcDbBlockReference","Layer":"Cancha","Color":3,"name":"rer","EntityHandle":"2D1E65","_geo":false,"_id":"2D1E65"},"geometry":{"type":"Point","coordinates":[-159.2329618,-85.5261156]}},{"type":"Feature","id":"2D1E66","properties":{"SubClasses":"AcDbEntity : AcDbBlockReference","Layer":"Cancha","Color":3,"name":"rer","EntityHandle":"2D1E66","_geo":false,"_id":"2D1E66"},"geometry":{"type":"Point","coordinates":[-125.3379868,-4.529605]}},{"type":"Feature","id":"2D1E67","properties":{"SubClasses":"AcDbEntity : AcDbBlockReference","Layer":"Cancha","Color":3,"name":"rer","EntityHandle":"2D1E67","_geo":false,"_id":"2D1E67"},"geometry":{"type":"Point","coordinates":[48.6788906,-89.2502332]}},{"type":"Feature","id":"2E834D","properties":{"SubClasses":"AcDbEntity : AcDbBlockReference","Layer":"Cancha","Color":3,"name":"A$C2FEB2BA1","EntityHandle":"2E834D","_geo":false,"_id":"2E834D"},"geometry":{"type":"Point","coordinates":[-159.2329618,-85.5261156]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "2D1E65",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbBlockReference",
+        "Layer": "Cancha",
+        "Color": 3,
+        "name": "rer",
+        "EntityHandle": "2D1E65",
+        "_geo": false,
+        "_id": "2D1E65"
+      },
+      "geometry": { "type": "Point", "coordinates": [-159.2329618, -85.5261156] }
+    },
+    {
+      "type": "Feature",
+      "id": "2D1E66",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbBlockReference",
+        "Layer": "Cancha",
+        "Color": 3,
+        "name": "rer",
+        "EntityHandle": "2D1E66",
+        "_geo": false,
+        "_id": "2D1E66"
+      },
+      "geometry": { "type": "Point", "coordinates": [-125.3379868, -4.529605] }
+    },
+    {
+      "type": "Feature",
+      "id": "2D1E67",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbBlockReference",
+        "Layer": "Cancha",
+        "Color": 3,
+        "name": "rer",
+        "EntityHandle": "2D1E67",
+        "_geo": false,
+        "_id": "2D1E67"
+      },
+      "geometry": { "type": "Point", "coordinates": [48.6788906, -89.2502332] }
+    },
+    {
+      "type": "Feature",
+      "id": "2E834D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbBlockReference",
+        "Layer": "Cancha",
+        "Color": 3,
+        "name": "A$C2FEB2BA1",
+        "EntityHandle": "2E834D",
+        "_geo": false,
+        "_id": "2E834D"
+      },
+      "geometry": { "type": "Point", "coordinates": [-159.2329618, -85.5261156] }
+    }
+  ]
+}

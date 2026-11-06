@@ -1,1 +1,1829 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"285F34","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F34","_geo":true,"_id":"285F34"},"geometry":{"type":"LineString","coordinates":[[-66.1633785,-18.7019743,-3382.487],[-66.1633899,-18.7019761,-3382.487]]}},{"type":"Feature","id":"285F35","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F35","_geo":true,"_id":"285F35"},"geometry":{"type":"LineString","coordinates":[[-66.1633899,-18.7019761,-3382.487],[-66.1634013,-18.701978,-3382.487]]}},{"type":"Feature","id":"285F36","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F36","_geo":true,"_id":"285F36"},"geometry":{"type":"LineString","coordinates":[[-66.1634013,-18.701978,-3382.487],[-66.1634126,-18.7019798,-3382.487]]}},{"type":"Feature","id":"285F37","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F37","_geo":true,"_id":"285F37"},"geometry":{"type":"LineString","coordinates":[[-66.1634126,-18.7019798,-3382.487],[-66.163424,-18.7019816,-3382.487]]}},{"type":"Feature","id":"285F38","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F38","_geo":true,"_id":"285F38"},"geometry":{"type":"LineString","coordinates":[[-66.163424,-18.7019816,-3382.487],[-66.1634353,-18.7019834,-3382.487]]}},{"type":"Feature","id":"285F39","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F39","_geo":true,"_id":"285F39"},"geometry":{"type":"LineString","coordinates":[[-66.1634353,-18.7019834,-3382.487],[-66.1634467,-18.7019851,-3382.487]]}},{"type":"Feature","id":"285F3A","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F3A","_geo":true,"_id":"285F3A"},"geometry":{"type":"LineString","coordinates":[[-66.1634467,-18.7019851,-3382.487],[-66.1634581,-18.7019869,-3382.487]]}},{"type":"Feature","id":"285F3B","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F3B","_geo":true,"_id":"285F3B"},"geometry":{"type":"LineString","coordinates":[[-66.1634581,-18.7019869,-3382.487],[-66.1634695,-18.7019886,-3382.487]]}},{"type":"Feature","id":"285F3C","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F3C","_geo":true,"_id":"285F3C"},"geometry":{"type":"LineString","coordinates":[[-66.1634695,-18.7019886,-3382.487],[-66.1634808,-18.7019903,-3382.487]]}},{"type":"Feature","id":"285F3D","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F3D","_geo":true,"_id":"285F3D"},"geometry":{"type":"LineString","coordinates":[[-66.1634808,-18.7019903,-3382.487],[-66.1634922,-18.701992,-3382.487]]}},{"type":"Feature","id":"285F3E","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F3E","_geo":true,"_id":"285F3E"},"geometry":{"type":"LineString","coordinates":[[-66.1634922,-18.701992,-3382.487],[-66.1635036,-18.7019936,-3382.487]]}},{"type":"Feature","id":"285F3F","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F3F","_geo":true,"_id":"285F3F"},"geometry":{"type":"LineString","coordinates":[[-66.1635036,-18.7019936,-3382.487],[-66.163515,-18.7019952,-3382.487]]}},{"type":"Feature","id":"285F40","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F40","_geo":true,"_id":"285F40"},"geometry":{"type":"LineString","coordinates":[[-66.163515,-18.7019952,-3382.487],[-66.1635264,-18.7019968,-3382.487]]}},{"type":"Feature","id":"285F41","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F41","_geo":true,"_id":"285F41"},"geometry":{"type":"LineString","coordinates":[[-66.1635264,-18.7019968,-3382.487],[-66.1635378,-18.7019983,-3382.487]]}},{"type":"Feature","id":"285F42","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F42","_geo":true,"_id":"285F42"},"geometry":{"type":"LineString","coordinates":[[-66.1635378,-18.7019983,-3382.487],[-66.1635492,-18.7019998,-3382.487]]}},{"type":"Feature","id":"285F43","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F43","_geo":true,"_id":"285F43"},"geometry":{"type":"LineString","coordinates":[[-66.1635492,-18.7019998,-3382.487],[-66.1635607,-18.7020012,-3382.487]]}},{"type":"Feature","id":"285F44","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F44","_geo":true,"_id":"285F44"},"geometry":{"type":"LineString","coordinates":[[-66.1635607,-18.7020012,-3382.487],[-66.1635721,-18.7020026,-3382.487]]}},{"type":"Feature","id":"285F45","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F45","_geo":true,"_id":"285F45"},"geometry":{"type":"LineString","coordinates":[[-66.1635721,-18.7020026,-3382.487],[-66.1635835,-18.7020039,-3382.487]]}},{"type":"Feature","id":"285F46","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F46","_geo":true,"_id":"285F46"},"geometry":{"type":"LineString","coordinates":[[-66.1635835,-18.7020039,-3382.487],[-66.163595,-18.7020051,-3382.487]]}},{"type":"Feature","id":"285F47","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F47","_geo":true,"_id":"285F47"},"geometry":{"type":"LineString","coordinates":[[-66.163595,-18.7020051,-3382.487],[-66.1636064,-18.7020063,-3382.487]]}},{"type":"Feature","id":"285F48","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F48","_geo":true,"_id":"285F48"},"geometry":{"type":"LineString","coordinates":[[-66.1636064,-18.7020063,-3382.487],[-66.1636179,-18.7020075,-3382.487]]}},{"type":"Feature","id":"285F49","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F49","_geo":true,"_id":"285F49"},"geometry":{"type":"LineString","coordinates":[[-66.1636179,-18.7020075,-3382.487],[-66.1636293,-18.7020085,-3382.487]]}},{"type":"Feature","id":"285F4A","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F4A","_geo":true,"_id":"285F4A"},"geometry":{"type":"LineString","coordinates":[[-66.1636293,-18.7020085,-3382.487],[-66.1636408,-18.7020095,-3382.487]]}},{"type":"Feature","id":"285F4B","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F4B","_geo":true,"_id":"285F4B"},"geometry":{"type":"LineString","coordinates":[[-66.1636408,-18.7020095,-3382.487],[-66.1636523,-18.7020104,-3382.487]]}},{"type":"Feature","id":"285F4C","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F4C","_geo":true,"_id":"285F4C"},"geometry":{"type":"LineString","coordinates":[[-66.1636523,-18.7020104,-3382.487],[-66.1636638,-18.7020113,-3382.487]]}},{"type":"Feature","id":"285F4D","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F4D","_geo":true,"_id":"285F4D"},"geometry":{"type":"LineString","coordinates":[[-66.1636638,-18.7020113,-3382.487],[-66.1636753,-18.702012,-3382.487]]}},{"type":"Feature","id":"285F4E","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F4E","_geo":true,"_id":"285F4E"},"geometry":{"type":"LineString","coordinates":[[-66.1636753,-18.702012,-3382.487],[-66.1636868,-18.7020127,-3382.487]]}},{"type":"Feature","id":"285F4F","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F4F","_geo":true,"_id":"285F4F"},"geometry":{"type":"LineString","coordinates":[[-66.1636868,-18.7020127,-3382.487],[-66.1636983,-18.7020132,-3382.487]]}},{"type":"Feature","id":"285F50","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F50","_geo":true,"_id":"285F50"},"geometry":{"type":"LineString","coordinates":[[-66.1636983,-18.7020132,-3382.487],[-66.1637098,-18.7020137,-3382.487]]}},{"type":"Feature","id":"285F51","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F51","_geo":true,"_id":"285F51"},"geometry":{"type":"LineString","coordinates":[[-66.1637098,-18.7020137,-3382.487],[-66.1637213,-18.7020141,-3382.487]]}},{"type":"Feature","id":"285F52","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F52","_geo":true,"_id":"285F52"},"geometry":{"type":"LineString","coordinates":[[-66.1637213,-18.7020141,-3382.487],[-66.1637328,-18.7020144,-3382.487]]}},{"type":"Feature","id":"285F5A","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F5A","_geo":true,"_id":"285F5A"},"geometry":{"type":"LineString","coordinates":[[-66.1641735,-18.7019463,-3382.487],[-66.1641843,-18.7019426,-3382.487]]}},{"type":"Feature","id":"285F5B","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F5B","_geo":true,"_id":"285F5B"},"geometry":{"type":"LineString","coordinates":[[-66.1641843,-18.7019426,-3382.487],[-66.1641951,-18.7019388,-3382.487]]}},{"type":"Feature","id":"285F5C","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F5C","_geo":true,"_id":"285F5C"},"geometry":{"type":"LineString","coordinates":[[-66.1641951,-18.7019388,-3382.487],[-66.1642058,-18.7019348,-3382.487]]}},{"type":"Feature","id":"285F5D","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F5D","_geo":true,"_id":"285F5D"},"geometry":{"type":"LineString","coordinates":[[-66.1642058,-18.7019348,-3382.487],[-66.1642166,-18.7019308,-3382.487]]}},{"type":"Feature","id":"285F5E","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F5E","_geo":true,"_id":"285F5E"},"geometry":{"type":"LineString","coordinates":[[-66.1642166,-18.7019308,-3382.487],[-66.1642273,-18.7019267,-3382.487]]}},{"type":"Feature","id":"285F5F","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F5F","_geo":true,"_id":"285F5F"},"geometry":{"type":"LineString","coordinates":[[-66.1642273,-18.7019267,-3382.487],[-66.1642379,-18.7019226,-3382.487]]}},{"type":"Feature","id":"285F60","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F60","_geo":true,"_id":"285F60"},"geometry":{"type":"LineString","coordinates":[[-66.1642379,-18.7019226,-3382.487],[-66.1642485,-18.7019183,-3382.487]]}},{"type":"Feature","id":"285F61","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F61","_geo":true,"_id":"285F61"},"geometry":{"type":"LineString","coordinates":[[-66.1642485,-18.7019183,-3382.487],[-66.1642591,-18.701914,-3382.487]]}},{"type":"Feature","id":"285F62","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F62","_geo":true,"_id":"285F62"},"geometry":{"type":"LineString","coordinates":[[-66.1642591,-18.701914,-3382.487],[-66.1642697,-18.7019096,-3382.487]]}},{"type":"Feature","id":"285F63","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F63","_geo":true,"_id":"285F63"},"geometry":{"type":"LineString","coordinates":[[-66.1642697,-18.7019096,-3382.487],[-66.1642802,-18.7019051,-3382.487]]}},{"type":"Feature","id":"285F64","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F64","_geo":true,"_id":"285F64"},"geometry":{"type":"LineString","coordinates":[[-66.1642802,-18.7019051,-3382.487],[-66.1642907,-18.7019006,-3382.487]]}},{"type":"Feature","id":"285F65","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F65","_geo":true,"_id":"285F65"},"geometry":{"type":"LineString","coordinates":[[-66.1642907,-18.7019006,-3382.487],[-66.1643012,-18.701896,-3382.487]]}},{"type":"Feature","id":"285F66","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F66","_geo":true,"_id":"285F66"},"geometry":{"type":"LineString","coordinates":[[-66.1643012,-18.701896,-3382.487],[-66.1643116,-18.7018914,-3382.487]]}},{"type":"Feature","id":"285F67","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F67","_geo":true,"_id":"285F67"},"geometry":{"type":"LineString","coordinates":[[-66.1643116,-18.7018914,-3382.487],[-66.164322,-18.7018867,-3382.487]]}},{"type":"Feature","id":"285F68","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F68","_geo":true,"_id":"285F68"},"geometry":{"type":"LineString","coordinates":[[-66.164322,-18.7018867,-3382.487],[-66.1643324,-18.701882,-3382.487]]}},{"type":"Feature","id":"285F69","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F69","_geo":true,"_id":"285F69"},"geometry":{"type":"LineString","coordinates":[[-66.1643324,-18.701882,-3382.487],[-66.1643428,-18.7018772,-3382.487]]}},{"type":"Feature","id":"285F6A","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F6A","_geo":true,"_id":"285F6A"},"geometry":{"type":"LineString","coordinates":[[-66.1643428,-18.7018772,-3382.487],[-66.1643531,-18.7018723,-3382.487]]}},{"type":"Feature","id":"285F6B","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F6B","_geo":true,"_id":"285F6B"},"geometry":{"type":"LineString","coordinates":[[-66.1643531,-18.7018723,-3382.487],[-66.1643634,-18.7018675,-3382.487]]}},{"type":"Feature","id":"285F6C","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F6C","_geo":true,"_id":"285F6C"},"geometry":{"type":"LineString","coordinates":[[-66.1643634,-18.7018675,-3382.487],[-66.1643737,-18.7018625,-3382.487]]}},{"type":"Feature","id":"285F6D","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F6D","_geo":true,"_id":"285F6D"},"geometry":{"type":"LineString","coordinates":[[-66.1643737,-18.7018625,-3382.487],[-66.164384,-18.7018576,-3382.487]]}},{"type":"Feature","id":"285F6E","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F6E","_geo":true,"_id":"285F6E"},"geometry":{"type":"LineString","coordinates":[[-66.164384,-18.7018576,-3382.487],[-66.1643943,-18.7018526,-3382.487]]}},{"type":"Feature","id":"285F6F","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F6F","_geo":true,"_id":"285F6F"},"geometry":{"type":"LineString","coordinates":[[-66.1643943,-18.7018526,-3382.487],[-66.1644045,-18.7018476,-3382.487]]}},{"type":"Feature","id":"285F70","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F70","_geo":true,"_id":"285F70"},"geometry":{"type":"LineString","coordinates":[[-66.1644045,-18.7018476,-3382.487],[-66.1644147,-18.7018426,-3382.487]]}},{"type":"Feature","id":"285F71","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F71","_geo":true,"_id":"285F71"},"geometry":{"type":"LineString","coordinates":[[-66.1644147,-18.7018426,-3382.487],[-66.164425,-18.7018375,-3382.487]]}},{"type":"Feature","id":"285F72","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F72","_geo":true,"_id":"285F72"},"geometry":{"type":"LineString","coordinates":[[-66.164425,-18.7018375,-3382.487],[-66.1644352,-18.7018324,-3382.487]]}},{"type":"Feature","id":"285F73","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F73","_geo":true,"_id":"285F73"},"geometry":{"type":"LineString","coordinates":[[-66.1644352,-18.7018324,-3382.487],[-66.1644454,-18.7018273,-3382.487]]}},{"type":"Feature","id":"285F74","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F74","_geo":true,"_id":"285F74"},"geometry":{"type":"LineString","coordinates":[[-66.1644454,-18.7018273,-3382.487],[-66.1644556,-18.7018222,-3382.487]]}},{"type":"Feature","id":"285F75","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F75","_geo":true,"_id":"285F75"},"geometry":{"type":"LineString","coordinates":[[-66.1644556,-18.7018222,-3382.487],[-66.1644658,-18.7018171,-3382.487]]}},{"type":"Feature","id":"285F76","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F76","_geo":true,"_id":"285F76"},"geometry":{"type":"LineString","coordinates":[[-66.1644658,-18.7018171,-3382.487],[-66.1644759,-18.7018119,-3382.487]]}},{"type":"Feature","id":"285F77","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F77","_geo":true,"_id":"285F77"},"geometry":{"type":"LineString","coordinates":[[-66.1644759,-18.7018119,-3382.487],[-66.1644861,-18.7018068,-3382.487]]}},{"type":"Feature","id":"285F78","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F78","_geo":true,"_id":"285F78"},"geometry":{"type":"LineString","coordinates":[[-66.1644861,-18.7018068,-3382.487],[-66.1644963,-18.7018016,-3382.487]]}},{"type":"Feature","id":"285F79","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F79","_geo":true,"_id":"285F79"},"geometry":{"type":"LineString","coordinates":[[-66.1644963,-18.7018016,-3382.487],[-66.1670275,-18.7005215,-3382.487]]}},{"type":"Feature","id":"285F7A","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F7A","_geo":true,"_id":"285F7A"},"geometry":{"type":"LineString","coordinates":[[-66.1670275,-18.7005215,-3382.487],[-66.1670383,-18.700516,-3382.487]]}},{"type":"Feature","id":"285F7B","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F7B","_geo":true,"_id":"285F7B"},"geometry":{"type":"LineString","coordinates":[[-66.1670383,-18.700516,-3382.487],[-66.1670491,-18.7005105,-3382.487]]}},{"type":"Feature","id":"285F7C","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F7C","_geo":true,"_id":"285F7C"},"geometry":{"type":"LineString","coordinates":[[-66.1670491,-18.7005105,-3382.487],[-66.1670599,-18.7005051,-3382.487]]}},{"type":"Feature","id":"285F7D","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F7D","_geo":true,"_id":"285F7D"},"geometry":{"type":"LineString","coordinates":[[-66.1670599,-18.7005051,-3382.487],[-66.1670706,-18.7004996,-3382.487]]}},{"type":"Feature","id":"285F7E","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F7E","_geo":true,"_id":"285F7E"},"geometry":{"type":"LineString","coordinates":[[-66.1670706,-18.7004996,-3382.487],[-66.1670814,-18.7004941,-3382.487]]}},{"type":"Feature","id":"285F7F","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F7F","_geo":true,"_id":"285F7F"},"geometry":{"type":"LineString","coordinates":[[-66.1670814,-18.7004941,-3382.487],[-66.1670922,-18.7004885,-3382.487]]}},{"type":"Feature","id":"285F80","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F80","_geo":true,"_id":"285F80"},"geometry":{"type":"LineString","coordinates":[[-66.1670922,-18.7004885,-3382.487],[-66.1671029,-18.700483,-3382.487]]}},{"type":"Feature","id":"285F81","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F81","_geo":true,"_id":"285F81"},"geometry":{"type":"LineString","coordinates":[[-66.1671029,-18.700483,-3382.487],[-66.1671136,-18.7004774,-3382.487]]}},{"type":"Feature","id":"285F82","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F82","_geo":true,"_id":"285F82"},"geometry":{"type":"LineString","coordinates":[[-66.1671136,-18.7004774,-3382.487],[-66.1671243,-18.7004717,-3382.487]]}},{"type":"Feature","id":"285F83","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F83","_geo":true,"_id":"285F83"},"geometry":{"type":"LineString","coordinates":[[-66.1671243,-18.7004717,-3382.487],[-66.167135,-18.7004661,-3382.487]]}},{"type":"Feature","id":"285F84","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F84","_geo":true,"_id":"285F84"},"geometry":{"type":"LineString","coordinates":[[-66.167135,-18.7004661,-3382.487],[-66.1671457,-18.7004603,-3382.487]]}},{"type":"Feature","id":"285F85","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F85","_geo":true,"_id":"285F85"},"geometry":{"type":"LineString","coordinates":[[-66.1671457,-18.7004603,-3382.487],[-66.1671563,-18.7004546,-3382.487]]}},{"type":"Feature","id":"285F86","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F86","_geo":true,"_id":"285F86"},"geometry":{"type":"LineString","coordinates":[[-66.1671563,-18.7004546,-3382.487],[-66.1671669,-18.7004487,-3382.487]]}},{"type":"Feature","id":"285F87","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F87","_geo":true,"_id":"285F87"},"geometry":{"type":"LineString","coordinates":[[-66.1671669,-18.7004487,-3382.487],[-66.1671774,-18.7004429,-3382.487]]}},{"type":"Feature","id":"285F88","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F88","_geo":true,"_id":"285F88"},"geometry":{"type":"LineString","coordinates":[[-66.1671774,-18.7004429,-3382.487],[-66.1671879,-18.7004369,-3382.487]]}},{"type":"Feature","id":"285F89","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F89","_geo":true,"_id":"285F89"},"geometry":{"type":"LineString","coordinates":[[-66.1671879,-18.7004369,-3382.487],[-66.1671984,-18.7004309,-3382.487]]}},{"type":"Feature","id":"285F8A","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F8A","_geo":true,"_id":"285F8A"},"geometry":{"type":"LineString","coordinates":[[-66.1671984,-18.7004309,-3382.487],[-66.1672088,-18.7004248,-3382.487]]}},{"type":"Feature","id":"285F8B","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F8B","_geo":true,"_id":"285F8B"},"geometry":{"type":"LineString","coordinates":[[-66.1672088,-18.7004248,-3382.487],[-66.1672192,-18.7004186,-3382.487]]}},{"type":"Feature","id":"285F8C","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F8C","_geo":true,"_id":"285F8C"},"geometry":{"type":"LineString","coordinates":[[-66.1672192,-18.7004186,-3382.487],[-66.1672295,-18.7004123,-3382.487]]}},{"type":"Feature","id":"285F8D","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F8D","_geo":true,"_id":"285F8D"},"geometry":{"type":"LineString","coordinates":[[-66.1672295,-18.7004123,-3382.487],[-66.1672397,-18.700406,-3382.487]]}},{"type":"Feature","id":"285F8E","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F8E","_geo":true,"_id":"285F8E"},"geometry":{"type":"LineString","coordinates":[[-66.1672397,-18.700406,-3382.487],[-66.1672499,-18.7003996,-3382.487]]}},{"type":"Feature","id":"285F8F","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F8F","_geo":true,"_id":"285F8F"},"geometry":{"type":"LineString","coordinates":[[-66.1672499,-18.7003996,-3382.487],[-66.16726,-18.700393,-3382.487]]}},{"type":"Feature","id":"285F90","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F90","_geo":true,"_id":"285F90"},"geometry":{"type":"LineString","coordinates":[[-66.16726,-18.700393,-3382.487],[-66.1672701,-18.7003864,-3382.487]]}},{"type":"Feature","id":"285F91","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F91","_geo":true,"_id":"285F91"},"geometry":{"type":"LineString","coordinates":[[-66.1672701,-18.7003864,-3382.487],[-66.1672801,-18.7003797,-3382.487]]}},{"type":"Feature","id":"285F92","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F92","_geo":true,"_id":"285F92"},"geometry":{"type":"LineString","coordinates":[[-66.1672801,-18.7003797,-3382.487],[-66.16729,-18.7003729,-3382.487]]}},{"type":"Feature","id":"285F93","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F93","_geo":true,"_id":"285F93"},"geometry":{"type":"LineString","coordinates":[[-66.16729,-18.7003729,-3382.487],[-66.1672998,-18.7003659,-3382.487]]}},{"type":"Feature","id":"285F94","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F94","_geo":true,"_id":"285F94"},"geometry":{"type":"LineString","coordinates":[[-66.1672998,-18.7003659,-3382.487],[-66.1673095,-18.7003589,-3382.487]]}},{"type":"Feature","id":"285F95","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F95","_geo":true,"_id":"285F95"},"geometry":{"type":"LineString","coordinates":[[-66.1673095,-18.7003589,-3382.487],[-66.1673191,-18.7003517,-3382.487]]}},{"type":"Feature","id":"285F96","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F96","_geo":true,"_id":"285F96"},"geometry":{"type":"LineString","coordinates":[[-66.1673191,-18.7003517,-3382.487],[-66.1673287,-18.7003444,-3382.487]]}},{"type":"Feature","id":"285F97","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F97","_geo":true,"_id":"285F97"},"geometry":{"type":"LineString","coordinates":[[-66.1673287,-18.7003444,-3382.487],[-66.1673381,-18.700337,-3382.487]]}},{"type":"Feature","id":"285F98","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":92,"EntityHandle":"285F98","_geo":true,"_id":"285F98"},"geometry":{"type":"LineString","coordinates":[[-66.1673381,-18.700337,-3382.487],[-66.1673474,-18.7003295,-3382.487]]}},{"type":"Feature","id":"2B23C4","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":5,"EntityHandle":"2B23C4","_geo":true,"_id":"2B23C4"},"geometry":{"type":"LineString","coordinates":[[-66.1665155,-18.7005859,-3382.487],[-66.1666309,-18.7005276,-3382.487]]}},{"type":"Feature","id":"2B23C5","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"CARRETERA JAIME MENDOSA","Color":5,"EntityHandle":"2B23C5","_geo":true,"_id":"2B23C5"},"geometry":{"type":"LineString","coordinates":[[-66.1666309,-18.7005276,-3382.487],[-66.1667802,-18.7004521,-3382.487]]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "285F34",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F34",
+        "_geo": true,
+        "_id": "285F34"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1633785, -18.7019743, -3382.487],
+          [-66.1633899, -18.7019761, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F35",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F35",
+        "_geo": true,
+        "_id": "285F35"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1633899, -18.7019761, -3382.487],
+          [-66.1634013, -18.701978, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F36",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F36",
+        "_geo": true,
+        "_id": "285F36"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1634013, -18.701978, -3382.487],
+          [-66.1634126, -18.7019798, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F37",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F37",
+        "_geo": true,
+        "_id": "285F37"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1634126, -18.7019798, -3382.487],
+          [-66.163424, -18.7019816, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F38",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F38",
+        "_geo": true,
+        "_id": "285F38"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.163424, -18.7019816, -3382.487],
+          [-66.1634353, -18.7019834, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F39",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F39",
+        "_geo": true,
+        "_id": "285F39"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1634353, -18.7019834, -3382.487],
+          [-66.1634467, -18.7019851, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F3A",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F3A",
+        "_geo": true,
+        "_id": "285F3A"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1634467, -18.7019851, -3382.487],
+          [-66.1634581, -18.7019869, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F3B",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F3B",
+        "_geo": true,
+        "_id": "285F3B"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1634581, -18.7019869, -3382.487],
+          [-66.1634695, -18.7019886, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F3C",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F3C",
+        "_geo": true,
+        "_id": "285F3C"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1634695, -18.7019886, -3382.487],
+          [-66.1634808, -18.7019903, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F3D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F3D",
+        "_geo": true,
+        "_id": "285F3D"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1634808, -18.7019903, -3382.487],
+          [-66.1634922, -18.701992, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F3E",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F3E",
+        "_geo": true,
+        "_id": "285F3E"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1634922, -18.701992, -3382.487],
+          [-66.1635036, -18.7019936, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F3F",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F3F",
+        "_geo": true,
+        "_id": "285F3F"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1635036, -18.7019936, -3382.487],
+          [-66.163515, -18.7019952, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F40",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F40",
+        "_geo": true,
+        "_id": "285F40"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.163515, -18.7019952, -3382.487],
+          [-66.1635264, -18.7019968, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F41",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F41",
+        "_geo": true,
+        "_id": "285F41"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1635264, -18.7019968, -3382.487],
+          [-66.1635378, -18.7019983, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F42",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F42",
+        "_geo": true,
+        "_id": "285F42"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1635378, -18.7019983, -3382.487],
+          [-66.1635492, -18.7019998, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F43",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F43",
+        "_geo": true,
+        "_id": "285F43"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1635492, -18.7019998, -3382.487],
+          [-66.1635607, -18.7020012, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F44",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F44",
+        "_geo": true,
+        "_id": "285F44"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1635607, -18.7020012, -3382.487],
+          [-66.1635721, -18.7020026, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F45",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F45",
+        "_geo": true,
+        "_id": "285F45"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1635721, -18.7020026, -3382.487],
+          [-66.1635835, -18.7020039, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F46",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F46",
+        "_geo": true,
+        "_id": "285F46"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1635835, -18.7020039, -3382.487],
+          [-66.163595, -18.7020051, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F47",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F47",
+        "_geo": true,
+        "_id": "285F47"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.163595, -18.7020051, -3382.487],
+          [-66.1636064, -18.7020063, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F48",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F48",
+        "_geo": true,
+        "_id": "285F48"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1636064, -18.7020063, -3382.487],
+          [-66.1636179, -18.7020075, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F49",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F49",
+        "_geo": true,
+        "_id": "285F49"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1636179, -18.7020075, -3382.487],
+          [-66.1636293, -18.7020085, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F4A",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F4A",
+        "_geo": true,
+        "_id": "285F4A"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1636293, -18.7020085, -3382.487],
+          [-66.1636408, -18.7020095, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F4B",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F4B",
+        "_geo": true,
+        "_id": "285F4B"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1636408, -18.7020095, -3382.487],
+          [-66.1636523, -18.7020104, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F4C",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F4C",
+        "_geo": true,
+        "_id": "285F4C"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1636523, -18.7020104, -3382.487],
+          [-66.1636638, -18.7020113, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F4D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F4D",
+        "_geo": true,
+        "_id": "285F4D"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1636638, -18.7020113, -3382.487],
+          [-66.1636753, -18.702012, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F4E",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F4E",
+        "_geo": true,
+        "_id": "285F4E"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1636753, -18.702012, -3382.487],
+          [-66.1636868, -18.7020127, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F4F",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F4F",
+        "_geo": true,
+        "_id": "285F4F"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1636868, -18.7020127, -3382.487],
+          [-66.1636983, -18.7020132, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F50",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F50",
+        "_geo": true,
+        "_id": "285F50"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1636983, -18.7020132, -3382.487],
+          [-66.1637098, -18.7020137, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F51",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F51",
+        "_geo": true,
+        "_id": "285F51"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1637098, -18.7020137, -3382.487],
+          [-66.1637213, -18.7020141, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F52",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F52",
+        "_geo": true,
+        "_id": "285F52"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1637213, -18.7020141, -3382.487],
+          [-66.1637328, -18.7020144, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F5A",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F5A",
+        "_geo": true,
+        "_id": "285F5A"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1641735, -18.7019463, -3382.487],
+          [-66.1641843, -18.7019426, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F5B",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F5B",
+        "_geo": true,
+        "_id": "285F5B"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1641843, -18.7019426, -3382.487],
+          [-66.1641951, -18.7019388, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F5C",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F5C",
+        "_geo": true,
+        "_id": "285F5C"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1641951, -18.7019388, -3382.487],
+          [-66.1642058, -18.7019348, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F5D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F5D",
+        "_geo": true,
+        "_id": "285F5D"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1642058, -18.7019348, -3382.487],
+          [-66.1642166, -18.7019308, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F5E",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F5E",
+        "_geo": true,
+        "_id": "285F5E"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1642166, -18.7019308, -3382.487],
+          [-66.1642273, -18.7019267, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F5F",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F5F",
+        "_geo": true,
+        "_id": "285F5F"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1642273, -18.7019267, -3382.487],
+          [-66.1642379, -18.7019226, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F60",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F60",
+        "_geo": true,
+        "_id": "285F60"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1642379, -18.7019226, -3382.487],
+          [-66.1642485, -18.7019183, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F61",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F61",
+        "_geo": true,
+        "_id": "285F61"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1642485, -18.7019183, -3382.487],
+          [-66.1642591, -18.701914, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F62",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F62",
+        "_geo": true,
+        "_id": "285F62"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1642591, -18.701914, -3382.487],
+          [-66.1642697, -18.7019096, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F63",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F63",
+        "_geo": true,
+        "_id": "285F63"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1642697, -18.7019096, -3382.487],
+          [-66.1642802, -18.7019051, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F64",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F64",
+        "_geo": true,
+        "_id": "285F64"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1642802, -18.7019051, -3382.487],
+          [-66.1642907, -18.7019006, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F65",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F65",
+        "_geo": true,
+        "_id": "285F65"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1642907, -18.7019006, -3382.487],
+          [-66.1643012, -18.701896, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F66",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F66",
+        "_geo": true,
+        "_id": "285F66"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1643012, -18.701896, -3382.487],
+          [-66.1643116, -18.7018914, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F67",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F67",
+        "_geo": true,
+        "_id": "285F67"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1643116, -18.7018914, -3382.487],
+          [-66.164322, -18.7018867, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F68",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F68",
+        "_geo": true,
+        "_id": "285F68"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.164322, -18.7018867, -3382.487],
+          [-66.1643324, -18.701882, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F69",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F69",
+        "_geo": true,
+        "_id": "285F69"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1643324, -18.701882, -3382.487],
+          [-66.1643428, -18.7018772, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F6A",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F6A",
+        "_geo": true,
+        "_id": "285F6A"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1643428, -18.7018772, -3382.487],
+          [-66.1643531, -18.7018723, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F6B",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F6B",
+        "_geo": true,
+        "_id": "285F6B"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1643531, -18.7018723, -3382.487],
+          [-66.1643634, -18.7018675, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F6C",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F6C",
+        "_geo": true,
+        "_id": "285F6C"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1643634, -18.7018675, -3382.487],
+          [-66.1643737, -18.7018625, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F6D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F6D",
+        "_geo": true,
+        "_id": "285F6D"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1643737, -18.7018625, -3382.487],
+          [-66.164384, -18.7018576, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F6E",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F6E",
+        "_geo": true,
+        "_id": "285F6E"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.164384, -18.7018576, -3382.487],
+          [-66.1643943, -18.7018526, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F6F",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F6F",
+        "_geo": true,
+        "_id": "285F6F"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1643943, -18.7018526, -3382.487],
+          [-66.1644045, -18.7018476, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F70",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F70",
+        "_geo": true,
+        "_id": "285F70"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1644045, -18.7018476, -3382.487],
+          [-66.1644147, -18.7018426, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F71",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F71",
+        "_geo": true,
+        "_id": "285F71"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1644147, -18.7018426, -3382.487],
+          [-66.164425, -18.7018375, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F72",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F72",
+        "_geo": true,
+        "_id": "285F72"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.164425, -18.7018375, -3382.487],
+          [-66.1644352, -18.7018324, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F73",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F73",
+        "_geo": true,
+        "_id": "285F73"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1644352, -18.7018324, -3382.487],
+          [-66.1644454, -18.7018273, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F74",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F74",
+        "_geo": true,
+        "_id": "285F74"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1644454, -18.7018273, -3382.487],
+          [-66.1644556, -18.7018222, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F75",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F75",
+        "_geo": true,
+        "_id": "285F75"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1644556, -18.7018222, -3382.487],
+          [-66.1644658, -18.7018171, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F76",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F76",
+        "_geo": true,
+        "_id": "285F76"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1644658, -18.7018171, -3382.487],
+          [-66.1644759, -18.7018119, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F77",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F77",
+        "_geo": true,
+        "_id": "285F77"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1644759, -18.7018119, -3382.487],
+          [-66.1644861, -18.7018068, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F78",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F78",
+        "_geo": true,
+        "_id": "285F78"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1644861, -18.7018068, -3382.487],
+          [-66.1644963, -18.7018016, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F79",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F79",
+        "_geo": true,
+        "_id": "285F79"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1644963, -18.7018016, -3382.487],
+          [-66.1670275, -18.7005215, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F7A",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F7A",
+        "_geo": true,
+        "_id": "285F7A"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1670275, -18.7005215, -3382.487],
+          [-66.1670383, -18.700516, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F7B",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F7B",
+        "_geo": true,
+        "_id": "285F7B"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1670383, -18.700516, -3382.487],
+          [-66.1670491, -18.7005105, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F7C",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F7C",
+        "_geo": true,
+        "_id": "285F7C"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1670491, -18.7005105, -3382.487],
+          [-66.1670599, -18.7005051, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F7D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F7D",
+        "_geo": true,
+        "_id": "285F7D"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1670599, -18.7005051, -3382.487],
+          [-66.1670706, -18.7004996, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F7E",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F7E",
+        "_geo": true,
+        "_id": "285F7E"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1670706, -18.7004996, -3382.487],
+          [-66.1670814, -18.7004941, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F7F",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F7F",
+        "_geo": true,
+        "_id": "285F7F"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1670814, -18.7004941, -3382.487],
+          [-66.1670922, -18.7004885, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F80",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F80",
+        "_geo": true,
+        "_id": "285F80"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1670922, -18.7004885, -3382.487],
+          [-66.1671029, -18.700483, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F81",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F81",
+        "_geo": true,
+        "_id": "285F81"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1671029, -18.700483, -3382.487],
+          [-66.1671136, -18.7004774, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F82",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F82",
+        "_geo": true,
+        "_id": "285F82"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1671136, -18.7004774, -3382.487],
+          [-66.1671243, -18.7004717, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F83",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F83",
+        "_geo": true,
+        "_id": "285F83"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1671243, -18.7004717, -3382.487],
+          [-66.167135, -18.7004661, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F84",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F84",
+        "_geo": true,
+        "_id": "285F84"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.167135, -18.7004661, -3382.487],
+          [-66.1671457, -18.7004603, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F85",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F85",
+        "_geo": true,
+        "_id": "285F85"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1671457, -18.7004603, -3382.487],
+          [-66.1671563, -18.7004546, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F86",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F86",
+        "_geo": true,
+        "_id": "285F86"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1671563, -18.7004546, -3382.487],
+          [-66.1671669, -18.7004487, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F87",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F87",
+        "_geo": true,
+        "_id": "285F87"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1671669, -18.7004487, -3382.487],
+          [-66.1671774, -18.7004429, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F88",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F88",
+        "_geo": true,
+        "_id": "285F88"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1671774, -18.7004429, -3382.487],
+          [-66.1671879, -18.7004369, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F89",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F89",
+        "_geo": true,
+        "_id": "285F89"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1671879, -18.7004369, -3382.487],
+          [-66.1671984, -18.7004309, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F8A",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F8A",
+        "_geo": true,
+        "_id": "285F8A"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1671984, -18.7004309, -3382.487],
+          [-66.1672088, -18.7004248, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F8B",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F8B",
+        "_geo": true,
+        "_id": "285F8B"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1672088, -18.7004248, -3382.487],
+          [-66.1672192, -18.7004186, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F8C",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F8C",
+        "_geo": true,
+        "_id": "285F8C"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1672192, -18.7004186, -3382.487],
+          [-66.1672295, -18.7004123, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F8D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F8D",
+        "_geo": true,
+        "_id": "285F8D"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1672295, -18.7004123, -3382.487],
+          [-66.1672397, -18.700406, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F8E",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F8E",
+        "_geo": true,
+        "_id": "285F8E"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1672397, -18.700406, -3382.487],
+          [-66.1672499, -18.7003996, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F8F",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F8F",
+        "_geo": true,
+        "_id": "285F8F"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1672499, -18.7003996, -3382.487],
+          [-66.16726, -18.700393, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F90",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F90",
+        "_geo": true,
+        "_id": "285F90"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.16726, -18.700393, -3382.487],
+          [-66.1672701, -18.7003864, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F91",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F91",
+        "_geo": true,
+        "_id": "285F91"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1672701, -18.7003864, -3382.487],
+          [-66.1672801, -18.7003797, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F92",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F92",
+        "_geo": true,
+        "_id": "285F92"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1672801, -18.7003797, -3382.487],
+          [-66.16729, -18.7003729, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F93",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F93",
+        "_geo": true,
+        "_id": "285F93"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.16729, -18.7003729, -3382.487],
+          [-66.1672998, -18.7003659, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F94",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F94",
+        "_geo": true,
+        "_id": "285F94"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1672998, -18.7003659, -3382.487],
+          [-66.1673095, -18.7003589, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F95",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F95",
+        "_geo": true,
+        "_id": "285F95"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1673095, -18.7003589, -3382.487],
+          [-66.1673191, -18.7003517, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F96",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F96",
+        "_geo": true,
+        "_id": "285F96"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1673191, -18.7003517, -3382.487],
+          [-66.1673287, -18.7003444, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F97",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F97",
+        "_geo": true,
+        "_id": "285F97"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1673287, -18.7003444, -3382.487],
+          [-66.1673381, -18.700337, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "285F98",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 92,
+        "EntityHandle": "285F98",
+        "_geo": true,
+        "_id": "285F98"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1673381, -18.700337, -3382.487],
+          [-66.1673474, -18.7003295, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23C4",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 5,
+        "EntityHandle": "2B23C4",
+        "_geo": true,
+        "_id": "2B23C4"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1665155, -18.7005859, -3382.487],
+          [-66.1666309, -18.7005276, -3382.487]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23C5",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "CARRETERA JAIME MENDOSA",
+        "Color": 5,
+        "EntityHandle": "2B23C5",
+        "_geo": true,
+        "_id": "2B23C5"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1666309, -18.7005276, -3382.487],
+          [-66.1667802, -18.7004521, -3382.487]
+        ]
+      }
+    }
+  ]
+}

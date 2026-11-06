@@ -1,1 +1,33 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"2B238D","properties":{"SubClasses":"AcDbEntity : AcDbText","Layer":"FORMATO","Color":256,"Text":"--- Hilda Troncoso ---","EntityHandle":"2B238D","_geo":true,"_id":"2B238D"},"geometry":{"type":"Point","coordinates":[-66.1653853,-18.7005135]}},{"type":"Feature","id":"2B23A5","properties":{"SubClasses":"AcDbEntity : AcDbText","Layer":"FORMATO","Color":256,"Text":"--- Hilda Troncoso ---","EntityHandle":"2B23A5","_geo":true,"_id":"2B23A5"},"geometry":{"type":"Point","coordinates":[-66.1653853,-18.7005135]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "2B238D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbText",
+        "Layer": "FORMATO",
+        "Color": 256,
+        "Text": "--- Hilda Troncoso ---",
+        "EntityHandle": "2B238D",
+        "_geo": true,
+        "_id": "2B238D"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1653853, -18.7005135] }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23A5",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbText",
+        "Layer": "FORMATO",
+        "Color": 256,
+        "Text": "--- Hilda Troncoso ---",
+        "EntityHandle": "2B23A5",
+        "_geo": true,
+        "_id": "2B23A5"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1653853, -18.7005135] }
+    }
+  ]
+}

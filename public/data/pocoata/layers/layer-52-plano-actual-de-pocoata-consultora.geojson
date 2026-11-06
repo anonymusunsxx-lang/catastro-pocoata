@@ -1,1 +1,699 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"2B230B","properties":{"SubClasses":"AcDbEntity : AcDbPoint","Layer":"Plano Actual de Pocoata Consultora","Color":7,"EntityHandle":"2B230B","_geo":true,"_id":"2B230B"},"geometry":{"type":"Point","coordinates":[-66.1660821,-18.7001572]}},{"type":"Feature","id":"2B234D","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":7,"EntityHandle":"2B234D","_geo":true,"_id":"2B234D"},"geometry":{"type":"LineString","coordinates":[[-66.1636199,-18.7013952],[-66.1635808,-18.7016213]]}},{"type":"Feature","id":"2B234E","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":7,"EntityHandle":"2B234E","_geo":true,"_id":"2B234E"},"geometry":{"type":"LineString","coordinates":[[-66.163557,-18.701759],[-66.1635485,-18.7018078]]}},{"type":"Feature","id":"2B234F","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":7,"EntityHandle":"2B234F","_geo":true,"_id":"2B234F"},"geometry":{"type":"LineString","coordinates":[[-66.1684631,-18.6993287],[-66.1684547,-18.6993275]]}},{"type":"Feature","id":"2B2350","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":7,"EntityHandle":"2B2350","_geo":true,"_id":"2B2350"},"geometry":{"type":"LineString","coordinates":[[-66.1678792,-18.6992068],[-66.1678859,-18.6991764]]}},{"type":"Feature","id":"2B2351","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":7,"EntityHandle":"2B2351","_geo":true,"_id":"2B2351"},"geometry":{"type":"LineString","coordinates":[[-66.1684621,-18.6992966],[-66.1684697,-18.6992986]]}},{"type":"Feature","id":"2B2352","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":7,"EntityHandle":"2B2352","_geo":true,"_id":"2B2352"},"geometry":{"type":"LineString","coordinates":[[-66.1684697,-18.6992986],[-66.1684631,-18.6993287]]}},{"type":"Feature","id":"2B2353","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":7,"EntityHandle":"2B2353","_geo":true,"_id":"2B2353"},"geometry":{"type":"LineString","coordinates":[[-66.1655034,-18.7003229],[-66.1655889,-18.700471]]}},{"type":"Feature","id":"2B2354","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":5,"EntityHandle":"2B2354","_geo":true,"_id":"2B2354"},"geometry":{"type":"LineString","coordinates":[[-66.1684631,-18.6993287],[-66.1684547,-18.6993275]]}},{"type":"Feature","id":"2B2355","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":5,"EntityHandle":"2B2355","_geo":true,"_id":"2B2355"},"geometry":{"type":"LineString","coordinates":[[-66.1678792,-18.6992068],[-66.1678859,-18.6991764]]}},{"type":"Feature","id":"2B2356","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":5,"EntityHandle":"2B2356","_geo":true,"_id":"2B2356"},"geometry":{"type":"LineString","coordinates":[[-66.1684621,-18.6992966],[-66.1684697,-18.6992986]]}},{"type":"Feature","id":"2B2357","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":5,"EntityHandle":"2B2357","_geo":true,"_id":"2B2357"},"geometry":{"type":"LineString","coordinates":[[-66.1684697,-18.6992986],[-66.1684631,-18.6993287]]}},{"type":"Feature","id":"2B2359","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":5,"EntityHandle":"2B2359","_geo":true,"_id":"2B2359"},"geometry":{"type":"LineString","coordinates":[[-66.1656672,-18.7004364],[-66.1655889,-18.700471]]}},{"type":"Feature","id":"2B235A","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":256,"EntityHandle":"2B235A","_geo":true,"_id":"2B235A"},"geometry":{"type":"LineString","coordinates":[[-66.1684621,-18.6992966],[-66.1684697,-18.6992986]]}},{"type":"Feature","id":"2B235B","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":256,"EntityHandle":"2B235B","_geo":true,"_id":"2B235B"},"geometry":{"type":"LineString","coordinates":[[-66.1684697,-18.6992986],[-66.1684631,-18.6993287]]}},{"type":"Feature","id":"2B235C","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":256,"EntityHandle":"2B235C","_geo":true,"_id":"2B235C"},"geometry":{"type":"LineString","coordinates":[[-66.1684631,-18.6993287],[-66.1684547,-18.6993275]]}},{"type":"Feature","id":"2B235D","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":256,"EntityHandle":"2B235D","_geo":true,"_id":"2B235D"},"geometry":{"type":"LineString","coordinates":[[-66.1678859,-18.6991764],[-66.1678792,-18.6992068]]}},{"type":"Feature","id":"2B2397","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":7,"EntityHandle":"2B2397","_geo":true,"_id":"2B2397"},"geometry":{"type":"LineString","coordinates":[[-66.1655034,-18.7003229],[-66.1655889,-18.700471]]}},{"type":"Feature","id":"2B2399","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":5,"EntityHandle":"2B2399","_geo":true,"_id":"2B2399"},"geometry":{"type":"LineString","coordinates":[[-66.1656672,-18.7004364],[-66.1655889,-18.700471]]}},{"type":"Feature","id":"2B23A7","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":7,"EntityHandle":"2B23A7","_geo":true,"_id":"2B23A7"},"geometry":{"type":"LineString","coordinates":[[-66.1684697,-18.6992986],[-66.1684631,-18.6993287]]}},{"type":"Feature","id":"2B23A8","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":5,"EntityHandle":"2B23A8","_geo":true,"_id":"2B23A8"},"geometry":{"type":"LineString","coordinates":[[-66.1684697,-18.6992986],[-66.1684631,-18.6993287]]}},{"type":"Feature","id":"2B23A9","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":256,"EntityHandle":"2B23A9","_geo":true,"_id":"2B23A9"},"geometry":{"type":"LineString","coordinates":[[-66.1684697,-18.6992986],[-66.1684631,-18.6993287]]}},{"type":"Feature","id":"2B23B6","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":7,"EntityHandle":"2B23B6","_geo":true,"_id":"2B23B6"},"geometry":{"type":"LineString","coordinates":[[-66.1684631,-18.6993287],[-66.1684547,-18.6993275]]}},{"type":"Feature","id":"2B23B7","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":7,"EntityHandle":"2B23B7","_geo":true,"_id":"2B23B7"},"geometry":{"type":"LineString","coordinates":[[-66.1678792,-18.6992068],[-66.1678859,-18.6991764]]}},{"type":"Feature","id":"2B23B8","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":7,"EntityHandle":"2B23B8","_geo":true,"_id":"2B23B8"},"geometry":{"type":"LineString","coordinates":[[-66.1684621,-18.6992966],[-66.1684697,-18.6992986]]}},{"type":"Feature","id":"2B23B9","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":7,"EntityHandle":"2B23B9","_geo":true,"_id":"2B23B9"},"geometry":{"type":"LineString","coordinates":[[-66.1684697,-18.6992986],[-66.1684631,-18.6993287]]}},{"type":"Feature","id":"2B23BA","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":5,"EntityHandle":"2B23BA","_geo":true,"_id":"2B23BA"},"geometry":{"type":"LineString","coordinates":[[-66.1684631,-18.6993287],[-66.1684547,-18.6993275]]}},{"type":"Feature","id":"2B23BB","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":5,"EntityHandle":"2B23BB","_geo":true,"_id":"2B23BB"},"geometry":{"type":"LineString","coordinates":[[-66.1678792,-18.6992068],[-66.1678859,-18.6991764]]}},{"type":"Feature","id":"2B23BC","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":5,"EntityHandle":"2B23BC","_geo":true,"_id":"2B23BC"},"geometry":{"type":"LineString","coordinates":[[-66.1684621,-18.6992966],[-66.1684697,-18.6992986]]}},{"type":"Feature","id":"2B23BD","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":5,"EntityHandle":"2B23BD","_geo":true,"_id":"2B23BD"},"geometry":{"type":"LineString","coordinates":[[-66.1684697,-18.6992986],[-66.1684631,-18.6993287]]}},{"type":"Feature","id":"2B23BE","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":256,"EntityHandle":"2B23BE","_geo":true,"_id":"2B23BE"},"geometry":{"type":"LineString","coordinates":[[-66.1684621,-18.6992966],[-66.1684697,-18.6992986]]}},{"type":"Feature","id":"2B23BF","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":256,"EntityHandle":"2B23BF","_geo":true,"_id":"2B23BF"},"geometry":{"type":"LineString","coordinates":[[-66.1684697,-18.6992986],[-66.1684631,-18.6993287]]}},{"type":"Feature","id":"2B23C0","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":256,"EntityHandle":"2B23C0","_geo":true,"_id":"2B23C0"},"geometry":{"type":"LineString","coordinates":[[-66.1684631,-18.6993287],[-66.1684547,-18.6993275]]}},{"type":"Feature","id":"2B23C1","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":256,"EntityHandle":"2B23C1","_geo":true,"_id":"2B23C1"},"geometry":{"type":"LineString","coordinates":[[-66.1678859,-18.6991764],[-66.1678792,-18.6992068]]}},{"type":"Feature","id":"2B2980","properties":{"SubClasses":"AcDbEntity : AcDbPoint","Layer":"Plano Actual de Pocoata Consultora","Color":7,"EntityHandle":"2B2980","_geo":true,"_id":"2B2980"},"geometry":{"type":"Point","coordinates":[-66.1660821,-18.7001572]}},{"type":"Feature","id":"2D3C77","properties":{"SubClasses":"AcDbEntity : AcDbLine","Layer":"Plano Actual de Pocoata Consultora","Color":7,"EntityHandle":"2D3C77","_geo":false,"_id":"2D3C77"},"geometry":{"type":"LineString","coordinates":[[-159.1210402,-85.6499528],[-159.1216783,-85.6499599]]}},{"type":"Feature","id":"32DDFD","properties":{"SubClasses":"AcDbEntity : AcDbLwPolyline","Layer":"Plano Actual de Pocoata Consultora","Color":7,"EntityHandle":"32DDFD","_geo":true,"_id":"32DDFD"},"geometry":{"type":"LineString","coordinates":[[-66.1676447,-18.7014647],[-66.1676573,-18.7013521],[-66.1675207,-18.7013392],[-66.1675071,-18.7014628],[-66.1676447,-18.7014647]]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "2B230B",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbPoint",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 7,
+        "EntityHandle": "2B230B",
+        "_geo": true,
+        "_id": "2B230B"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1660821, -18.7001572] }
+    },
+    {
+      "type": "Feature",
+      "id": "2B234D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 7,
+        "EntityHandle": "2B234D",
+        "_geo": true,
+        "_id": "2B234D"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1636199, -18.7013952],
+          [-66.1635808, -18.7016213]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B234E",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 7,
+        "EntityHandle": "2B234E",
+        "_geo": true,
+        "_id": "2B234E"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.163557, -18.701759],
+          [-66.1635485, -18.7018078]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B234F",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 7,
+        "EntityHandle": "2B234F",
+        "_geo": true,
+        "_id": "2B234F"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684631, -18.6993287],
+          [-66.1684547, -18.6993275]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2350",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 7,
+        "EntityHandle": "2B2350",
+        "_geo": true,
+        "_id": "2B2350"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1678792, -18.6992068],
+          [-66.1678859, -18.6991764]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2351",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 7,
+        "EntityHandle": "2B2351",
+        "_geo": true,
+        "_id": "2B2351"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684621, -18.6992966],
+          [-66.1684697, -18.6992986]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2352",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 7,
+        "EntityHandle": "2B2352",
+        "_geo": true,
+        "_id": "2B2352"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684697, -18.6992986],
+          [-66.1684631, -18.6993287]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2353",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 7,
+        "EntityHandle": "2B2353",
+        "_geo": true,
+        "_id": "2B2353"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1655034, -18.7003229],
+          [-66.1655889, -18.700471]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2354",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 5,
+        "EntityHandle": "2B2354",
+        "_geo": true,
+        "_id": "2B2354"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684631, -18.6993287],
+          [-66.1684547, -18.6993275]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2355",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 5,
+        "EntityHandle": "2B2355",
+        "_geo": true,
+        "_id": "2B2355"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1678792, -18.6992068],
+          [-66.1678859, -18.6991764]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2356",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 5,
+        "EntityHandle": "2B2356",
+        "_geo": true,
+        "_id": "2B2356"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684621, -18.6992966],
+          [-66.1684697, -18.6992986]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2357",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 5,
+        "EntityHandle": "2B2357",
+        "_geo": true,
+        "_id": "2B2357"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684697, -18.6992986],
+          [-66.1684631, -18.6993287]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2359",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 5,
+        "EntityHandle": "2B2359",
+        "_geo": true,
+        "_id": "2B2359"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1656672, -18.7004364],
+          [-66.1655889, -18.700471]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B235A",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 256,
+        "EntityHandle": "2B235A",
+        "_geo": true,
+        "_id": "2B235A"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684621, -18.6992966],
+          [-66.1684697, -18.6992986]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B235B",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 256,
+        "EntityHandle": "2B235B",
+        "_geo": true,
+        "_id": "2B235B"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684697, -18.6992986],
+          [-66.1684631, -18.6993287]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B235C",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 256,
+        "EntityHandle": "2B235C",
+        "_geo": true,
+        "_id": "2B235C"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684631, -18.6993287],
+          [-66.1684547, -18.6993275]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B235D",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 256,
+        "EntityHandle": "2B235D",
+        "_geo": true,
+        "_id": "2B235D"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1678859, -18.6991764],
+          [-66.1678792, -18.6992068]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2397",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 7,
+        "EntityHandle": "2B2397",
+        "_geo": true,
+        "_id": "2B2397"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1655034, -18.7003229],
+          [-66.1655889, -18.700471]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2399",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 5,
+        "EntityHandle": "2B2399",
+        "_geo": true,
+        "_id": "2B2399"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1656672, -18.7004364],
+          [-66.1655889, -18.700471]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23A7",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 7,
+        "EntityHandle": "2B23A7",
+        "_geo": true,
+        "_id": "2B23A7"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684697, -18.6992986],
+          [-66.1684631, -18.6993287]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23A8",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 5,
+        "EntityHandle": "2B23A8",
+        "_geo": true,
+        "_id": "2B23A8"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684697, -18.6992986],
+          [-66.1684631, -18.6993287]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23A9",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 256,
+        "EntityHandle": "2B23A9",
+        "_geo": true,
+        "_id": "2B23A9"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684697, -18.6992986],
+          [-66.1684631, -18.6993287]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23B6",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 7,
+        "EntityHandle": "2B23B6",
+        "_geo": true,
+        "_id": "2B23B6"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684631, -18.6993287],
+          [-66.1684547, -18.6993275]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23B7",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 7,
+        "EntityHandle": "2B23B7",
+        "_geo": true,
+        "_id": "2B23B7"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1678792, -18.6992068],
+          [-66.1678859, -18.6991764]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23B8",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 7,
+        "EntityHandle": "2B23B8",
+        "_geo": true,
+        "_id": "2B23B8"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684621, -18.6992966],
+          [-66.1684697, -18.6992986]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23B9",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 7,
+        "EntityHandle": "2B23B9",
+        "_geo": true,
+        "_id": "2B23B9"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684697, -18.6992986],
+          [-66.1684631, -18.6993287]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23BA",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 5,
+        "EntityHandle": "2B23BA",
+        "_geo": true,
+        "_id": "2B23BA"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684631, -18.6993287],
+          [-66.1684547, -18.6993275]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23BB",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 5,
+        "EntityHandle": "2B23BB",
+        "_geo": true,
+        "_id": "2B23BB"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1678792, -18.6992068],
+          [-66.1678859, -18.6991764]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23BC",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 5,
+        "EntityHandle": "2B23BC",
+        "_geo": true,
+        "_id": "2B23BC"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684621, -18.6992966],
+          [-66.1684697, -18.6992986]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23BD",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 5,
+        "EntityHandle": "2B23BD",
+        "_geo": true,
+        "_id": "2B23BD"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684697, -18.6992986],
+          [-66.1684631, -18.6993287]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23BE",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 256,
+        "EntityHandle": "2B23BE",
+        "_geo": true,
+        "_id": "2B23BE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684621, -18.6992966],
+          [-66.1684697, -18.6992986]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23BF",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 256,
+        "EntityHandle": "2B23BF",
+        "_geo": true,
+        "_id": "2B23BF"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684697, -18.6992986],
+          [-66.1684631, -18.6993287]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23C0",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 256,
+        "EntityHandle": "2B23C0",
+        "_geo": true,
+        "_id": "2B23C0"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1684631, -18.6993287],
+          [-66.1684547, -18.6993275]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B23C1",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 256,
+        "EntityHandle": "2B23C1",
+        "_geo": true,
+        "_id": "2B23C1"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1678859, -18.6991764],
+          [-66.1678792, -18.6992068]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2B2980",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbPoint",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 7,
+        "EntityHandle": "2B2980",
+        "_geo": true,
+        "_id": "2B2980"
+      },
+      "geometry": { "type": "Point", "coordinates": [-66.1660821, -18.7001572] }
+    },
+    {
+      "type": "Feature",
+      "id": "2D3C77",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLine",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 7,
+        "EntityHandle": "2D3C77",
+        "_geo": false,
+        "_id": "2D3C77"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-159.1210402, -85.6499528],
+          [-159.1216783, -85.6499599]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "32DDFD",
+      "properties": {
+        "SubClasses": "AcDbEntity : AcDbLwPolyline",
+        "Layer": "Plano Actual de Pocoata Consultora",
+        "Color": 7,
+        "EntityHandle": "32DDFD",
+        "_geo": true,
+        "_id": "32DDFD"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-66.1676447, -18.7014647],
+          [-66.1676573, -18.7013521],
+          [-66.1675207, -18.7013392],
+          [-66.1675071, -18.7014628],
+          [-66.1676447, -18.7014647]
+        ]
+      }
+    }
+  ]
+}
