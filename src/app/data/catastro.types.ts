@@ -78,7 +78,8 @@ export interface CatastroFeatureCollection {
   readonly features: readonly CatastroFeature[];
 }
 
-export interface CatastroSearchResult {
+export interface CatastroSearchResult 
+{
   readonly handle: string;
   readonly layerIndex: number;
   readonly layer: CatastroLayer;

@@ -1,0 +1,4 @@
+<!DOCTYPE connections>
+<qgsPgConnections version="1.0">
+    <postgis allowGeometrylessTables="false" database="sig_catastro_pocoata" dontResolveType="false" estimatedMetadata="false" geometryColumnsOnly="false" host="" name="Pocoata" port="5432" projectsInDatabase="false" publicOnly="false" savePassword="false" saveUsername="false" schema="" service="" sslmode="SslPrefer"/>
+</qgsPgConnections>

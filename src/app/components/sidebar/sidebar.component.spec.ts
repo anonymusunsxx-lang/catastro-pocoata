@@ -1,49 +1,14 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import type { CatastroManifest } from '../../data/catastro.types';
-import { CatastroDataService } from '../../services/catastro-data.service';
+import type { Capa } from '../../services/capa.service';
+import { CapaService } from '../../services/capa.service';
 import { MapLayerService } from '../../services/map-layer.service';
 import { SidebarComponent } from './sidebar.component';
 
-const manifest: CatastroManifest = {
-  name: 'Pocoata',
-  source: 'test',
-  crs: 'EPSG:32719',
-  totalCount: 12,
-  searchIndex: 'search-index.json',
-  mainBounds: [
-    [-18.71, -66.17],
-    [-18.69, -66.14],
-  ],
-  defaultCenter: [-18.7034, -66.1661],
-  defaultZoom: 16,
-  layers: [
-    {
-      index: 1,
-      id: 'layer-1-5-predios',
-      name: '5_PREDIOS',
-      label: '5_PREDIOS',
-      category: 'Catastro',
-      file: 'layers/layer-1-5-predios.geojson',
-      count: 10,
-      geoCount: 8,
-      localCount: 2,
-      types: ['Polygon'],
-    },
-    {
-      index: 2,
-      id: 'layer-2-a-roof-patt',
-      name: 'A-ROOF-PATT',
-      label: 'A-ROOF-PATT',
-      category: 'Arquitectura',
-      file: 'layers/layer-2-a-roof-patt.geojson',
-      count: 2,
-      geoCount: 0,
-      localCount: 2,
-      types: ['LineString'],
-    },
-  ],
-};
+const capas: Capa[] = [
+  { id: 1, name: '5_PREDIOS', category: 'Catastro' },
+  { id: 2, name: 'A-ROOF-PATT', category: 'Arquitectura' },
+];
 
 describe('SidebarComponent', () => {
   let component: SidebarComponent;
@@ -55,12 +20,11 @@ describe('SidebarComponent', () => {
       imports: [SidebarComponent],
       providers: [
         {
-          provide: CatastroDataService,
+          provide: CapaService,
           useValue: {
-            manifest: signal(manifest).asReadonly(),
-            loadingManifest: signal(false).asReadonly(),
-            manifestError: signal<string | null>(null).asReadonly(),
-            ensureManifest: () => Promise.resolve(manifest),
+            capas: signal(capas).asReadonly(),
+            loading: signal(false).asReadonly(),
+            error: signal<string | null>(null).asReadonly(),
           },
         },
       ],
@@ -77,21 +41,21 @@ describe('SidebarComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('muestra las capas del manifiesto', () => {
+  it('muestra las capas del servicio', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.textContent).toContain('5_PREDIOS');
     expect(compiled.textContent).toContain('A-ROOF-PATT');
   });
 
   it('toggle() delega en el servicio', () => {
-    component.toggle('layer-1-5-predios');
-    expect(mapLayerService.isVisible('layer-1-5-predios')).toBe(true);
+    component.toggle(1);
+    expect(mapLayerService.isVisible(1)).toBe(true);
   });
 
-  it('activateCatastro() activa solo capas georreferenciadas de catastro', () => {
+  it('activateCatastro() activa solo capas de categoria Catastro', () => {
     component.activateCatastro();
-    expect(mapLayerService.isVisible('layer-1-5-predios')).toBe(true);
-    expect(mapLayerService.isVisible('layer-2-a-roof-patt')).toBe(false);
+    expect(mapLayerService.isVisible(1)).toBe(true);
+    expect(mapLayerService.isVisible(2)).toBe(false);
   });
 
   it('filtra capas por texto', () => {

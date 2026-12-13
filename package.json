@@ -7,8 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:mi-clon-catastro": "node dist/mi-clon-catastro/server/server.mjs",
-    "import:geojson": "node scripts/import-geojson-to-supabase.mjs"
+    "serve:ssr:mi-clon-catastro": "node dist/mi-clon-catastro/server/server.mjs"
   },
   "private": true,
   "packageManager": "npm@12.2.0",

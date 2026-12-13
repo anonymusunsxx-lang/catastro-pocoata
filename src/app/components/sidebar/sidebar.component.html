@@ -4,7 +4,7 @@
   <div>
     <h2 class="text-sm font-semibold tracking-wide text-gray-400 uppercase">Capas del plano</h2>
     <p class="mt-1 text-xs text-gray-400">
-      {{ totalVisible() }} de {{ manifest()?.layers?.length ?? 0 }} capas activas
+      {{ totalVisible() }} de {{ capas()?.length ?? 0 }} capas activas
     </p>
   </div>
 
@@ -90,25 +90,7 @@
                       <span class="block truncate text-xs text-gray-100" [title]="capa.name">
                         {{ capa.name }}
                       </span>
-                      <span class="mt-0.5 block text-[10px] text-gray-400">
-                        @if (capa.geoCount > 0) {
-                          {{ capa.geoCount }} en mapa
-                        } @else {
-                          Solo detalle local
-                        }
-                        @if (capa.localCount > 0 && capa.geoCount > 0) {
-                          · {{ capa.localCount }} locales
-                        }
-                      </span>
                     </span>
-                    @if (capa.geoCount === 0) {
-                      <span
-                        class="mt-0.5 rounded bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-medium text-amber-300"
-                        title="Esta capa usa coordenadas locales y no está georreferenciada"
-                      >
-                        local
-                      </span>
-                    }
                   </label>
                 }
               </div>
@@ -120,9 +102,6 @@
   </div>
 
   <p class="border-t border-gray-800 pt-3 text-[10px] leading-relaxed text-gray-500">
-    Fuente: plano catastral de Pocoata · {{ manifest()?.crs ?? 'EPSG:32719' }}.
-    <br />
-    Las capas marcadas como <span class="text-amber-300">local</span> se dibujan en su sistema de
-    coordenadas interno, sin georreferenciar.
+    Fuente: plano catastral de Pocoata · EPSG:32719.
   </p>
 </aside>

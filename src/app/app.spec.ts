@@ -27,7 +27,6 @@ const dataStub = {
   selectedFeature: signal(null).asReadonly(),
   focusRequest: signal(null).asReadonly(),
   ensureManifest: () => Promise.resolve(manifest),
-  loadLayer: () => Promise.resolve({ type: 'FeatureCollection', features: [] }),
   clearSelection: () => undefined,
 };
 

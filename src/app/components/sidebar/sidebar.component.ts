@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { categoryColor } from '../../data/catastro-colors';
-import type { CatastroLayer } from '../../data/catastro.types';
-import { CatastroDataService } from '../../services/catastro-data.service';
+import type { Capa } from '../../services/capa.service';
+import { CapaService } from '../../services/capa.service';
 import { MapLayerService } from '../../services/map-layer.service';
 
 interface CapaGrupo {
   readonly categoria: string;
-  readonly capas: readonly CatastroLayer[];
+  readonly capas: readonly Capa[];
 }
 
 const CATEGORY_ORDER = [
@@ -36,47 +36,40 @@ function normalizar(texto: string): string {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SidebarComponent {
-  private readonly dataService = inject(CatastroDataService);
+  private readonly capaService = inject(CapaService);
   readonly mapLayerService = inject(MapLayerService);
 
-  readonly manifest = this.dataService.manifest;
-  readonly loading = this.dataService.loadingManifest;
-  readonly error = this.dataService.manifestError;
-
-  readonly query = signal('');
-  readonly collapsed = signal<ReadonlySet<string>>(new Set<string>());
+  readonly capas = this.capaService.capas;
+  readonly loading = this.capaService.loading;
+  readonly error = this.capaService.error;
 
   readonly totalVisible = computed(() => this.mapLayerService.visibleLayerIds().size);
 
   readonly grupos = computed<readonly CapaGrupo[]>(() => {
-    const manifest = this.manifest();
-    if (!manifest) {
+    const capas = this.capas();
+    if (!capas) {
       return [];
     }
 
     const query = normalizar(this.query().trim());
-    const filtered = manifest.layers.filter((layer) => {
+    const filtered = capas.filter((capa) => {
       if (!query) {
         return true;
       }
-      return (
-        normalizar(layer.name).includes(query) ||
-        normalizar(layer.category).includes(query) ||
-        normalizar(layer.label).includes(query)
-      );
+      return normalizar(capa.name).includes(query) || normalizar(capa.category).includes(query);
     });
 
-    const grouped = new Map<string, CatastroLayer[]>();
-    for (const layer of filtered) {
-      const grupo = grouped.get(layer.category) ?? [];
-      grupo.push(layer);
-      grouped.set(layer.category, grupo);
+    const grouped = new Map<string, Capa[]>();
+    for (const capa of filtered) {
+      const grupo = grouped.get(capa.category) ?? [];
+      grupo.push(capa);
+      grouped.set(capa.category, grupo);
     }
 
     return [...grouped.entries()]
       .map(([categoria, capas]) => ({
         categoria,
-        capas: [...capas].sort((a, b) => b.count - a.count),
+        capas: [...capas].sort((a, b) => a.id - b.id),
       }))
       .sort((a, b) => {
         const indexA = CATEGORY_ORDER.indexOf(a.categoria);
@@ -87,19 +80,19 @@ export class SidebarComponent {
       });
   });
 
-  constructor() {
-    void this.dataService.ensureManifest().catch(() => undefined);
-  }
+  readonly query = signal('');
+
+  readonly collapsed = signal<ReadonlySet<string>>(new Set<string>());
 
   colorFor(categoria: string): string {
     return categoryColor(categoria);
   }
 
-  isVisible(layerId: string): boolean {
+  isVisible(layerId: number): boolean {
     return this.mapLayerService.isVisible(layerId);
   }
 
-  toggle(layerId: string): void {
+  toggle(layerId: number): void {
     this.mapLayerService.toggleLayer(layerId);
   }
 
@@ -123,14 +116,10 @@ export class SidebarComponent {
   }
 
   activateCatastro(): void {
-    const manifest = this.manifest();
-    if (!manifest) {
-      return;
-    }
-    const next = new Set(this.mapLayerService.visibleLayerIds());
-    for (const layer of manifest.layers) {
-      if (layer.category === 'Catastro' && layer.geoCount > 0) {
-        next.add(layer.id);
+    const next = new Set<number>();
+    for (const capa of this.capas() ?? []) {
+      if (capa.category === 'Catastro') {
+        next.add(capa.id);
       }
     }
     this.mapLayerService.setLayers(next);

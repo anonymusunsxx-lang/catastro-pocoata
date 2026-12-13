@@ -16,17 +16,17 @@ describe('MapLayerService', () => {
   });
 
   it('toggleLayer() activa y desactiva una capa', () => {
-    service.toggleLayer('predios');
-    expect(service.isVisible('predios')).toBe(true);
+    service.toggleLayer(1);
+    expect(service.isVisible(1)).toBe(true);
     expect(service.hasVisibleLayers()).toBe(true);
 
-    service.toggleLayer('predios');
-    expect(service.isVisible('predios')).toBe(false);
+    service.toggleLayer(1);
+    expect(service.isVisible(1)).toBe(false);
   });
 
   it('activateLayer() no duplica capas', () => {
-    service.activateLayer('manzanas');
-    service.activateLayer('manzanas');
+    service.activateLayer(2);
+    service.activateLayer(2);
     expect(service.visibleLayerIds().size).toBe(1);
   });
 
@@ -37,7 +37,7 @@ describe('MapLayerService', () => {
   });
 
   it('setLayers() y clear() reemplazan el conjunto', () => {
-    service.setLayers(['a', 'b', 'c']);
+    service.setLayers([1, 2, 3]);
     expect(service.visibleLayerIds().size).toBe(3);
 
     service.clear();

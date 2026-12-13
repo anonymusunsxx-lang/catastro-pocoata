@@ -27,9 +27,10 @@ import type {
   CatastroFeature,
   CatastroFeatureCollection,
   CatastroLayer,
-  CatastroManifest,
 } from '../../data/catastro.types';
 import { CatastroDataService } from '../../services/catastro-data.service';
+import { CapaService } from '../../services/capa.service';
+import type { Capa } from '../../services/capa.service';
 import { MapLayerService } from '../../services/map-layer.service';
 
 const FALLBACK_CENTER: readonly [number, number] = [-18.7034, -66.1661];
@@ -55,6 +56,7 @@ function labelFor(feature: Feature): string {
 })
 export class MapComponent {
   private readonly dataService = inject(CatastroDataService);
+  private readonly capaService = inject(CapaService);
   private readonly mapLayerService = inject(MapLayerService);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -67,22 +69,12 @@ export class MapComponent {
   readonly visibleLayerCount = computed(() => this.mapLayerService.visibleLayerIds().size);
   readonly includeLocal = this.mapLayerService.includeLocal;
 
-  readonly localMode = computed(() => {
-    const manifest = this.manifest();
-    if (!manifest) {
-      return false;
-    }
-    const visible = this.mapLayerService.visibleLayerIds();
-    const active = manifest.layers.filter((layer) => visible.has(layer.id));
-    return active.length > 0 && active.every((layer) => layer.geoCount === 0);
-  });
-
   private leaflet?: typeof import('leaflet');
   private map?: LeafletMap;
   private renderer?: Renderer;
   private highlightLayer?: LeafletGeoJSON;
-  private readonly renderedLayers = new Map<string, LeafletGeoJSON>();
-  private readonly loadingLayers = new Set<string>();
+  private readonly renderedLayers = new Map<number, LeafletGeoJSON>();
+  private readonly loadingLayers = new Set<number>();
   private destroyed = false;
   private lastIncludeLocal = false;
   private resizeObserver?: ResizeObserver;
@@ -173,7 +165,7 @@ export class MapComponent {
         return;
       }
 
-      void this.syncLayers(manifest, visible);
+      void this.syncLayers(visible);
     });
 
     effect(() => {
@@ -266,10 +258,7 @@ export class MapComponent {
     }
   }
 
-  private async syncLayers(
-    manifest: CatastroManifest,
-    visible: ReadonlySet<string>,
-  ): Promise<void> {
+  private async syncLayers(visible: ReadonlySet<number>): Promise<void> {
     for (const [id, group] of [...this.renderedLayers]) {
       if (!visible.has(id)) {
         group.remove();
@@ -282,8 +271,8 @@ export class MapComponent {
     );
 
     for (const id of pending) {
-      const layer = manifest.layers.find((candidate) => candidate.id === id);
-      if (!layer) {
+      const capa = this.capaService.getCapa(id);
+      if (!capa) {
         continue;
       }
 
@@ -292,25 +281,18 @@ export class MapComponent {
       this.loadError.set(null);
 
       try {
-        const collection = await this.dataService.loadLayer(layer);
+        const collection = await this.capaService.getCollection(id);
 
         if (!this.map || !this.mapLayerService.visibleLayerIds().has(id)) {
           continue;
         }
 
-        const group = this.createLayer(collection, layer);
+        const group = this.createLayer(collection, capa);
         group.addTo(this.map);
         this.renderedLayers.set(id, group);
-
-        if (layer.geoCount === 0 && !this.hasVisibleGeoLayer(manifest)) {
-          const bounds = group.getBounds();
-          if (bounds.isValid()) {
-            this.map.fitBounds(bounds, { maxZoom: 18, padding: [20, 20] });
-          }
-        }
       } catch (error: unknown) {
         this.loadError.set(
-          error instanceof Error ? error.message : `No se pudo cargar la capa ${layer.name}.`,
+          error instanceof Error ? error.message : `No se pudo cargar la capa ${capa.name}.`,
         );
       } finally {
         this.loadingLayers.delete(id);
@@ -319,24 +301,20 @@ export class MapComponent {
     }
   }
 
-  private hasVisibleGeoLayer(manifest: CatastroManifest): boolean {
-    const visible = this.mapLayerService.visibleLayerIds();
-    return manifest.layers.some((layer) => visible.has(layer.id) && layer.geoCount > 0);
-  }
-
-  private createLayer(collection: CatastroFeatureCollection, layer: CatastroLayer): LeafletGeoJSON {
+  private createLayer(
+    collection: CatastroFeatureCollection,
+    capa: Capa,
+  ): LeafletGeoJSON {
     const L = this.leaflet;
     if (!L) {
-      throw new Error('Leaflet no estÃ¡ disponible.');
+      throw new Error('Leaflet no está disponible.');
     }
-
-    const isLocalOnly = layer.geoCount === 0;
 
     return L.geoJSON(collection as unknown as GeoJsonObject, {
       filter: (feature) =>
-        isLocalOnly || this.mapLayerService.includeLocal() || feature.properties?.['_geo'] === true,
-      style: (feature) => this.styleFor(feature as Feature | undefined, layer, isLocalOnly),
-      pointToLayer: (feature, latlng) => this.createPoint(feature, latlng, layer),
+        this.mapLayerService.includeLocal() || feature.properties?.['_geo'] === true,
+      style: (feature) => this.styleFor(feature as Feature | undefined, capa),
+      pointToLayer: (feature, latlng) => this.createPoint(feature, latlng, capa),
       onEachFeature: (feature, leafletLayer) => {
         const label = labelFor(feature);
         if (label) {
@@ -349,7 +327,11 @@ export class MapComponent {
 
         leafletLayer.on('click', (event: LeafletMouseEvent) => {
           event.originalEvent?.stopPropagation();
-          this.dataService.selectFeature(feature as unknown as CatastroFeature, layer, true);
+          this.dataService.selectFeature(
+            feature as unknown as CatastroFeature,
+            capa as unknown as CatastroLayer,
+            true,
+          );
         });
       },
     });
@@ -358,14 +340,14 @@ export class MapComponent {
   private createPoint(
     feature: Feature,
     latlng: import('leaflet').LatLng,
-    layer: CatastroLayer,
+    capa: Capa,
   ): CircleMarker {
     const L = this.leaflet;
     if (!L) {
-      throw new Error('Leaflet no estÃ¡ disponible.');
+      throw new Error('Leaflet no está disponible.');
     }
 
-    const color = categoryColor(layer.category);
+    const color = categoryColor(capa.category);
     const hasText = labelFor(feature).length > 0;
 
     return L.circleMarker(latlng, {
@@ -379,30 +361,32 @@ export class MapComponent {
     });
   }
 
-  private styleFor(
-    feature: Feature | undefined,
-    layer: CatastroLayer,
-    isLocalOnly: boolean,
-  ): PathOptions {
-    const color = categoryColor(layer.category);
+  private styleFor(feature: Feature | undefined, capa: Capa): PathOptions {
+    const L = this.leaflet;
+    if (!L) {
+      throw new Error('Leaflet no está disponible.');
+    }
+
+    const color = categoryColor(capa.category);
     const geometryType = feature?.geometry?.type;
 
     if (geometryType === 'Polygon' || geometryType === 'MultiPolygon') {
       return {
         renderer: this.renderer,
         color,
-        weight: isLocalOnly ? 0.6 : 1,
+        weight: 1,
         opacity: 0.9,
         fillColor: color,
-        fillOpacity: isLocalOnly ? 0.08 : 0.16,
+        fillOpacity: 0.16,
       };
     }
 
     return {
       renderer: this.renderer,
       color,
-      weight: layer.name === 'A-ROOF-PATT' ? 0.4 : isLocalOnly ? 0.6 : 1.1,
+      weight: capa.name === 'A-ROOF-PATT' ? 0.4 : 1.1,
       opacity: 0.85,
+      fillColor: undefined,
       fillOpacity: 0,
     };
   }

@@ -7,15 +7,6 @@
   ></div>
 
   <div class="pointer-events-none absolute top-20 left-3 z-[1000] flex flex-col gap-2">
-    @if (localMode()) {
-      <div
-        class="pointer-events-auto max-w-xs rounded-lg bg-amber-50/95 px-3 py-2 text-xs text-amber-800 shadow-lg ring-1 ring-amber-200"
-      >
-        <strong class="block">Modo detalles locales</strong>
-        Las capas activas usan coordenadas locales, no georreferenciadas. Se muestran en su
-        posiciÃ³n interna.
-      </div>
-    }
     @if (includeLocal()) {
       <div
         class="pointer-events-auto max-w-xs rounded-lg bg-amber-50/95 px-3 py-2 text-xs text-amber-800 shadow-lg ring-1 ring-amber-200"

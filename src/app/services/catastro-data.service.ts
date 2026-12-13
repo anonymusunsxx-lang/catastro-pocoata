@@ -1,7 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import type {
   CatastroFeature,
-  CatastroFeatureCollection,
   CatastroFocus,
   CatastroLayer,
   CatastroManifest,
@@ -10,6 +9,7 @@ import type {
   SelectedCatastroFeature,
 } from '../data/catastro.types';
 import { centerOfBounds, featureBounds } from '../data/catastro-geometry';
+import { CapaService } from './capa.service';
 import { MapLayerService } from './map-layer.service';
 
 const DATA_ROOT = 'data/pocoata';
@@ -28,6 +28,7 @@ function normalizar(texto: string): string {
 })
 export class CatastroDataService {
   private readonly mapLayerService = inject(MapLayerService);
+  private readonly capaService = inject(CapaService);
 
   private readonly manifestSignal = signal<CatastroManifest | null>(null);
   private readonly manifestErrorSignal = signal<string | null>(null);
@@ -44,8 +45,6 @@ export class CatastroDataService {
 
   private manifestPromise?: Promise<CatastroManifest>;
   private searchIndexPromise?: Promise<CatastroSearchIndex>;
-  private readonly layerPromises = new Map<string, Promise<CatastroFeatureCollection>>();
-  private readonly layerFeatures = new Map<string, Map<string, CatastroFeature>>();
 
   ensureManifest(): Promise<CatastroManifest> {
     const current = this.manifestSignal();
@@ -80,39 +79,6 @@ export class CatastroDataService {
     }
 
     return this.manifestPromise;
-  }
-
-  async loadLayer(layer: CatastroLayer): Promise<CatastroFeatureCollection> {
-    const cached = this.layerPromises.get(layer.id);
-    if (cached) {
-      return cached;
-    }
-
-    const promise = fetch(`${DATA_ROOT}/${layer.file}`)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`No se pudo cargar la capa ${layer.name} (${response.status}).`);
-        }
-        return response.json() as Promise<CatastroFeatureCollection>;
-      })
-      .then((collection) => {
-        const features = new Map<string, CatastroFeature>();
-        for (const feature of collection.features) {
-          const key = feature.properties['_id'] ?? feature.id;
-          if (key) {
-            features.set(key, feature);
-          }
-        }
-        this.layerFeatures.set(layer.id, features);
-        return collection;
-      })
-      .catch((error: unknown) => {
-        this.layerPromises.delete(layer.id);
-        throw error;
-      });
-
-    this.layerPromises.set(layer.id, promise);
-    return promise;
   }
 
   async loadSearchIndex(): Promise<CatastroSearchIndex> {
@@ -211,10 +177,13 @@ export class CatastroDataService {
   }
 
   async selectSearchResult(result: CatastroSearchResult): Promise<void> {
-    this.mapLayerService.activateLayer(result.layer.id);
-    const collection = await this.loadLayer(result.layer);
+    const capa = this.capaService.getCapaByName(result.layer.name);
+    if (!capa) {
+      return;
+    }
+    this.mapLayerService.activateLayer(capa.id);
+    const collection = await this.capaService.getCollection(capa.id);
     const feature =
-      this.layerFeatures.get(result.layer.id)?.get(result.handle) ??
       collection.features.find((candidate) => candidate.properties['_id'] === result.handle) ??
       collection.features.find((candidate) => candidate.id === result.handle);
 
