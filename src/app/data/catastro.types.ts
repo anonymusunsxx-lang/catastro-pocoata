@@ -101,3 +101,41 @@ export interface CatastroFocus {
   readonly center: readonly [number, number];
   readonly bounds: readonly (readonly [number, number])[] | null;
 }
+
+export interface Propietario {
+  readonly id_propietario: number;
+  readonly nombre_completo: string;
+  readonly documento_identidad: string;
+  readonly telefono: string;
+  readonly email: string;
+}
+
+export interface Vivienda {
+  readonly id_vivienda: number;
+  readonly id_propietario: number;
+  readonly elemento_id: number;
+  readonly direccion: string;
+  readonly tipo_propiedad: string;
+  readonly metros_terreno: number;
+  readonly valor_m2_construido: number;
+  readonly valor_m2_terreno: number;
+  readonly fecha_registro: string;
+}
+
+export interface Ambiente {
+  readonly id_ambiente: number;
+  readonly id_vivienda: number;
+  readonly nombre_ambiente: string;
+  readonly nivel_piso: number;
+  readonly es_construido: boolean;
+  readonly largo: number;
+  readonly ancho: number;
+  readonly area_manual: number;
+  readonly metros_cuadrados: number;
+}
+
+/** Resultado de la consulta anidada: una vivienda con su propietario y todos sus ambientes. */
+export interface ViviendaRelacionada extends Vivienda {
+  readonly propietarios: Propietario | null;
+  readonly ambientes: readonly Ambiente[];
+}

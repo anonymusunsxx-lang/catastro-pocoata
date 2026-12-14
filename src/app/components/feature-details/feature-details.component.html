@@ -77,7 +77,7 @@
                 <summary class="cursor-pointer text-[11px] text-gray-500">Texto original</summary>
                 <pre
                   class="mt-1 overflow-x-auto rounded-lg bg-gray-900 p-3 text-[10px] text-gray-100"
-                  >{{ textoOriginal() }}</pre>
+                >{{ textoOriginal() }}</pre>
               </details>
             }
           </section>
@@ -107,14 +107,283 @@
           </div>
         </section>
 
-        <details>
-          <summary class="cursor-pointer text-[11px] font-medium text-gray-500">
+        @if (loadingRelacion()) {
+          <p class="rounded-lg bg-gray-50 p-3 text-xs text-gray-600">Cargando relación…</p>
+        } @else if (errorRelacion()) {
+          <p class="rounded-lg bg-red-50 p-3 text-xs text-red-700">{{ errorRelacion() }}</p>
+        } @else {
+          @if (relacion(); as rel) {
+            <section>
+              <h4
+                class="mb-1 text-xs font-semibold tracking-wide text-gray-500 uppercase"
+              >
+                Ficha Catastral / Propietario
+              </h4>
+
+              <div class="mb-4 rounded-lg border border-gray-200 p-3">
+                <h5 class="mb-2 text-xs font-semibold text-gray-700">Propietario</h5>
+                @if (rel.propietarios; as propietario) {
+                  <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div>
+                      <dt class="font-medium text-gray-500">Nombre</dt>
+                      <dd class="text-gray-800">{{ propietario.nombre_completo }}</dd>
+                    </div>
+                    <div>
+                      <dt class="font-medium text-gray-500">Documento</dt>
+                      <dd class="text-gray-800">{{ propietario.documento_identidad }}</dd>
+                    </div>
+                    <div>
+                      <dt class="font-medium text-gray-500">Teléfono</dt>
+                      <dd class="text-gray-800">{{ propietario.telefono }}</dd>
+                    </div>
+                    <div>
+                      <dt class="font-medium text-gray-500">Email</dt>
+                      <dd class="text-gray-800">{{ propietario.email }}</dd>
+                    </div>
+                  </div>
+                  @if (formPropietario(); as form) {
+                    <div class="mt-3 flex flex-col gap-1">
+                      <input
+                        type="text"
+                        [value]="form.nombre_completo"
+                        (input)="actualizarPropietario({ nombre_completo: $event.target.value })"
+                        placeholder="Nombre completo"
+                      />
+                      <input
+                        type="text"
+                        [value]="form.documento_identidad"
+                        (input)="actualizarPropietario({ documento_identidad: $event.target.value })"
+                        placeholder="Documento de identidad"
+                      />
+                      <input
+                        type="text"
+                        [value]="form.telefono"
+                        (input)="actualizarPropietario({ telefono: $event.target.value })"
+                        placeholder="Teléfono"
+                      />
+                      <input
+                        type="email"
+                        [value]="form.email"
+                        (input)="actualizarPropietario({ email: $event.target.value })"
+                        placeholder="Email"
+                      />
+                      <button
+                        type="button"
+                        class="w-fit rounded-lg bg-blue-600 px-3 py-1 text-xs font-medium text-white"
+                        (click)="guardarPropietario()"
+                      >
+                        Guardar Propietario
+                      </button>
+                    </div>
+                  }
+                } @else {
+                  <p class="text-xs text-gray-500">No hay propietario vinculado.</p>
+                }
+              </div>
+
+              <div class="mb-4 rounded-lg border border-gray-200 p-3">
+                <h5 class="mb-2 text-xs font-semibold text-gray-700">Vivienda y Avalúo</h5>
+                @if (formVivienda(); as form) {
+                  <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="col-span-2">
+                      <dt class="font-medium text-gray-500">Dirección</dt>
+                      <dd class="text-gray-800">{{ form.direccion }}</dd>
+                    </div>
+                    <div>
+                      <dt class="font-medium text-gray-500">Tipo propiedad</dt>
+                      <dd class="text-gray-800">{{ form.tipo_propiedad }}</dd>
+                    </div>
+                    <div>
+                      <dt class="font-medium text-gray-500">Metros terreno</dt>
+                      <dd class="text-gray-800">{{ form.metros_terreno }}</dd>
+                    </div>
+                    <div>
+                      <dt class="font-medium text-gray-500">Valor m² terreno</dt>
+                      <dd class="text-gray-800">{{ form.valor_m2_terreno }}</dd>
+                    </div>
+                    <div>
+                      <dt class="font-medium text-gray-500">Valor m² construido</dt>
+                      <dd class="text-gray-800">{{ form.valor_m2_construido }}</dd>
+                    </div>
+                  </div>
+                  <div class="mt-3 flex flex-col gap-1">
+                    <input
+                      type="text"
+                      [value]="form.direccion"
+                      (input)="actualizarVivienda({ direccion: $event.target.value })"
+                      placeholder="Dirección"
+                    />
+                    <input
+                      type="text"
+                      [value]="form.tipo_propiedad"
+                      (input)="actualizarVivienda({ tipo_propiedad: $event.target.value })"
+                      placeholder="Tipo de propiedad"
+                    />
+                    <input
+                      type="number"
+                      [value]="form.metros_terreno"
+                      (input)="actualizarVivienda({ metros_terreno: $event.target.valueAsNumber })"
+                      placeholder="Metros de terreno"
+                    />
+                    <input
+                      type="number"
+                      [value]="form.valor_m2_terreno"
+                      (input)="actualizarVivienda({ valor_m2_terreno: $event.target.valueAsNumber })"
+                      placeholder="Valor m² de terreno"
+                    />
+                    <input
+                      type="number"
+                      [value]="form.valor_m2_construido"
+                      (input)="actualizarVivienda({ valor_m2_construido: $event.target.valueAsNumber })"
+                      placeholder="Valor m² construido"
+                    />
+                    <button
+                      type="button"
+                      class="w-fit rounded-lg bg-blue-600 px-3 py-1 text-xs font-medium text-white"
+                      (click)="guardarVivienda()"
+                    >
+                      Guardar Vivienda
+                    </button>
+                  </div>
+                }
+              </div>
+
+              <h5
+                class="mt-4 mb-1 text-xs font-semibold tracking-wide text-gray-500 uppercase"
+              >
+                Ambientes ({{ rel.ambientes.length }})
+              </h5>
+              <ul class="flex flex-col gap-1">
+                @for (ambiente of rel.ambientes; track ambiente.id_ambiente) {
+                  <li
+                    class="flex items-center justify-between gap-2 rounded border border-gray-100 px-2 py-1 text-xs"
+                  >
+                    <span>
+                      {{ ambiente.nombre_ambiente }} (piso {{ ambiente.nivel_piso }}) —
+                      {{ ambiente.metros_cuadrados }} m²
+                    </span>
+                    <button
+                      type="button"
+                      class="rounded bg-red-50 px-1.5 py-0.5 text-[10px] text-red-700"
+                      (click)="eliminarAmbiente(ambiente.id_ambiente)"
+                    >
+                      ×
+                    </button>
+                  </li>
+                }
+              </ul>
+              <div class="mt-2 flex flex-col gap-1 rounded-lg border border-gray-200 p-2">
+                <input
+                  type="text"
+                  [value]="nuevaAmbiente().nombre_ambiente"
+                  (input)="actualizarNuevaAmbiente({ nombre_ambiente: $event.target.value })"
+                  placeholder="Nombre del ambiente"
+                />
+                <input
+                  type="number"
+                  [value]="nuevaAmbiente().nivel_piso"
+                  (input)="actualizarNuevaAmbiente({ nivel_piso: $event.target.valueAsNumber })"
+                  placeholder="Nivel de piso"
+                />
+                <input
+                  type="checkbox"
+                  [checked]="nuevaAmbiente().es_construido"
+                  (change)="actualizarNuevaAmbiente({ es_construido: $event.target.checked })"
+                />
+                <input
+                  type="number"
+                  [value]="nuevaAmbiente().largo"
+                  (input)="actualizarNuevaAmbiente({ largo: $event.target.valueAsNumber })"
+                  placeholder="Largo"
+                />
+                <input
+                  type="number"
+                  [value]="nuevaAmbiente().ancho"
+                  (input)="actualizarNuevaAmbiente({ ancho: $event.target.valueAsNumber })"
+                  placeholder="Ancho"
+                />
+                <input
+                  type="number"
+                  [value]="nuevaAmbiente().area_manual ?? ''"
+                  (input)="actualizarNuevaAmbiente({ area_manual: $event.target.valueAsNumber || null })"
+                  placeholder="Área manual (opcional)"
+                />
+                <button
+                  type="button"
+                  class="w-fit rounded bg-blue-600 px-2 py-1 text-xs text-white"
+                  (click)="agregarAmbiente()"
+                >
+                  Agregar Ambiente
+                </button>
+              </div>
+            </section>
+          } @else {
+            <section>
+              <h4
+                class="mb-1 text-xs font-semibold tracking-wide text-gray-500 uppercase"
+              >
+                Ficha Catastral / Propietario
+              </h4>
+              <p class="text-xs text-gray-500">No hay vivienda vinculada a esta entidad.</p>
+              <div class="mt-2 flex flex-col gap-1 rounded-lg border border-gray-200 p-2">
+                <input
+                  type="text"
+                  [value]="nuevaVivienda().direccion"
+                  (input)="actualizarNuevaVivienda({ direccion: $event.target.value })"
+                  placeholder="Dirección"
+                />
+                <input
+                  type="text"
+                  [value]="nuevaVivienda().tipo_propiedad"
+                  (input)="actualizarNuevaVivienda({ tipo_propiedad: $event.target.value })"
+                  placeholder="Tipo de propiedad"
+                />
+                <input
+                  type="number"
+                  [value]="nuevaVivienda().metros_terreno"
+                  (input)="actualizarNuevaVivienda({ metros_terreno: $event.target.valueAsNumber })"
+                  placeholder="Metros de terreno"
+                />
+                <input
+                  type="number"
+                  [value]="nuevaVivienda().valor_m2_terreno"
+                  (input)="actualizarNuevaVivienda({ valor_m2_terreno: $event.target.valueAsNumber })"
+                  placeholder="Valor m² de terreno"
+                />
+                <input
+                  type="number"
+                  [value]="nuevaVivienda().valor_m2_construido"
+                  (input)="actualizarNuevaVivienda({ valor_m2_construido: $event.target.valueAsNumber })"
+                  placeholder="Valor m² construido"
+                />
+                <button
+                  type="button"
+                  class="w-fit rounded bg-blue-600 px-2 py-1 text-xs text-white"
+                  (click)="registrarVivienda()"
+                >
+                  Registrar Vivienda
+                </button>
+              </div>
+            </section>
+          }
+        }
+
+        <button
+          type="button"
+          class="w-fit rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium text-white"
+          (click)="descargarFichaPdf()"
+        >
+          Descargar Ficha PDF
+        </button>
+
+        <section>
+          <h4 class="mb-1 text-xs font-semibold tracking-wide text-gray-500 uppercase">
             Geometría GeoJSON
-          </summary>
+          </h4>
           <pre
             class="mt-2 max-h-64 overflow-auto rounded-lg bg-gray-900 p-3 text-[10px] text-gray-100"
-            >{{ geometryJson() }}</pre>
-        </details>
+          >{{ geometryJson() }}</pre>
+        </section>
 
         <details>
           <summary class="cursor-pointer text-[11px] font-medium text-gray-500">
@@ -122,7 +391,7 @@
           </summary>
           <pre
             class="mt-2 max-h-64 overflow-auto rounded-lg bg-gray-900 p-3 text-[10px] text-gray-100"
-            >{{ entityJson() }}</pre>
+          >{{ entityJson() }}</pre>
         </details>
       </div>
     } @else {
