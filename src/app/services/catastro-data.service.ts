@@ -1,6 +1,7 @@
 import { inject, Injectable, signal } from '@angular/core';
 import type {
   CatastroFeature,
+  CatastroFeatureCollection,
   CatastroFocus,
   CatastroLayer,
   CatastroManifest,
@@ -9,6 +10,7 @@ import type {
   SelectedCatastroFeature,
 } from '../data/catastro.types';
 import { centerOfBounds, featureBounds } from '../data/catastro-geometry';
+import type { Capa } from './capa.service';
 import { CapaService } from './capa.service';
 import { MapLayerService } from './map-layer.service';
 
@@ -36,12 +38,15 @@ export class CatastroDataService {
 
   private readonly selectedSignal = signal<SelectedCatastroFeature | null>(null);
   private readonly focusSignal = signal<CatastroFocus | null>(null);
+  private readonly tramitesTabRequestSignal = signal(0);
 
   readonly manifest = this.manifestSignal.asReadonly();
   readonly manifestError = this.manifestErrorSignal.asReadonly();
   readonly loadingManifest = this.loadingManifestSignal.asReadonly();
   readonly selectedFeature = this.selectedSignal.asReadonly();
   readonly focusRequest = this.focusSignal.asReadonly();
+  /** Incrementa cuando la bandeja pide abrir la pestaña de trámites del panel. */
+  readonly tramitesTabRequest = this.tramitesTabRequestSignal.asReadonly();
 
   private manifestPromise?: Promise<CatastroManifest>;
   private searchIndexPromise?: Promise<CatastroSearchIndex>;
@@ -194,10 +199,20 @@ export class CatastroDataService {
     this.selectFeature(feature, result.layer, true);
   }
 
-  selectFeature(feature: CatastroFeature, layer: CatastroLayer, focus = true): void {
+  /**
+   * Selecciona una entidad sin mover el mapa por defecto.
+   *
+   * Solo la búsqueda externa (`selectSearchResult`) pasa `focusMap = true`:
+   * el clic directo sobre el mapa pasa `false` para que la vista no salte
+   * a otro lugar debajo del cursor.
+   */
+  selectFeature(feature: CatastroFeature, layer: CatastroLayer, focusMap = false): void {
     this.selectedSignal.set({ feature, layer });
 
-    if (!focus) {
+    if (!focusMap) {
+      // Sin enfoque: limpia cualquier solicitud previa para que un efecto
+      // de foco antiguo no vuelva a mover el mapa tras el clic.
+      this.focusSignal.set(null);
       return;
     }
 
@@ -217,6 +232,147 @@ export class CatastroDataService {
       center: centerOfBounds(bounds),
       bounds,
     });
+  }
+
+  /**
+   * Selecciona el predio asociado a un expediente por su `elemento_id`, activa
+   * su capa y centra el mapa. Devuelve false cuando no encuentra la entidad.
+   */
+  async selectByElementoId(elementoId: number): Promise<boolean> {
+    if (!Number.isFinite(elementoId)) {
+      return false;
+    }
+
+    const candidatos = this.identificadores(elementoId);
+    let capas = this.capaService.capas();
+    if (!capas) {
+      try {
+        await this.capaService.loadCapas();
+      } catch {
+        return false;
+      }
+      capas = this.capaService.capas();
+    }
+    if (!capas) {
+      return false;
+    }
+
+    const manifest = await this.ensureManifest().catch(() => null);
+
+    for (const capa of capas) {
+      let collection: CatastroFeatureCollection;
+      try {
+        collection = await this.capaService.getCollection(capa.id);
+      } catch {
+        continue;
+      }
+
+      const feature = collection.features.find((candidate) =>
+        this.coincideIdentificador(candidate, candidatos),
+      );
+      if (!feature) {
+        continue;
+      }
+
+      this.mapLayerService.activateLayer(capa.id);
+      this.selectFeature(feature, this.layerPara(capa, manifest, collection), true);
+      this.solicitarPestanaTramites();
+      return true;
+    }
+
+    // Último recurso: el índice de búsqueda guarda el centro aproximado aunque
+    // la geometría completa no esté disponible en la capa cargada.
+    const index = await this.loadSearchIndex().catch(() => null);
+    const item = index?.items.find((entry) => candidatos.includes(this.normalizarId(entry[0])));
+    const layer = item && manifest ? manifest.layers[item[1]] : null;
+    if (!item || !layer) {
+      return false;
+    }
+
+    const [handle, , searchText, label, lat, lng, , geometryType] = item;
+    const capa = this.capaService.getCapaByName(layer.name);
+    if (capa) {
+      this.mapLayerService.activateLayer(capa.id);
+    }
+    const feature: CatastroFeature = {
+      type: 'Feature',
+      id: handle,
+      properties: {
+        _id: handle,
+        EntityHandle: handle,
+        _geo: true,
+        Layer: layer.name,
+        Text: label || searchText,
+        SubClasses: geometryType,
+      },
+      geometry: { type: 'Point', coordinates: [lng, lat] },
+    };
+    this.selectFeature(feature, { ...layer, geoCount: 0 }, true);
+    this.solicitarPestanaTramites();
+    return true;
+  }
+
+  private solicitarPestanaTramites(): void {
+    this.tramitesTabRequestSignal.update((valor) => valor + 1);
+  }
+
+  private identificadores(elementoId: number): readonly string[] {
+    const decimal = String(Math.trunc(elementoId));
+    const hex = Math.trunc(elementoId).toString(16).toUpperCase();
+    return [decimal, hex, hex.padStart(6, '0'), `0X${hex}`].map((valor) =>
+      this.normalizarId(valor),
+    );
+  }
+
+  private normalizarId(valor: string): string {
+    return valor.trim().toUpperCase();
+  }
+
+  private coincideIdentificador(
+    feature: CatastroFeature,
+    candidatos: readonly string[],
+  ): boolean {
+    const valores = [
+      feature.id,
+      feature.properties['_id'],
+      feature.properties['EntityHandle'],
+      feature.properties['feature_id'],
+      feature.properties['source_id'],
+    ];
+    return valores.some(
+      (valor) =>
+        valor !== null &&
+        valor !== undefined &&
+        candidatos.includes(this.normalizarId(String(valor))),
+    );
+  }
+
+  private layerPara(
+    capa: Capa,
+    manifest: CatastroManifest | null,
+    collection: CatastroFeatureCollection,
+  ): CatastroLayer {
+    const layer = manifest?.layers.find((item) => item.name === capa.name);
+    if (layer) {
+      // Con `geoCount: 0` el foco siempre centra el mapa, incluso si la entidad
+      // tiene geometría local.
+      return { ...layer, geoCount: 0 };
+    }
+    const geoCount = collection.features.filter(
+      (feature) => feature.properties['_geo'] === true,
+    ).length;
+    return {
+      index: 0,
+      id: String(capa.id),
+      name: capa.name,
+      label: capa.name,
+      category: capa.category,
+      file: '',
+      count: collection.features.length,
+      geoCount: 0,
+      localCount: collection.features.length - geoCount,
+      types: [],
+    };
   }
 
   clearSelection(): void {

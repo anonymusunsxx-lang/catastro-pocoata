@@ -1,0 +1,150 @@
+﻿<section
+  class="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden px-4 py-10"
+>
+  <img
+    src="/assets/fondo-pocoata.jpg"
+    alt="Fondo de Pocoata"
+    class="fixed inset-0 z-0 h-full w-full object-cover"
+  />
+  <div class="fixed inset-0 z-0 bg-slate-950/70 backdrop-blur-[2px]"></div>
+
+  <div
+    class="relative z-10 w-full max-w-2xl rounded-2xl border border-white/10 bg-slate-900/85 p-6 shadow-2xl backdrop-blur-xl sm:p-8"
+  >
+    <header class="mb-6 text-center">
+      <div
+        class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-blue-500/20 bg-blue-500/10 text-blue-400"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          class="h-7 w-7"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 3l7 3v5c0 4.4-3.1 8.6-7 10-3.9-1.4-7-5.6-7-10V6l7-3z"
+          />
+        </svg>
+      </div>
+      <p class="mt-4 text-xs font-semibold tracking-wide text-blue-400 uppercase">
+        Gobierno Autónomo Municipal de Pocoata
+      </p>
+      <h1 class="mt-2 text-2xl font-bold text-white">Verificación de Certificado Catastral</h1>
+      <p class="mt-2 text-sm text-slate-400">
+        Consulte la autenticidad de un Certificado de Registro y Avalúo Catastral.
+      </p>
+    </header>
+
+    <div class="mb-5 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3">
+      <p class="text-xs font-medium text-slate-400">Código consultado</p>
+      <p class="mt-1 break-all font-mono text-sm text-slate-100">
+        {{ codigoConsultado() || '(sin código)' }}
+      </p>
+    </div>
+
+    @if (estado() === 'cargando') {
+      <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-slate-950/60 p-4">
+        <span
+          class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-slate-600 border-t-blue-500"
+        ></span>
+        <p class="text-sm text-slate-300">Verificando certificado...</p>
+      </div>
+    } @else if (estado() === 'valido' && certificado(); as cert) {
+      <div
+        class="mb-5 flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4"
+      >
+        <div
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-lg font-bold text-slate-950"
+        >
+          ✓
+        </div>
+        <div>
+          <p class="text-sm font-bold tracking-wide text-emerald-300 uppercase">
+            CERTIFICADO CATASTRAL VÁLIDO
+          </p>
+          <p class="mt-1 text-xs text-emerald-100/80">
+            El certificado se encuentra registrado en el sistema catastral municipal.
+          </p>
+        </div>
+      </div>
+
+      <dl class="grid gap-3 sm:grid-cols-2">
+        <div class="rounded-lg border border-white/10 bg-slate-950/60 p-3">
+          <dt class="text-xs font-medium text-slate-400">N° de Certificado</dt>
+          <dd class="mt-1 font-mono text-sm font-semibold text-white">
+            {{ cert.numero_certificado || '-' }}
+          </dd>
+        </div>
+        <div class="rounded-lg border border-white/10 bg-slate-950/60 p-3">
+          <dt class="text-xs font-medium text-slate-400">Código Catastral</dt>
+          <dd class="mt-1 text-sm font-semibold text-white">
+            {{ cert.codigo_catastral || '-' }}
+          </dd>
+        </div>
+        <div class="rounded-lg border border-white/10 bg-slate-950/60 p-3 sm:col-span-2">
+          <dt class="text-xs font-medium text-slate-400">Titular</dt>
+          <dd class="mt-1 text-sm font-semibold text-white">
+            {{ cert.propietarios?.nombre_completo || 'Sin propietario registrado' }}
+          </dd>
+          @if (cert.propietarios?.documento_identidad) {
+            <dd class="mt-0.5 text-xs text-slate-400">
+              Documento: {{ cert.propietarios?.documento_identidad }}
+            </dd>
+          }
+        </div>
+        <div class="rounded-lg border border-white/10 bg-slate-950/60 p-3">
+          <dt class="text-xs font-medium text-slate-400">Superficie Terreno (m²)</dt>
+          <dd class="mt-1 text-sm font-semibold text-white">
+            {{ formatoNumero(cert.metros_terreno) }}
+          </dd>
+        </div>
+        <div class="rounded-lg border border-white/10 bg-slate-950/60 p-3">
+          <dt class="text-xs font-medium text-slate-400">Superficie Construida (m²)</dt>
+          <dd class="mt-1 text-sm font-semibold text-white">
+            {{ formatoNumero(superficieConstruida()) }}
+          </dd>
+        </div>
+        <div class="rounded-lg border border-white/10 bg-slate-950/60 p-3 sm:col-span-2">
+          <dt class="text-xs font-medium text-slate-400">Fecha de Emisión</dt>
+          <dd class="mt-1 text-sm text-white">{{ formatoFecha(cert.fecha_registro) }}</dd>
+        </div>
+      </dl>
+    } @else if (estado() === 'invalido') {
+      <div class="rounded-xl border border-red-500/30 bg-red-500/10 p-4">
+        <p class="text-sm font-bold tracking-wide text-red-300 uppercase">
+          CERTIFICADO NO ENCONTRADO O INVÁLIDO
+        </p>
+        <p class="mt-2 text-sm text-red-100/80">
+          No existe un certificado registrado con el código consultado. Verifique el número o
+          contacte a la oficina catastral municipal.
+        </p>
+      </div>
+    } @else {
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
+        <p class="text-sm font-bold tracking-wide text-amber-300 uppercase">
+          NO SE PUDO COMPLETAR LA VERIFICACIÓN
+        </p>
+        <p class="mt-2 text-sm text-amber-100/80">
+          {{ mensajeError() || 'Ocurrió un error al consultar el certificado.' }}
+        </p>
+      </div>
+    }
+
+    <div class="mt-6 border-t border-white/10 pt-4 text-center">
+      <a
+        routerLink="/"
+        class="text-sm font-medium text-blue-400 transition-colors hover:text-blue-300 hover:underline"
+      >
+        Ir al inicio
+      </a>
+      <p class="mt-3 text-xs text-slate-500">
+        Resultado informativo basado en los registros del sistema catastral municipal.
+      </p>
+    </div>
+  </div>
+</section>

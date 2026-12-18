@@ -28,7 +28,9 @@ export class CapaService {
     this.loading.set(true);
     this.error.set(null);
     try {
-      const data = await this.supabase.getTableData('capas_inventario');
+      const data = await this.supabase.getTableData('capas_inventario', {
+        categoria: 'CATASTRO',
+      });
       this.capas.set(
         (data ?? []).map((row: any) => ({
           id: row.id as number,

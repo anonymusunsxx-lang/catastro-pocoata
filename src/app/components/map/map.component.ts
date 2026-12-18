@@ -26,6 +26,7 @@ import { categoryColor } from '../../data/catastro-colors';
 import type {
   CatastroFeature,
   CatastroFeatureCollection,
+  CatastroFocus,
   CatastroLayer,
 } from '../../data/catastro.types';
 import { CatastroDataService } from '../../services/catastro-data.service';
@@ -79,12 +80,17 @@ export class MapComponent {
   private lastIncludeLocal = false;
   private resizeObserver?: ResizeObserver;
   private resizeTimer?: ReturnType<typeof setTimeout>;
+  private selectionResizeTimer?: ReturnType<typeof setTimeout>;
+  private lastFocusRequest: CatastroFocus | null = null;
 
   constructor() {
     this.destroyRef.onDestroy(() => {
       this.destroyed = true;
       if (this.resizeTimer) {
         clearTimeout(this.resizeTimer);
+      }
+      if (this.selectionResizeTimer) {
+        clearTimeout(this.selectionResizeTimer);
       }
       this.resizeObserver?.disconnect();
       this.highlightLayer?.remove();
@@ -132,14 +138,16 @@ export class MapComponent {
 
       this.resizeTimer = setTimeout(() => {
         if (!this.destroyed) {
-          map.invalidateSize();
+          map.invalidateSize({ pan: false });
         }
       }, 150);
       this.resizeObserver =
         typeof ResizeObserver !== 'undefined'
           ? new ResizeObserver(() => {
               if (!this.destroyed) {
-                map.invalidateSize();
+                // `pan: false`: recalcula el tamaño sin desplazar la vista
+                // cuando el contenedor cambia (p. ej. al abrirse el panel).
+                map.invalidateSize({ pan: false });
               }
             })
           : undefined;
@@ -174,6 +182,14 @@ export class MapComponent {
         return;
       }
 
+      // Evita reprocesar la misma solicitud de foco (p. ej. si el efecto se
+      // vuelve a ejecutar por `mapReady`): el mapa solo se mueve ante una
+      // búsqueda externa nueva, nunca ante un clic directo sobre el mapa.
+      if (focus === this.lastFocusRequest) {
+        return;
+      }
+      this.lastFocusRequest = focus;
+
       if (focus.bounds) {
         this.map.fitBounds(focus.bounds as unknown as LatLngBoundsExpression, {
           maxZoom: 19,
@@ -192,6 +208,10 @@ export class MapComponent {
 
       this.highlightLayer?.remove();
       this.highlightLayer = undefined;
+
+      // Al abrirse/actualizarse el panel derecho el layout puede cambiar:
+      // refresca el tamaño de Leaflet sin desplazar la vista.
+      this.refreshMapSizeWithoutMoving();
 
       if (!selected || !selected.feature.geometry) {
         return;
@@ -227,6 +247,24 @@ export class MapComponent {
       }).addTo(this.map);
       this.highlightLayer.bringToFront();
     });
+  }
+
+  /**
+   * Recalcula el tamaño del mapa tras cambiar la selección/panel derecho,
+   * dentro de un `setTimeout(..., 50)` y con `pan: false` para no desplazar
+   * ni mover la vista actual.
+   */
+  private refreshMapSizeWithoutMoving(): void {
+    if (this.selectionResizeTimer) {
+      clearTimeout(this.selectionResizeTimer);
+    }
+
+    this.selectionResizeTimer = setTimeout(() => {
+      this.selectionResizeTimer = undefined;
+      if (!this.destroyed && this.map) {
+        this.map.invalidateSize({ pan: false });
+      }
+    }, 50);
   }
 
   fitActiveLayers(): void {
@@ -327,10 +365,14 @@ export class MapComponent {
 
         leafletLayer.on('click', (event: LeafletMouseEvent) => {
           event.originalEvent?.stopPropagation();
+          // Clic directo sobre el mapa: seleccionar SIN enfocar.
+          // No se ejecuta fitBounds/flyTo/panTo/setView aquí, para que la
+          // vista no salte a otro lugar debajo del cursor. El enfoque
+          // (`fitBounds`/`setView`) queda solo para la búsqueda externa.
           this.dataService.selectFeature(
             feature as unknown as CatastroFeature,
             capa as unknown as CatastroLayer,
-            true,
+            false,
           );
         });
       },

@@ -1,0 +1,391 @@
+<div class="min-h-screen bg-slate-950 text-slate-100">
+  <!-- ============ Navbar ============ -->
+  <header
+    class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/85 backdrop-blur-xl"
+  >
+    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+      <a href="#inicio" class="flex items-center gap-2.5 text-sm font-semibold text-white">
+        <span
+          class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/15 text-blue-400 ring-1 ring-blue-500/30"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            class="h-4 w-4"
+          >
+            <path stroke-linecap="round" d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6" />
+          </svg>
+        </span>
+        G.A.M. Pocoata <span class="text-blue-400">•</span> Portal Ciudadano
+      </a>
+
+      <div class="hidden items-center gap-6 text-sm text-slate-300 md:flex">
+        <a href="#buscador" class="transition-colors hover:text-blue-300">Consultar trámite</a>
+        <a href="#catalogo" class="transition-colors hover:text-blue-300">Catálogo</a>
+        <a href="#descubre" class="transition-colors hover:text-blue-300">Descubre Pocoata</a>
+      </div>
+
+      <a
+        routerLink="/login"
+        class="rounded-lg border border-white/15 px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-blue-400/50 hover:bg-blue-500/10 hover:text-white"
+      >
+        Acceso Funcionarios
+      </a>
+    </nav>
+  </header>
+
+  <!-- ============ Hero + Buscador ============ -->
+  <section id="inicio" class="relative isolate overflow-hidden">
+    <img
+      src="/assets/fondo-pocoata.jpg"
+      alt="Paisaje de Pocoata"
+      class="absolute inset-0 -z-20 h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 -z-10 bg-slate-950/80"></div>
+
+    <div class="mx-auto max-w-4xl px-4 py-16 text-center sm:py-20">
+      <p class="text-xs font-semibold tracking-[0.2em] text-blue-400 uppercase">
+        Gobierno Autónomo Municipal de Pocoata
+      </p>
+      <h1 class="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        Tu trámite, sin ventanillas ni contraseñas
+      </h1>
+      <p class="mx-auto mt-3 max-w-2xl text-sm text-slate-300 sm:text-base">
+        Consulta el estado de tu trámite catastral con tu código de seguimiento y descubre los
+        requisitos de cada servicio municipal.
+      </p>
+
+      <div
+        id="buscador"
+        class="mt-8 rounded-2xl border border-white/10 bg-slate-900/80 p-4 shadow-2xl backdrop-blur-xl sm:p-5"
+      >
+        <label for="codigo-tramite" class="sr-only">Código de seguimiento</label>
+        <div class="flex flex-col gap-2 sm:flex-row">
+          <input
+            id="codigo-tramite"
+            type="text"
+            [value]="codigoBusqueda()"
+            (input)="onCodigoInput($event)"
+            (keydown.enter)="buscar()"
+            placeholder="Ej: TRM-2026-2659"
+            autocomplete="off"
+            class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-center font-mono text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 sm:text-left"
+          />
+          <button
+            type="button"
+            (click)="buscar()"
+            class="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition-colors hover:bg-blue-500 disabled:opacity-50"
+            [disabled]="estadoBusqueda() === 'buscando'"
+          >
+            {{ estadoBusqueda() === 'buscando' ? 'Consultando...' : 'Consultar trámite' }}
+          </button>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">
+          Puedes compartir un enlace directo: <code class="text-slate-400">/portal?codigo=TRM-2026-2659</code>
+        </p>
+
+        @if (estadoBusqueda() === 'buscando') {
+          <div class="mt-5 flex items-center justify-center gap-3 rounded-xl bg-slate-950/60 p-5">
+            <span
+              class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-slate-600 border-t-blue-400"
+            ></span>
+            <p class="text-sm text-slate-300">Buscando el trámite...</p>
+          </div>
+        } @else if (estadoBusqueda() === 'no_encontrado') {
+          <div class="mt-5 rounded-xl border border-amber-500/25 bg-amber-500/10 p-5 text-center">
+            <p class="text-sm font-semibold text-amber-200">Trámite no encontrado</p>
+            <p class="mt-1 text-xs text-amber-100/70">
+              No existe un registro con el código «{{ codigoBusqueda() }}». Revisa el número e
+              inténtalo nuevamente.
+            </p>
+          </div>
+        } @else if (estadoBusqueda() === 'error') {
+          <div class="mt-5 rounded-xl border border-red-500/25 bg-red-500/10 p-5 text-center">
+            <p class="text-sm font-semibold text-red-200">No se pudo completar la consulta</p>
+            <p class="mt-1 text-xs text-red-100/70">{{ mensajeError() }}</p>
+          </div>
+        } @else if (estadoBusqueda() === 'encontrado' && tramite(); as tramite) {
+          <article class="mt-5 rounded-xl border border-white/10 bg-slate-950/60 p-5 text-left">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p class="text-xs text-slate-400">Código de seguimiento</p>
+                <p class="mt-1 font-mono text-lg font-semibold text-white">
+                  {{ tramite.codigo_seguimiento }}
+                </p>
+                <p class="mt-1 text-sm text-slate-300">
+                  {{ tramite.tipos_tramite?.nombre || 'Trámite catastral' }}
+                </p>
+              </div>
+              <span [class]="estadoClase(tramite.estado)">{{ tramite.estado }}</span>
+            </div>
+
+            <div class="mt-6">
+              <p class="mb-2 text-xs font-semibold tracking-wide text-slate-400 uppercase">
+                Avance del trámite
+              </p>
+              <div class="flex gap-1.5">
+                @for (paso of pasos; track paso; let i = $index) {
+                  <span
+                    class="h-1.5 flex-1 rounded-full"
+                    [class.bg-blue-500]="i <= indicePaso(tramite.estado)"
+                    [class.bg-slate-700]="i > indicePaso(tramite.estado)"
+                  ></span>
+                }
+              </div>
+              <div class="mt-2 grid grid-cols-4 gap-1 text-center text-[10px] sm:text-xs">
+                @for (paso of pasos; track paso; let i = $index) {
+                  <span
+                    [class.text-blue-300]="i <= indicePaso(tramite.estado)"
+                    [class.text-slate-500]="i > indicePaso(tramite.estado)"
+                  >
+                    {{ paso }}
+                  </span>
+                }
+              </div>
+            </div>
+
+            <dl class="mt-6 grid gap-3 sm:grid-cols-3">
+              <div class="rounded-lg border border-white/10 bg-slate-900/70 p-3">
+                <dt class="text-xs text-slate-400">Solicitante</dt>
+                <dd class="mt-1 text-sm font-medium text-white">
+                  {{ enmascararSolicitante(tramite.solicitante_nombre) }}
+                </dd>
+              </div>
+              <div class="rounded-lg border border-white/10 bg-slate-900/70 p-3">
+                <dt class="text-xs text-slate-400">Fecha de ingreso</dt>
+                <dd class="mt-1 text-sm font-medium text-white">
+                  {{ formatoFecha(tramite.fecha_ingreso) }}
+                </dd>
+              </div>
+              <div class="rounded-lg border border-white/10 bg-slate-900/70 p-3">
+                <dt class="text-xs text-slate-400">Plazo estimado</dt>
+                <dd class="mt-1 text-sm font-medium text-white">
+                  {{ tramite.tipos_tramite?.plazo_dias ?? 'No definido' }}
+                  @if (tramite.tipos_tramite?.plazo_dias) {
+                    días
+                  }
+                </dd>
+              </div>
+            </dl>
+
+            <div class="mt-3 rounded-lg border border-white/10 bg-slate-900/70 p-3">
+              <p class="text-xs text-slate-400">Observaciones</p>
+              <p class="mt-1 text-sm text-slate-200">
+                {{ tramite.observaciones || 'Sin observaciones registradas.' }}
+              </p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Catálogo ============ -->
+  <section id="catalogo" class="mx-auto max-w-6xl px-4 py-16">
+    <div class="mb-8 text-center">
+      <p class="text-xs font-semibold tracking-[0.2em] text-blue-400 uppercase">
+        Servicios municipales
+      </p>
+      <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Catálogo de Trámites</h2>
+      <p class="mx-auto mt-2 max-w-2xl text-sm text-slate-400">
+        Conoce el arancel, el plazo y los documentos que debes presentar antes de acercarte a la
+        oficina catastral.
+      </p>
+    </div>
+
+    @if (errorCatalogo()) {
+      <p class="mb-4 rounded-xl border border-red-500/25 bg-red-500/10 p-4 text-sm text-red-200">
+        {{ errorCatalogo() }}
+      </p>
+    }
+
+    @if (cargandoCatalogo()) {
+      <p class="text-center text-sm text-slate-400">Cargando catálogo...</p>
+    } @else {
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        @for (tipo of tiposTramite(); track tipo.id) {
+          <article
+            class="flex flex-col rounded-2xl border border-white/10 bg-slate-900/70 p-5 transition-colors hover:border-blue-500/30"
+          >
+            <div class="flex items-start gap-3">
+              <span
+                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400 ring-1 ring-blue-500/20"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  class="h-4 w-4"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 12h6m-6 4h6m2-11H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"
+                  />
+                </svg>
+              </span>
+              <h3 class="text-base font-semibold text-white">{{ tipo.nombre }}</h3>
+            </div>
+
+            <p class="mt-3 flex-1 text-sm text-slate-400">
+              {{ tipo.descripcion || 'Servicio catastral municipal.' }}
+            </p>
+
+            <div class="mt-4 flex flex-wrap gap-2 text-xs">
+              <span class="rounded-lg bg-slate-800 px-2.5 py-1.5 text-slate-300">
+                Arancel <strong class="text-white">{{ formatoArancel(tipo.arancel_bs) }} Bs.</strong>
+              </span>
+              <span class="rounded-lg bg-slate-800 px-2.5 py-1.5 text-slate-300">
+                Plazo <strong class="text-white">{{ tipo.plazo_dias ?? '—' }} días</strong>
+              </span>
+            </div>
+
+            <button
+              type="button"
+              (click)="toggleRequisitos(tipo.id)"
+              [attr.aria-expanded]="requisitosAbiertos() === tipo.id"
+              class="mt-4 self-start text-sm font-medium text-blue-400 transition-colors hover:text-blue-300"
+            >
+              {{ requisitosAbiertos() === tipo.id ? 'Ocultar requisitos ↑' : 'Ver requisitos ↓' }}
+            </button>
+
+            @if (requisitosAbiertos() === tipo.id) {
+              <div class="mt-3 rounded-xl border border-white/10 bg-slate-950/70 p-3">
+                @if (requisitos(tipo).length > 0) {
+                  <ul class="list-inside list-disc space-y-1.5 text-sm text-slate-300">
+                    @for (requisito of requisitos(tipo); track requisito) {
+                      <li>{{ requisito }}</li>
+                    }
+                  </ul>
+                } @else {
+                  <p class="text-sm text-slate-500">Sin requisitos registrados.</p>
+                }
+              </div>
+            }
+          </article>
+        } @empty {
+          <p class="col-span-full text-center text-sm text-slate-400">
+            No hay trámites publicados en este momento.
+          </p>
+        }
+      </div>
+    }
+  </section>
+
+  <!-- ============ Descubre Pocoata ============ -->
+  <section id="descubre" class="border-t border-white/10 bg-slate-900/40">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <div class="mb-8 text-center">
+        <p class="text-xs font-semibold tracking-[0.2em] text-blue-400 uppercase">
+          Turismo y cultura
+        </p>
+        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Descubre Pocoata</h2>
+        <p class="mx-auto mt-2 max-w-2xl text-sm text-slate-400">
+          Un municipio de historia colonial, tradiciones vivas y rutas que conectan el norte de
+          Potosí.
+        </p>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-3">
+        <article class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+          <span
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-300 ring-1 ring-amber-500/20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              class="h-5 w-5"
+            >
+              <path stroke-linecap="round" d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6" />
+            </svg>
+          </span>
+          <h3 class="mt-4 text-base font-semibold text-white">Plaza Principal y Templo Colonial</h3>
+          <p class="mt-2 text-sm text-slate-400">
+            La Plaza Principal y el Templo Colonial San Juan Bautista son el corazón histórico de
+            Pocoata y un referente de su arquitectura colonial.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+          <span
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/10 text-rose-300 ring-1 ring-rose-500/20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              class="h-5 w-5"
+            >
+              <path stroke-linecap="round" d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </span>
+          <h3 class="mt-4 text-base font-semibold text-white">Tinku y Charango Norte Potosino</h3>
+          <p class="mt-2 text-sm text-slate-400">
+            La energía del Tinku y el sonido del charango norte potosino mantienen viva la
+            identidad cultural de la región en cada festividad.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+          <span
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-sky-300 ring-1 ring-sky-500/20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              class="h-5 w-5"
+            >
+              <circle cx="6" cy="19" r="2" />
+              <circle cx="18" cy="5" r="2" />
+              <path stroke-linecap="round" d="M8 19h4a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6" />
+            </svg>
+          </span>
+          <h3 class="mt-4 text-base font-semibold text-white">Ruta 6 hacia Llallagua</h3>
+          <p class="mt-2 text-sm text-slate-400">
+            Su ubicación estratégica sobre la Ruta 6 hacia Llallagua convierte a Pocoata en un
+            punto de paso y encuentro del norte potosino.
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-slate-950/60 p-3">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
+          <p class="text-sm font-semibold text-white">Mapa de puntos de interés</p>
+          <p class="text-xs text-slate-500">Pocoata · Bolivia</p>
+        </div>
+        <div #mapaContainer class="portal-mapa h-80 w-full overflow-hidden rounded-xl"></div>
+        <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1 px-1 text-xs text-slate-400">
+          @for (punto of puntosInteres; track punto.nombre) {
+            <li class="flex items-center gap-1.5">
+              <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+              {{ punto.nombre }}
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/10 bg-slate-950 py-6 text-center text-xs text-slate-500">
+    <p>Gobierno Autónomo Municipal de Pocoata · Portal Ciudadano</p>
+    <p class="mt-1">
+      Consulta informativa basada en los registros del sistema catastral municipal ·
+      <a routerLink="/login" class="text-blue-400 hover:underline">Acceso Funcionarios</a>
+    </p>
+  </footer>
+</div>

@@ -1,0 +1,298 @@
+﻿<div class="flex flex-col gap-3 p-3">
+  @if (cargando()) {
+    <p class="rounded-lg bg-gray-50 p-3 text-xs text-gray-600">Cargando trámites...</p>
+  }
+
+  @if (error()) {
+    <p class="rounded-lg bg-red-50 p-3 text-xs text-red-700">{{ error() }}</p>
+  }
+
+  <section class="overflow-hidden rounded-lg border border-gray-200">
+    <button
+      type="button"
+      (click)="alternarFormulario()"
+      class="flex w-full items-center justify-between bg-gray-50 px-3 py-2.5 text-left text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-100"
+      [attr.aria-expanded]="formAbierto()"
+    >
+      <span>{{ formAbierto() ? '− Ocultar formulario' : '+ Nuevo Trámite' }}</span>
+      <span aria-hidden="true">{{ formAbierto() ? '−' : '+' }}</span>
+    </button>
+
+    @if (formAbierto()) {
+      <div class="flex flex-col gap-2 p-3">
+        <div>
+          <label class="mb-1 block text-xs font-medium text-gray-500" for="tipo-tramite">
+            Tipo de trámite
+          </label>
+          <select
+            id="tipo-tramite"
+            class="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+            [ngModel]="tipoSeleccionadoId() ?? ''"
+            (change)="onTipoChange($event)"
+          >
+            <option value="">Seleccione un trámite</option>
+            @for (tipo of tiposTramite(); track tipo.id) {
+              <option [value]="tipo.id">{{ tipo.nombre }}</option>
+            }
+          </select>
+        </div>
+
+        @if (tipoSeleccionado(); as tipo) {
+          <div class="rounded-lg border border-blue-100 bg-blue-50 p-2 text-xs text-gray-700">
+            <div class="flex flex-wrap gap-x-4 gap-y-1">
+              <p>
+                <span class="font-medium">Arancel:</span>
+                <span class="font-semibold text-blue-800">{{ tipo.arancel_bs }} Bs.</span>
+              </p>
+              <p>
+                <span class="font-medium">Plazo:</span>
+                {{ tipo.plazo_dias ? tipo.plazo_dias + ' días' : 'No definido' }}
+              </p>
+            </div>
+            <p class="mt-2 font-medium text-gray-700">Requisitos:</p>
+            @if (requisitosLista(tipo).length > 0) {
+              <ul class="mt-1 list-inside list-disc space-y-0.5 text-gray-600">
+                @for (requisito of requisitosLista(tipo); track requisito) {
+                  <li>{{ requisito }}</li>
+                }
+              </ul>
+            } @else {
+              <p class="mt-1 text-gray-500">Sin requisitos registrados.</p>
+            }
+            @if (tipo.descripcion) {
+              <p class="mt-1 text-gray-600">{{ tipo.descripcion }}</p>
+            }
+          </div>
+        }
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="mb-1 block text-xs font-medium text-gray-500" for="solicitante-nombre">
+              Solicitante
+            </label>
+            <input
+              id="solicitante-nombre"
+              type="text"
+              class="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+              [value]="solicitanteNombre()"
+              (input)="onCampoChange('solicitante', $event)"
+              placeholder="Nombre completo"
+            />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-medium text-gray-500" for="solicitante-ci">
+              C.I. del solicitante
+            </label>
+            <input
+              id="solicitante-ci"
+              type="text"
+              class="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+              [value]="solicitanteCi()"
+              (input)="onCampoChange('ci', $event)"
+              placeholder="C.I. / NIT"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="mb-1 block text-xs font-medium text-gray-500" for="tecnico-asignado">
+            Técnico asignado
+          </label>
+          <input
+            id="tecnico-asignado"
+            type="text"
+            class="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+            [value]="tecnicoAsignado()"
+            (input)="onCampoChange('tecnico', $event)"
+            placeholder="Nombre del técnico"
+          />
+        </div>
+
+        <div>
+          <label class="mb-1 block text-xs font-medium text-gray-500" for="nuevo-tramite-obs">
+            Observaciones (opcional)
+          </label>
+          <textarea
+            id="nuevo-tramite-obs"
+            rows="2"
+            class="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+            [value]="observaciones()"
+            (input)="onCampoChange('observaciones', $event)"
+            placeholder="Notas del trámite"
+          ></textarea>
+        </div>
+
+        @if (ultimoTramite(); as tramite) {
+          <div
+            class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-emerald-50 p-2 text-xs text-emerald-800"
+          >
+            <p>
+              Trámite registrado. <span class="font-semibold">Código de seguimiento:</span>
+              <span class="font-mono">{{ tramite.codigo_seguimiento }}</span>
+            </p>
+            <button
+              type="button"
+              (click)="descargarTicket(tramite)"
+              [disabled]="generandoTicket()"
+              class="inline-flex items-center gap-1 rounded-md border border-emerald-300 bg-white px-2 py-1 font-medium text-emerald-700 transition-colors hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50"
+              title="Descargar comprobante de ingreso en PDF"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="h-3.5 w-3.5"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 15h12v6H6v-6z"
+                />
+              </svg>
+              {{ generandoTicket() ? 'Generando...' : 'Ticket PDF' }}
+            </button>
+          </div>
+        }
+
+        <div class="flex justify-end">
+          <button
+            type="button"
+            class="rounded-md bg-blue-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+            [disabled]="saving() || elementoId() === null || tipoSeleccionadoId() === null"
+            (click)="registrarTramite()"
+          >
+            {{ saving() ? 'Guardando...' : 'Guardar trámite' }}
+          </button>
+        </div>
+      </div>
+    }
+  </section>
+
+  <section class="flex flex-col gap-2">
+    <h4 class="text-xs font-semibold text-gray-700">Historial de trámites</h4>
+
+    @if (tramites().length === 0 && !cargando()) {
+      <p class="rounded-lg bg-gray-50 p-3 text-xs text-gray-500">
+        No hay trámites registrados para este predio.
+      </p>
+    } @else {
+      <ul class="flex flex-col gap-2">
+        @for (tramite of tramites(); track tramite.id) {
+          <li class="rounded-lg border border-gray-200 p-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-sm font-medium text-gray-800">
+                  {{ tramite.tipos_tramite?.nombre || ('Trámite #' + tramite.tipo_tramite_id) }}
+                </p>
+                <p class="mt-0.5 font-mono text-[11px] text-blue-700">
+                  {{ tramite.codigo_seguimiento || 'Sin código de seguimiento' }}
+                </p>
+                <p class="text-[11px] text-gray-500">
+                  Ingreso: {{ formatoFecha(tramite.fecha_ingreso) }}
+                </p>
+                @if (tramite.fecha_actualizacion) {
+                  <p class="text-[11px] text-gray-500">
+                    Actualización: {{ formatoFecha(tramite.fecha_actualizacion) }}
+                  </p>
+                }
+              </div>
+              <div class="flex shrink-0 flex-col items-end gap-1.5">
+                <span [class]="estadoClase(tramite.estado)">{{ tramite.estado }}</span>
+                @if (tramite.codigo_seguimiento) {
+                  <button
+                    type="button"
+                    (click)="descargarTicket(tramite)"
+                    [disabled]="generandoTicket()"
+                    class="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-[10px] font-medium text-slate-700 transition-colors hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    title="Descargar comprobante de ingreso en PDF"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      class="h-3 w-3"
+                      aria-hidden="true"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"
+                      />
+                    </svg>
+                    Ticket PDF
+                  </button>
+                }
+              </div>
+            </div>
+
+            @if (tramite.tipos_tramite) {
+              <p class="mt-1 text-[11px] text-gray-600">
+                Arancel: {{ tramite.tipos_tramite.arancel_bs }} Bs.
+                @if (tramite.tipos_tramite.plazo_dias) {
+                  · Plazo: {{ tramite.tipos_tramite.plazo_dias }} días
+                }
+              </p>
+            }
+
+            <div class="mt-2 grid grid-cols-2 gap-2 text-[11px] text-gray-600">
+              <p>
+                <span class="font-medium text-gray-500">Solicitante:</span>
+                {{ tramite.solicitante_nombre || '-' }}
+                @if (tramite.solicitante_ci) {
+                  ({{ tramite.solicitante_ci }})
+                }
+              </p>
+              <p>
+                <span class="font-medium text-gray-500">Técnico:</span>
+                {{ tramite.tecnico_asignado || '-' }}
+              </p>
+            </div>
+
+            <div class="mt-2 grid grid-cols-2 gap-2">
+              <div>
+                <label
+                  class="mb-1 block text-[11px] font-medium text-gray-500"
+                  [attr.for]="'estado-' + tramite.id"
+                >
+                  Cambiar estado
+                </label>
+                <select
+                  [id]="'estado-' + tramite.id"
+                  class="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs"
+                  [ngModel]="tramite.estado"
+                  [disabled]="guardandoId() === tramite.id"
+                  (change)="cambiarEstado(tramite, $event)"
+                >
+                  @for (estado of estados; track estado) {
+                    <option [value]="estado">{{ estado }}</option>
+                  }
+                </select>
+              </div>
+              <div>
+                <label
+                  class="mb-1 block text-[11px] font-medium text-gray-500"
+                  [attr.for]="'obs-' + tramite.id"
+                >
+                  Observaciones
+                </label>
+                <textarea
+                  [id]="'obs-' + tramite.id"
+                  rows="2"
+                  class="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs"
+                  [ngModel]="tramite.observaciones ?? ''"
+                  [disabled]="guardandoId() === tramite.id"
+                  (change)="actualizarObservaciones(tramite, $event)"
+                ></textarea>
+              </div>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</div>

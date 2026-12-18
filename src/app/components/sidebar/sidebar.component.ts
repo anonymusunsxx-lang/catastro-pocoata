@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { BandejaTramitesComponent } from '../bandeja-tramites/bandeja-tramites.component';
 import { categoryColor } from '../../data/catastro-colors';
 import type { Capa } from '../../services/capa.service';
 import { CapaService } from '../../services/capa.service';
@@ -31,6 +39,7 @@ function normalizar(texto: string): string {
 
 @Component({
   selector: 'app-sidebar',
+  imports: [BandejaTramitesComponent],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -44,6 +53,10 @@ export class SidebarComponent {
   readonly error = this.capaService.error;
 
   readonly totalVisible = computed(() => this.mapLayerService.visibleLayerIds().size);
+
+  readonly pestana = signal<'capas' | 'tramites'>('capas');
+  private readonly bandeja = viewChild(BandejaTramitesComponent);
+  readonly expedientesActivos = computed(() => this.bandeja()?.activos() ?? 0);
 
   readonly grupos = computed<readonly CapaGrupo[]>(() => {
     const capas = this.capas();
@@ -82,7 +95,9 @@ export class SidebarComponent {
 
   readonly query = signal('');
 
-  readonly collapsed = signal<ReadonlySet<string>>(new Set<string>());
+  readonly collapsed = signal<ReadonlySet<string>>(
+    new Set<string>(CATEGORY_ORDER.filter((categoria) => categoria !== 'Catastro')),
+  );
 
   colorFor(categoria: string): string {
     return categoryColor(categoria);
@@ -115,6 +130,13 @@ export class SidebarComponent {
     this.collapsed.set(next);
   }
 
+  seleccionarPestana(pestana: 'capas' | 'tramites'): void {
+    this.pestana.set(pestana);
+    if (pestana === 'tramites') {
+      this.bandeja()?.recargar();
+    }
+  }
+
   activateCatastro(): void {
     const next = new Set<number>();
     for (const capa of this.capas() ?? []) {
@@ -127,12 +149,5 @@ export class SidebarComponent {
 
   clearLayers(): void {
     this.mapLayerService.clear();
-  }
-
-  toggleLocal(event: Event): void {
-    const target = event.target;
-    if (target instanceof HTMLInputElement) {
-      this.mapLayerService.setIncludeLocal(target.checked);
-    }
   }
 }

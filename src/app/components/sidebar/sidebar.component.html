@@ -1,107 +1,131 @@
 <aside
   class="flex h-screen w-72 shrink-0 flex-col gap-3 overflow-hidden bg-gray-900 p-4 text-white"
 >
-  <div>
-    <h2 class="text-sm font-semibold tracking-wide text-gray-400 uppercase">Capas del plano</h2>
-    <p class="mt-1 text-xs text-gray-400">
-      {{ totalVisible() }} de {{ capas()?.length ?? 0 }} capas activas
+  <!-- Pestañas superiores: capas del plano y bandeja general de trámites. -->
+  <div class="grid grid-cols-2 gap-1 rounded-lg bg-gray-800 p-1">
+    <button
+      type="button"
+      (click)="seleccionarPestana('capas')"
+      [class.bg-blue-600]="pestana() === 'capas'"
+      [class.text-white]="pestana() === 'capas'"
+      [class.text-gray-300]="pestana() !== 'capas'"
+      class="rounded-md px-2 py-2 text-xs font-semibold transition-colors hover:bg-gray-700"
+    >
+      Capas del plano
+    </button>
+    <button
+      type="button"
+      (click)="seleccionarPestana('tramites')"
+      [class.bg-blue-600]="pestana() === 'tramites'"
+      [class.text-white]="pestana() === 'tramites'"
+      [class.text-gray-300]="pestana() !== 'tramites'"
+      class="flex items-center justify-center gap-1.5 rounded-md px-2 py-2 text-xs font-semibold transition-colors hover:bg-gray-700"
+    >
+      Trámites
+      <span class="rounded-full bg-blue-500/25 px-1.5 py-0.5 text-[10px] text-blue-100">
+        {{ expedientesActivos() }}
+      </span>
+    </button>
+  </div>
+
+  <div
+    class="flex min-h-0 flex-1 flex-col gap-3"
+    [style.display]="pestana() === 'capas' ? 'flex' : 'none'"
+  >
+    <div>
+      <h2 class="text-sm font-semibold tracking-wide text-gray-400 uppercase">Capas del plano</h2>
+      <p class="mt-1 text-xs text-gray-400">
+        {{ totalVisible() }} de {{ capas()?.length ?? 0 }} capas activas
+      </p>
+    </div>
+
+    <input
+      type="search"
+      [value]="query()"
+      (input)="setQuery($event)"
+      placeholder="Filtrar capas..."
+      class="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder:text-gray-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/40 focus:outline-none"
+    />
+
+    <div class="grid grid-cols-2 gap-2">
+      <button
+        type="button"
+        (click)="activateCatastro()"
+        class="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium transition-colors hover:bg-blue-700"
+      >
+        Catastro
+      </button>
+      <button
+        type="button"
+        (click)="clearLayers()"
+        class="rounded-lg bg-gray-700 px-3 py-1.5 text-xs font-medium transition-colors hover:bg-gray-600"
+      >
+        Limpiar
+      </button>
+    </div>
+
+    <div class="min-h-0 flex-1 overflow-y-auto pr-1">
+      @if (loading()) {
+        <p class="rounded-lg bg-gray-800 p-3 text-xs text-gray-300">Cargando capas...</p>
+      } @else if (error()) {
+        <p class="rounded-lg bg-red-950 p-3 text-xs text-red-200">{{ error() }}</p>
+      } @else if (grupos().length === 0) {
+        <p class="rounded-lg bg-gray-800 p-3 text-xs text-gray-300">No hay capas que coincidan.</p>
+      } @else {
+        <div class="flex flex-col gap-3">
+          @for (grupo of grupos(); track grupo.categoria) {
+            <section>
+              <button
+                type="button"
+                (click)="toggleGroup(grupo.categoria)"
+                class="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs font-semibold tracking-wide text-gray-300 uppercase transition-colors hover:bg-gray-800"
+              >
+                <span class="flex items-center gap-2">
+                  <span
+                    class="h-2 w-2 rounded-full"
+                    [style.background-color]="colorFor(grupo.categoria)"
+                  ></span>
+                  {{ grupo.categoria }}
+                </span>
+                <span class="text-[10px] text-gray-500">{{ grupo.capas.length }}</span>
+              </button>
+
+              @if (!isCollapsed(grupo.categoria)) {
+                <div class="mt-1 flex flex-col gap-0.5">
+                  @for (capa of grupo.capas; track capa.id) {
+                    <label
+                      class="flex cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 transition-colors hover:bg-gray-800"
+                    >
+                      <input
+                        type="checkbox"
+                        class="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-500 bg-gray-700 accent-blue-600"
+                        [checked]="isVisible(capa.id)"
+                        (change)="toggle(capa.id)"
+                      />
+                      <span class="min-w-0 flex-1">
+                        <span class="block truncate text-xs text-gray-100" [title]="capa.name">
+                          {{ capa.name }}
+                        </span>
+                      </span>
+                    </label>
+                  }
+                </div>
+              }
+            </section>
+          }
+        </div>
+      }
+    </div>
+
+    <p class="border-t border-gray-800 pt-3 text-[10px] leading-relaxed text-gray-500">
+      Fuente: plano catastral de Pocoata · EPSG:32719.
     </p>
   </div>
 
-  <input
-    type="search"
-    [value]="query()"
-    (input)="setQuery($event)"
-    placeholder="Filtrar capas..."
-    class="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-sm text-white placeholder:text-gray-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/40 focus:outline-none"
-  />
-
-  <div class="grid grid-cols-2 gap-2">
-    <button
-      type="button"
-      (click)="activateCatastro()"
-      class="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium transition-colors hover:bg-blue-700"
-    >
-      Catastro
-    </button>
-    <button
-      type="button"
-      (click)="clearLayers()"
-      class="rounded-lg bg-gray-700 px-3 py-1.5 text-xs font-medium transition-colors hover:bg-gray-600"
-    >
-      Limpiar
-    </button>
+  <div
+    class="flex min-h-0 flex-1 flex-col"
+    [style.display]="pestana() === 'tramites' ? 'flex' : 'none'"
+  >
+    <app-bandeja-tramites />
   </div>
-
-  <label class="flex items-start gap-2 rounded-lg bg-gray-800 p-2.5 text-xs text-gray-200">
-    <input
-      type="checkbox"
-      class="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-500 bg-gray-700 accent-amber-500"
-      [checked]="mapLayerService.includeLocal()"
-      (change)="toggleLocal($event)"
-    />
-    <span>
-      Incluir copias locales
-      <span class="mt-0.5 block text-[10px] leading-snug text-gray-400">
-        Añade las copias dibujadas fuera de la zona georreferenciada. Puede ser pesado.
-      </span>
-    </span>
-  </label>
-
-  <div class="min-h-0 flex-1 overflow-y-auto pr-1">
-    @if (loading()) {
-      <p class="rounded-lg bg-gray-800 p-3 text-xs text-gray-300">Cargando capas...</p>
-    } @else if (error()) {
-      <p class="rounded-lg bg-red-950 p-3 text-xs text-red-200">{{ error() }}</p>
-    } @else if (grupos().length === 0) {
-      <p class="rounded-lg bg-gray-800 p-3 text-xs text-gray-300">No hay capas que coincidan.</p>
-    } @else {
-      <div class="flex flex-col gap-3">
-        @for (grupo of grupos(); track grupo.categoria) {
-          <section>
-            <button
-              type="button"
-              (click)="toggleGroup(grupo.categoria)"
-              class="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs font-semibold tracking-wide text-gray-300 uppercase transition-colors hover:bg-gray-800"
-            >
-              <span class="flex items-center gap-2">
-                <span
-                  class="h-2 w-2 rounded-full"
-                  [style.background-color]="colorFor(grupo.categoria)"
-                ></span>
-                {{ grupo.categoria }}
-              </span>
-              <span class="text-[10px] text-gray-500">{{ grupo.capas.length }}</span>
-            </button>
-
-            @if (!isCollapsed(grupo.categoria)) {
-              <div class="mt-1 flex flex-col gap-0.5">
-                @for (capa of grupo.capas; track capa.id) {
-                  <label
-                    class="flex cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 transition-colors hover:bg-gray-800"
-                  >
-                    <input
-                      type="checkbox"
-                      class="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-500 bg-gray-700 accent-blue-600"
-                      [checked]="isVisible(capa.id)"
-                      (change)="toggle(capa.id)"
-                    />
-                    <span class="min-w-0 flex-1">
-                      <span class="block truncate text-xs text-gray-100" [title]="capa.name">
-                        {{ capa.name }}
-                      </span>
-                    </span>
-                  </label>
-                }
-              </div>
-            }
-          </section>
-        }
-      </div>
-    }
-  </div>
-
-  <p class="border-t border-gray-800 pt-3 text-[10px] leading-relaxed text-gray-500">
-    Fuente: plano catastral de Pocoata · EPSG:32719.
-  </p>
 </aside>

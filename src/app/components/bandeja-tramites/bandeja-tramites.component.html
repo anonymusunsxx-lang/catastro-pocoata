@@ -1,0 +1,132 @@
+<div class="flex h-full min-h-0 flex-col gap-2">
+  <div class="flex items-center justify-between gap-2">
+    <div>
+      <h2 class="text-sm font-semibold tracking-wide text-gray-200 uppercase">Bandeja de trámites</h2>
+      <p class="mt-0.5 text-[11px] text-gray-400">
+        {{ activos() }} activos de {{ tramites().length }} expedientes
+      </p>
+    </div>
+    <button
+      type="button"
+      (click)="recargar()"
+      [disabled]="cargando()"
+      class="rounded-lg border border-gray-700 bg-gray-800 p-1.5 text-gray-300 transition-colors hover:border-blue-500 hover:text-blue-300 disabled:opacity-50"
+      title="Actualizar bandeja"
+      aria-label="Actualizar bandeja"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        class="h-4 w-4"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <input
+    type="search"
+    [value]="busqueda()"
+    (input)="onBusqueda($event)"
+    placeholder="Código, solicitante o C.I."
+    class="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-xs text-white placeholder:text-gray-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/40 focus:outline-none"
+  />
+
+  <select
+    [value]="filtroEstado()"
+    (change)="onFiltroEstado($event)"
+    class="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-xs text-white focus:border-blue-500 focus:outline-none"
+    aria-label="Filtrar por estado"
+  >
+    @for (estado of estados; track estado) {
+      <option [value]="estado">{{ estado }}</option>
+    }
+  </select>
+
+  @if (error()) {
+    <p class="rounded-lg bg-red-950 p-2 text-[11px] text-red-200">{{ error() }}</p>
+  }
+
+  @if (cargando()) {
+    <p class="rounded-lg bg-gray-800 p-3 text-xs text-gray-300">Cargando expedientes...</p>
+  } @else {
+    <ul class="bandeja-scroll flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pr-1">
+      @for (tramite of filtrados(); track tramite.id) {
+        <li class="rounded-lg border border-gray-700 bg-gray-800/70">
+          <button
+            type="button"
+            (click)="abrirEnMapa(tramite)"
+            [disabled]="ubicandoId() !== null"
+            class="w-full px-2.5 py-2 text-left transition-colors hover:bg-gray-700/60 disabled:cursor-wait disabled:opacity-60"
+            [title]="'Ubicar ' + tramite.codigo_seguimiento + ' en el mapa'"
+          >
+            <span class="flex items-start justify-between gap-2">
+              <span class="font-mono text-[11px] font-semibold text-blue-300">
+                {{ tramite.codigo_seguimiento || 'Sin código' }}
+              </span>
+              <span [class]="estadoClase(tramite.estado)">{{ tramite.estado }}</span>
+            </span>
+            <span class="mt-1 block truncate text-xs font-medium text-gray-100">
+              {{ tramite.tipos_tramite?.nombre || ('Trámite #' + tramite.tipo_tramite_id) }}
+            </span>
+            <span class="mt-0.5 block truncate text-[10px] text-gray-400">
+              {{ tramite.solicitante_nombre || 'Sin solicitante' }}
+              @if (tramite.solicitante_ci) {
+                · {{ tramite.solicitante_ci }}
+              }
+            </span>
+            <span class="mt-0.5 block text-[10px] text-gray-500">
+              {{ formatoFecha(tramite.fecha_ingreso) }}
+            </span>
+          </button>
+
+          <div
+            class="flex items-center justify-between gap-2 border-t border-gray-700 px-2.5 py-1.5"
+          >
+            <span class="truncate text-[10px] text-gray-500">Predio #{{ tramite.elemento_id }}</span>
+            <button
+              type="button"
+              (click)="descargarTicket($event, tramite)"
+              [disabled]="generandoTicket()"
+              class="inline-flex shrink-0 items-center gap-1 rounded-md border border-gray-600 px-1.5 py-1 text-[10px] font-medium text-gray-200 transition-colors hover:border-blue-500 hover:bg-blue-500/10 hover:text-blue-200 disabled:cursor-not-allowed disabled:opacity-50"
+              title="Descargar comprobante de ingreso en PDF"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="h-3 w-3"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"
+                />
+              </svg>
+              Ticket PDF
+            </button>
+          </div>
+        </li>
+      } @empty {
+        <li class="rounded-lg bg-gray-800 p-3 text-center text-xs text-gray-400">
+          @if (tramites().length === 0) {
+            No hay trámites registrados.
+          } @else {
+            Ningún expediente coincide con los filtros.
+          }
+        </li>
+      }
+    </ul>
+  }
+</div>

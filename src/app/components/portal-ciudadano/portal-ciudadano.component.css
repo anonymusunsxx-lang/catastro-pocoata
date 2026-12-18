@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+
+/* El mapa permanece legible dentro de la paleta oscura institucional. */
+:host ::ng-deep .portal-mapa .leaflet-container {
+  background: #0f172a;
+  font-family: inherit;
+}
+
+:host ::ng-deep .portal-mapa .leaflet-tile-pane {
+  filter: grayscale(0.55) brightness(0.8);
+}
+
+:host ::ng-deep .portal-mapa .leaflet-popup-content-wrapper,
+:host ::ng-deep .portal-mapa .leaflet-popup-tip {
+  background: #0f172a;
+  color: #e2e8f0;
+}

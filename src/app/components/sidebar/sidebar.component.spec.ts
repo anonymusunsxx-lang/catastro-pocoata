@@ -44,7 +44,8 @@ describe('SidebarComponent', () => {
   it('muestra las capas del servicio', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.textContent).toContain('5_PREDIOS');
-    expect(compiled.textContent).toContain('A-ROOF-PATT');
+    // El grupo Arquitectura queda colapsado por defecto (solo Catastro expandido).
+    expect(compiled.textContent).not.toContain('A-ROOF-PATT');
   });
 
   it('toggle() delega en el servicio', () => {

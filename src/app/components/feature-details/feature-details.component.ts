@@ -7,22 +7,20 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { categoryColor } from '../../data/catastro-colors';
+import { TramitesPredioComponent } from './tramites-predio.component';
+import { area } from '@turf/area';
+import { lineToPolygon } from '@turf/line-to-polygon';
 import type {
   CatastroFeature,
   Propietario,
   SelectedCatastroFeature,
-  Vivienda,
+  TramitePredio,
   ViviendaRelacionada,
 } from '../../data/catastro.types';
-import { featureCenter, plainText } from '../../data/catastro-geometry';
+import { featureCenter } from '../../data/catastro-geometry';
 import { SupabaseService } from '../../services/supabase';
 import { CatastroDataService } from '../../services/catastro-data.service';
-
-interface Propiedad {
-  readonly key: string;
-  readonly value: string;
-}
+import { FichaCatastralPdfService } from '../../services/ficha-catastral-pdf.service';
 
 interface NuevaAmbienteDraft {
   nombre_ambiente: string;
@@ -33,34 +31,69 @@ interface NuevaAmbienteDraft {
   area_manual: number | null;
 }
 
-interface NuevaViviendaDraft {
+interface PropietarioForm {
+  id_propietario?: number;
+  nombre_completo: string;
+  documento_identidad: string;
+  telefono: string;
+  email: string;
+}
+
+type SeccionFormulario = 'propietario' | 'predio' | 'colindancias' | 'ambientes';
+
+const SECCIONES_POR_DEFECTO: Record<SeccionFormulario, boolean> = {
+  propietario: true,
+  predio: true,
+  colindancias: false,
+  ambientes: false,
+};
+
+interface ViviendaForm {
+  id_vivienda?: number;
   direccion: string;
   tipo_propiedad: string;
   metros_terreno: number;
   valor_m2_terreno: number;
   valor_m2_construido: number;
+  // Campos del Certificado de Registro y Avalúo Catastral.
+  numero_certificado: string;
+  codigo_catastral: string;
+  matricula_propiedad: string;
+  numero_testimonio: string;
+  superficie_testimonio: number | null;
+  patron_asentamiento: string;
+  colindancia_norte: string;
+  colindancia_sur: string;
+  colindancia_este: string;
+  colindancia_oeste: string;
 }
 
-function formatValue(value: unknown): string {
-  if (value === null || value === undefined) {
-    return '—';
-  }
-  if (typeof value === 'string') {
-    return value.length > 0 ? value : '—';
-  }
-  if (typeof value === 'number' || typeof value === 'boolean') {
-    return String(value);
-  }
-  try {
-    return JSON.stringify(value);
-  } catch {
-    return String(value);
-  }
+const TIPOS_PROPIPIEDAD = [
+  'Vivienda Unifamiliar',
+  'Comercio',
+  'Mixto',
+  'Lote Baldío',
+  'Equipamiento',
+] as const;
+
+const VALORES_POR_TIPO: Record<string, { terreno: number; construido: number }> = {
+  'Vivienda Unifamiliar': { terreno: 150, construido: 1200 },
+  Comercio: { terreno: 250, construido: 1500 },
+  Mixto: { terreno: 200, construido: 1000 },
+  'Lote Baldío': { terreno: 0, construido: 0 },
+  Equipamiento: { terreno: 300, construido: 2000 },
+};
+
+/** Genera el N° de certificado con formato `N° 0001/AAAA` (editable en el formulario). */
+function generarNumeroCertificado(base?: number): string {
+  const year = new Date().getFullYear();
+  const numero = base !== undefined && Number.isFinite(base) && base > 0 ? Math.trunc(base) : 1;
+  return `N° ${String(numero).padStart(4, '0')}/${year}`;
 }
 
 @Component({
   selector: 'app-feature-details',
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, TramitesPredioComponent],
   templateUrl: './feature-details.component.html',
   styleUrl: './feature-details.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -68,50 +101,67 @@ function formatValue(value: unknown): string {
 export class FeatureDetailsComponent {
   private readonly dataService = inject(CatastroDataService);
   private readonly supabase = inject(SupabaseService);
+  private readonly fichaPdfService = inject(FichaCatastralPdfService);
 
   readonly selected = this.dataService.selectedFeature;
+  readonly pestanaActiva = signal<'ficha' | 'tramites'>('ficha');
+  private ultimaSolicitudTramites = 0;
 
-  readonly propiedades = computed<readonly Propiedad[]>(() => {
-    const selected = this.selected();
-    if (!selected) {
-      return [];
-    }
-    return Object.entries(selected.feature.properties).map(([key, value]) => ({
-      key,
-      value: formatValue(value),
-    }));
-  });
+  // Historial de trámites del predio seleccionado ( compartido con la pestaña ).
+  readonly tramites = signal<readonly TramitePredio[]>([]);
+  readonly tramitesCount = computed(() => this.tramites().length);
+  readonly loadingTramites = signal(false);
+  readonly errorTramites = signal<string | null>(null);
 
-  readonly textoOriginal = computed(() => {
-    const selected = this.selected();
-    return selected ? String(selected.feature.properties['Text'] ?? '') : '';
-  });
-
-  readonly textoLimpio = computed(() => plainText(this.textoOriginal()));
-
+  // Coordenadas WGS84 del predio: se mantienen en memoria para el PDF,
+  // pero ya no se muestran en el panel.
   readonly centro = computed(() => {
     const selected = this.selected();
     return selected ? featureCenter(selected.feature) : null;
   });
 
-  readonly esLocal = computed(() => {
+  // Superficie calculada del terreno (m²) desde la geometría del predio:
+  // se mantiene en memoria para el formulario (relevamiento) y el PDF,
+  // pero ya no se muestra en el panel.
+  readonly superficieCalculada = computed<number | null>(() => {
     const selected = this.selected();
-    return selected ? selected.feature.properties['_geo'] === false : false;
+    return selected ? this.getPolygonArea(selected.feature) : null;
   });
 
-  readonly esLocalEnCapaMixta = computed(() => {
-    const selected = this.selected();
-    return Boolean(selected && this.esLocal() && selected.layer.geoCount > 0);
+  readonly esLoteBaldio = computed(
+    () => this.formVivienda().tipo_propiedad === 'Lote Baldío',
+  );
+
+  readonly ambientesConstruidos = computed(() =>
+    (this.relacion()?.ambientes ?? []).filter((ambiente) => ambiente.es_construido),
+  );
+
+  // Superficie (m²) del ambiente en edición: largo × ancho, al instante.
+  readonly areaNuevaAmbiente = computed(() => {
+    const draft = this.nuevaAmbiente();
+    const largo = Number.isFinite(draft.largo) ? draft.largo : 0;
+    const ancho = Number.isFinite(draft.ancho) ? draft.ancho : 0;
+    return largo * ancho;
   });
 
-  readonly geometryJson = computed(() => {
-    const selected = this.selected();
-    return selected ? JSON.stringify(selected.feature.geometry, null, 2) : '';
-  });
-
-  readonly entityJson = computed(() => {
-    const selected = this.selected();
-    return selected ? JSON.stringify(selected.feature, null, 2) : '';
+  // Resumen en vivo del formulario de vivienda: total del terreno y avalúo total.
+  // Avalúo total = (metros_terreno * valor_m2_terreno) + (total m² construidos * valor_m2_construido).
+  // En Lote Baldío no se suma ambiente alguno y el valor construido es 0.
+  readonly resumenVivienda = computed(() => {
+    const vivienda = this.formVivienda();
+    const totalTerreno =
+      (vivienda?.metros_terreno ?? 0) * (vivienda?.valor_m2_terreno ?? 0);
+    const totalM2Construidos = (this.relacion()?.ambientes ?? []).reduce(
+      (sum, ambiente) => sum + (ambiente.es_construido ? ambiente.metros_cuadrados : 0),
+      0,
+    );
+    const draft = this.nuevaAmbiente();
+    const areaDraft =
+      !this.esLoteBaldio() && draft.es_construido ? this.areaNuevaAmbiente() : 0;
+    const avaluoTotal =
+      totalTerreno +
+      (totalM2Construidos + areaDraft) * (vivienda?.valor_m2_construido ?? 0);
+    return { totalTerreno, avaluoTotal };
   });
 
   // Relación vivienda + propietario + ambientes para la entidad seleccionada.
@@ -124,31 +174,107 @@ export class FeatureDetailsComponent {
   });
 
   // Formularios editables (se inicializan desde la relación cargada).
-  readonly formVivienda = signal<Vivienda | null>(null);
-  readonly formPropietario = signal<Propietario | null>(null);
+  readonly formPropietario = signal<PropietarioForm>({
+    nombre_completo: '',
+    documento_identidad: '',
+    telefono: '',
+    email: '',
+  });
+  readonly formVivienda = signal<ViviendaForm>({
+    direccion: '',
+    tipo_propiedad: TIPOS_PROPIPIEDAD[0],
+    metros_terreno: 0,
+    valor_m2_terreno: 0,
+    valor_m2_construido: 0,
+    numero_certificado: generarNumeroCertificado(),
+    codigo_catastral: '',
+    matricula_propiedad: '',
+    numero_testimonio: '',
+    superficie_testimonio: null,
+    patron_asentamiento: '',
+    colindancia_norte: '',
+    colindancia_sur: '',
+    colindancia_este: '',
+    colindancia_oeste: '',
+  });
   readonly nuevaAmbiente = signal<NuevaAmbienteDraft>({
     nombre_ambiente: '',
     nivel_piso: 0,
-    es_construido: false,
+    // La sección 4 es de ambientes *construidos*: las filas nuevas lo son.
+    es_construido: true,
     largo: 0,
     ancho: 0,
     area_manual: null,
   });
-  readonly nuevaVivienda = signal<NuevaViviendaDraft>({
-    direccion: '',
-    tipo_propiedad: '',
-    metros_terreno: 0,
-    valor_m2_terreno: 0,
-    valor_m2_construido: 0,
+
+  // Estado del acordeón de la Ficha Catastral (secciones expandibles).
+  readonly seccionesAbiertas = signal<Record<SeccionFormulario, boolean>>({
+    ...SECCIONES_POR_DEFECTO,
   });
+
+  seccionAbierta(seccion: SeccionFormulario): boolean {
+    return this.seccionesAbiertas()[seccion];
+  }
+
+  alternarSeccion(seccion: SeccionFormulario): void {
+    this.seccionesAbiertas.update((actual) => ({
+      ...actual,
+      [seccion]: !actual[seccion],
+    }));
+  }
+
+  // Lista de propietarios existentes (para el selector).
+  readonly propietarios = signal<Propietario[]>([]);
+  readonly tiposPropiedad: readonly string[] = TIPOS_PROPIPIEDAD;
 
   constructor() {
     effect(() => {
       const selected = this.selected();
+      const solicitudTramites = this.dataService.tramitesTabRequest();
       if (selected) {
+        // Al cambiar de predio, el acordeón vuelve a su estado por defecto.
+        this.seccionesAbiertas.set({ ...SECCIONES_POR_DEFECTO });
+        // La bandeja pide abrir directamente la pestaña de trámites; un clic
+        // normal en el mapa sigue abriendo la ficha catastral.
+        if (solicitudTramites !== this.ultimaSolicitudTramites) {
+          this.ultimaSolicitudTramites = solicitudTramites;
+          this.pestanaActiva.set('tramites');
+        } else {
+          this.pestanaActiva.set('ficha');
+        }
         void this.cargarRelacion(selected);
       }
+
+      const elementoId = this.elementoId();
+      if (elementoId !== null) {
+        void this.cargarTramites(elementoId);
+      } else {
+        this.tramites.set([]);
+      }
     });
+    void this.cargarPropietarios();
+  }
+
+  private async cargarTramites(elementoId: number): Promise<void> {
+    this.loadingTramites.set(true);
+    this.errorTramites.set(null);
+    try {
+      this.tramites.set(await this.supabase.getTramitesByElementoId(elementoId));
+    } catch (e) {
+      this.tramites.set([]);
+      this.errorTramites.set(
+        e instanceof Error ? e.message : 'No se pudieron cargar los trámites.',
+      );
+    } finally {
+      this.loadingTramites.set(false);
+    }
+  }
+
+  recargarTramites(): void {
+    const elementoId = this.elementoId();
+    if (elementoId !== null) {
+      void this.cargarTramites(elementoId);
+    }
   }
 
   private async cargarRelacion(selected: SelectedCatastroFeature): Promise<void> {
@@ -161,8 +287,64 @@ export class FeatureDetailsComponent {
     try {
       const rel = await this.supabase.getViviendaByElementoId(elementoId);
       this.relacion.set(rel);
-      this.formVivienda.set(rel ? { ...rel } : null);
-      this.formPropietario.set(rel?.propietarios ? { ...rel.propietarios } : null);
+      if (rel?.propietarios) {
+        const pro = rel.propietarios;
+        this.formPropietario.set({
+          id_propietario: pro.id_propietario,
+          nombre_completo: pro.nombre_completo,
+          documento_identidad: pro.documento_identidad,
+          telefono: pro.telefono,
+          email: pro.email,
+        });
+      } else {
+        this.formPropietario.set({
+          nombre_completo: '',
+          documento_identidad: '',
+          telefono: '',
+          email: '',
+        });
+      }
+      if (rel) {
+        this.formVivienda.set({
+          id_vivienda: rel.id_vivienda,
+          direccion: rel.direccion,
+          tipo_propiedad: rel.tipo_propiedad,
+          metros_terreno: rel.metros_terreno,
+          valor_m2_terreno: rel.valor_m2_terreno,
+          valor_m2_construido: rel.valor_m2_construido,
+          numero_certificado:
+            rel.numero_certificado?.trim() || generarNumeroCertificado(rel.id_vivienda),
+          codigo_catastral: rel.codigo_catastral ?? '',
+          matricula_propiedad: rel.matricula_propiedad ?? '',
+          numero_testimonio: rel.numero_testimonio ?? '',
+          superficie_testimonio: rel.superficie_testimonio ?? null,
+          patron_asentamiento: rel.patron_asentamiento ?? '',
+          colindancia_norte: rel.colindancia_norte ?? '',
+          colindancia_sur: rel.colindancia_sur ?? '',
+          colindancia_este: rel.colindancia_este ?? '',
+          colindancia_oeste: rel.colindancia_oeste ?? '',
+        });
+      } else {
+        // Vivienda aún no registrada: formulario limpio con N° de certificado generado.
+        this.formVivienda.set({
+          direccion: '',
+          tipo_propiedad: TIPOS_PROPIPIEDAD[0],
+          metros_terreno: 0,
+          valor_m2_terreno: 0,
+          valor_m2_construido: 0,
+          numero_certificado: generarNumeroCertificado(),
+          codigo_catastral: '',
+          matricula_propiedad: '',
+          numero_testimonio: '',
+          superficie_testimonio: null,
+          patron_asentamiento: '',
+          colindancia_norte: '',
+          colindancia_sur: '',
+          colindancia_este: '',
+          colindancia_oeste: '',
+        });
+      }
+      this.sincronizarValoresVivienda();
     } catch (e) {
       this.errorRelacion.set(e instanceof Error ? e.message : 'Error al cargar la relación.');
     } finally {
@@ -179,6 +361,107 @@ export class FeatureDetailsComponent {
     return Number.isFinite(num) ? num : null;
   }
 
+  private getPolygonArea(feature: CatastroFeature): number | null {
+    // 1. Usar el área calculada desde PostGIS si está disponible.
+    const areaM2 = feature.properties['area_m2_calculada'];
+    if (typeof areaM2 === 'number' && areaM2 > 0) {
+      return areaM2;
+    }
+
+    const geom = feature.geometry;
+    if (!geom) {
+      return null;
+    }
+
+    // 2. LineString cerrado → convertir a Polygon con turf.lineToPolygon.
+    if (geom.type === 'LineString') {
+      const coords = geom.coordinates as unknown as number[][];
+      if (coords.length >= 4 && this.esLineaCerrada(coords)) {
+        try {
+          const lineFeature = {
+            type: 'Feature',
+            geometry: { type: 'LineString', coordinates: coords },
+          } as unknown as Parameters<typeof lineToPolygon>[0];
+          const polygonFeature = lineToPolygon(lineFeature);
+          const polygonGeom = polygonFeature.geometry;
+          if (polygonGeom) {
+            return area(polygonGeom as unknown as Parameters<typeof area>[0]);
+          }
+        } catch {
+          return null;
+        }
+      }
+      return null;
+    }
+
+    // Polygon directo.
+    if (geom.type === 'Polygon') {
+      try {
+        return area(geom as unknown as Parameters<typeof area>[0]);
+      } catch {
+        return null;
+      }
+    }
+
+    return null;
+  }
+
+  private esLineaCerrada(coords: number[][]): boolean {
+    const first = coords[0];
+    const last = coords[coords.length - 1];
+    if (!first || !last || first.length < 2 || last.length < 2) {
+      return false;
+    }
+    for (let i = 0; i < 2; i++) {
+      if (Math.abs(first[i] - last[i]) > 1e-9) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /**
+   * Si metros_terreno aún es 0 y hay una entidad seleccionada con geometría
+   * (Polygon o LineString cerrado), asigna el área redondeada a 2 decimales.
+   * Además, si los valores por defecto siguen en 0, se rellenan según el tipo_propiedad.
+   */
+  private sincronizarValoresVivienda(): void {
+    // Lote Baldío: sin construcción, el valor m² construido queda en 0.
+    if (
+      this.formVivienda().tipo_propiedad === 'Lote Baldío' &&
+      this.formVivienda().valor_m2_construido !== 0
+    ) {
+      this.formVivienda.update((draft) => ({ ...draft, valor_m2_construido: 0 }));
+    }
+
+    if (this.formVivienda().metros_terreno === 0) {
+      const selected = this.selected();
+      if (selected) {
+        const areaValue = this.getPolygonArea(selected.feature);
+        if (areaValue !== null) {
+          this.formVivienda.update((draft) => ({
+            ...draft,
+            metros_terreno: Math.round(areaValue * 100) / 100,
+          }));
+        }
+      }
+    }
+
+    if (
+      this.formVivienda().valor_m2_terreno === 0 &&
+      this.formVivienda().valor_m2_construido === 0
+    ) {
+      const defaults =
+        VALORES_POR_TIPO[this.formVivienda().tipo_propiedad] ??
+        VALORES_POR_TIPO['Vivienda Unifamiliar'];
+      this.formVivienda.update((draft) => ({
+        ...draft,
+        valor_m2_terreno: defaults.terreno,
+        valor_m2_construido: defaults.construido,
+      }));
+    }
+  }
+
   private async refreshRelacion(): Promise<void> {
     const selected = this.selected();
     if (!selected) {
@@ -187,77 +470,121 @@ export class FeatureDetailsComponent {
     await this.cargarRelacion(selected);
   }
 
-  private actualizarVivienda(patch: Partial<Vivienda>): void {
-    const current = this.formVivienda();
-    if (!current) {
-      return;
-    }
-    this.formVivienda.set({ ...current, ...patch });
+  private actualizarVivienda(patch: Partial<ViviendaForm>): void {
+    this.formVivienda.update((draft) => ({ ...draft, ...patch }));
   }
 
-  private actualizarPropietario(patch: Partial<Propietario>): void {
-    const current = this.formPropietario();
-    if (!current) {
-      return;
-    }
-    this.formPropietario.set({ ...current, ...patch });
+  private actualizarPropietario(patch: Partial<PropietarioForm>): void {
+    this.formPropietario.update((draft) => ({ ...draft, ...patch }));
   }
 
   private actualizarNuevaAmbiente(patch: Partial<NuevaAmbienteDraft>): void {
     this.nuevaAmbiente.update((draft) => ({ ...draft, ...patch }));
   }
 
-  private actualizarNuevaVivienda(patch: Partial<NuevaViviendaDraft>): void {
-    this.nuevaVivienda.update((draft) => ({ ...draft, ...patch }));
-  }
-
-  async guardarPropietario(): Promise<void> {
+  async guardarFicha(): Promise<void> {
+    // 1. Guardar el propietario (insertar si es nuevo).
     const propietario = this.formPropietario();
-    if (!propietario) {
-      return;
+    let propietarioGuardado: Propietario;
+    if (propietario.id_propietario !== undefined) {
+      await this.supabase.update(
+        'propietarios',
+        propietario.id_propietario,
+        {
+          nombre_completo: propietario.nombre_completo,
+          documento_identidad: propietario.documento_identidad,
+          telefono: propietario.telefono,
+          email: propietario.email,
+        },
+        'id_propietario',
+      );
+      propietarioGuardado = {
+        id_propietario: propietario.id_propietario,
+        nombre_completo: propietario.nombre_completo,
+        documento_identidad: propietario.documento_identidad,
+        telefono: propietario.telefono,
+        email: propietario.email,
+      };
+    } else {
+      const row = {
+        nombre_completo: propietario.nombre_completo,
+        documento_identidad: propietario.documento_identidad,
+        telefono: propietario.telefono,
+        email: propietario.email,
+      };
+      const result = await this.supabase.insert('propietarios', row);
+      const inserted = Array.isArray(result) ? result[0] : result;
+      if (!inserted || typeof inserted !== 'object') {
+        return;
+      }
+      propietarioGuardado = inserted as Propietario;
     }
-    await this.supabase.update(
-      'propietarios',
-      propietario.id_propietario,
-      propietario as unknown as Record<string, unknown>,
-    );
-    await this.refreshRelacion();
-  }
 
-  async guardarVivienda(): Promise<void> {
+    // 2. Guardar (o insertar) la vivienda vinculada al propietario y al elemento.
     const vivienda = this.formVivienda();
-    if (!vivienda) {
-      return;
+    const textoONull = (value: string): string | null => {
+      const limpio = value.trim();
+      return limpio.length > 0 ? limpio : null;
+    };
+    const payloadBase = {
+      direccion: vivienda.direccion,
+      tipo_propiedad: vivienda.tipo_propiedad,
+      metros_terreno: vivienda.metros_terreno,
+      valor_m2_terreno: vivienda.valor_m2_terreno,
+      // Lote Baldío: sin ambientes construidos, el valor queda en 0.
+      valor_m2_construido:
+        vivienda.tipo_propiedad === 'Lote Baldío' ? 0 : vivienda.valor_m2_construido,
+      // Campos del Certificado de Registro y Avalúo Catastral.
+      numero_certificado:
+        textoONull(vivienda.numero_certificado) ?? generarNumeroCertificado(vivienda.id_vivienda),
+      codigo_catastral: textoONull(vivienda.codigo_catastral),
+      matricula_propiedad: textoONull(vivienda.matricula_propiedad),
+      numero_testimonio: textoONull(vivienda.numero_testimonio),
+      superficie_testimonio: vivienda.superficie_testimonio,
+      patron_asentamiento: textoONull(vivienda.patron_asentamiento),
+      colindancia_norte: textoONull(vivienda.colindancia_norte),
+      colindancia_sur: textoONull(vivienda.colindancia_sur),
+      colindancia_este: textoONull(vivienda.colindancia_este),
+      colindancia_oeste: textoONull(vivienda.colindancia_oeste),
+      id_propietario: propietarioGuardado.id_propietario,
+    };
+    if (vivienda.id_vivienda !== undefined) {
+      await this.supabase.update('viviendas', vivienda.id_vivienda, payloadBase, 'id_vivienda');
+    } else {
+      const elementoId = this.elementoId();
+      if (elementoId === null) {
+        return;
+      }
+      const row = {
+        ...payloadBase,
+        elemento_id: elementoId,
+      };
+      await this.supabase.insert('viviendas', row);
     }
-    await this.supabase.update(
-      'viviendas',
-      vivienda.id_vivienda,
-      vivienda as unknown as Record<string, unknown>,
-    );
     await this.refreshRelacion();
   }
 
   async agregarAmbiente(): Promise<void> {
-    const vivienda = this.formVivienda() ?? this.relacion();
+    const vivienda = this.formVivienda();
     const draft = this.nuevaAmbiente();
-    if (!vivienda || !draft.nombre_ambiente) {
+    if (!vivienda.id_vivienda || !draft.nombre_ambiente || this.esLoteBaldio()) {
       return;
     }
     const row = {
       id_vivienda: vivienda.id_vivienda,
       nombre_ambiente: draft.nombre_ambiente,
       nivel_piso: draft.nivel_piso,
-      es_construido: draft.es_construido,
+      es_construido: true,
       largo: draft.largo,
       ancho: draft.ancho,
-      area_manual: draft.area_manual,
-      metros_cuadrados: draft.area_manual ?? draft.largo * draft.ancho,
+      area_manual: null,
+      metros_cuadrados: draft.largo * draft.ancho,
     };
     await this.supabase.insert('ambientes', row);
     this.nuevaAmbiente.set({
       nombre_ambiente: '',
       nivel_piso: 0,
-      es_construido: false,
+      es_construido: true,
       largo: 0,
       ancho: 0,
       area_manual: null,
@@ -266,35 +593,53 @@ export class FeatureDetailsComponent {
   }
 
   async eliminarAmbiente(id: number): Promise<void> {
-    await this.supabase.remove('ambientes', id);
+    await this.supabase.remove('ambientes', id, 'id_ambiente');
     await this.refreshRelacion();
   }
 
-  async registrarVivienda(): Promise<void> {
-    const draft = this.nuevaVivienda();
-    const elementoId = this.elementoId();
-    if (elementoId === null || !draft.direccion || !draft.tipo_propiedad) {
+  onPropietarioSelect(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    if (value === '') {
       return;
     }
-    const row = {
-      id_propietario: null,
-      elemento_id: elementoId,
-      direccion: draft.direccion,
-      tipo_propiedad: draft.tipo_propiedad,
-      metros_terreno: draft.metros_terreno,
-      valor_m2_terreno: draft.valor_m2_terreno,
-      valor_m2_construido: draft.valor_m2_construido,
-    };
-    await this.supabase.insert('viviendas', row);
-    await this.refreshRelacion();
+    const id = Number(value);
+    const propietario = this.propietarios().find((p) => p.id_propietario === id);
+    if (propietario) {
+      this.formPropietario.set({
+        id_propietario: propietario.id_propietario,
+        nombre_completo: propietario.nombre_completo,
+        documento_identidad: propietario.documento_identidad,
+        telefono: propietario.telefono,
+        email: propietario.email,
+      });
+    }
   }
 
-  colorFor(categoria: string): string {
-    return categoryColor(categoria);
+  onTipoPropiedadSelect(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    // Lote Baldío: oculta Valor m² Construido y Ambientes, dejándolo en 0.
+    this.actualizarVivienda({
+      tipo_propiedad: value,
+      ...(value === 'Lote Baldío' ? { valor_m2_construido: 0 } : {}),
+    });
+    this.sincronizarValoresVivienda();
+  }
+
+  private async cargarPropietarios(): Promise<void> {
+    try {
+      const rows = await this.supabase.getTableData('propietarios');
+      this.propietarios.set((rows ?? []) as Propietario[]);
+    } catch {
+      // noop: la lista es opcional para seleccionar un propietario existente
+    }
   }
 
   cerrar(): void {
     this.dataService.clearSelection();
+  }
+
+  seleccionarPestana(pestana: 'ficha' | 'tramites'): void {
+    this.pestanaActiva.set(pestana);
   }
 
   descargarFichaPdf(): void {
@@ -304,110 +649,55 @@ export class FeatureDetailsComponent {
       return;
     }
 
-    import('jspdf').then(({ jsPDF }) => {
-      import('jspdf-autotable').then((autotableModule) => {
-        const autoTable = autotableModule.default;
-        const doc = new jsPDF();
+    // Se genera el certificado con los valores actuales del formulario
+    // (incluye los campos del Certificado aunque aún no se hayan guardado).
+    const viviendaForm = this.formVivienda();
+    const propietarioForm = this.formPropietario();
+    const vivienda: ViviendaRelacionada = {
+      ...rel,
+      direccion: viviendaForm.direccion,
+      tipo_propiedad: viviendaForm.tipo_propiedad,
+      metros_terreno: viviendaForm.metros_terreno,
+      valor_m2_terreno: viviendaForm.valor_m2_terreno,
+      valor_m2_construido:
+        viviendaForm.tipo_propiedad === 'Lote Baldío' ? 0 : viviendaForm.valor_m2_construido,
+      numero_certificado:
+        viviendaForm.numero_certificado.trim() ||
+        rel.numero_certificado ||
+        generarNumeroCertificado(rel.id_vivienda),
+      codigo_catastral: viviendaForm.codigo_catastral || rel.codigo_catastral,
+      matricula_propiedad: viviendaForm.matricula_propiedad || rel.matricula_propiedad,
+      numero_testimonio: viviendaForm.numero_testimonio || rel.numero_testimonio,
+      superficie_testimonio:
+        viviendaForm.superficie_testimonio ?? rel.superficie_testimonio,
+      patron_asentamiento: viviendaForm.patron_asentamiento || rel.patron_asentamiento,
+      colindancia_norte: viviendaForm.colindancia_norte || rel.colindancia_norte,
+      colindancia_sur: viviendaForm.colindancia_sur || rel.colindancia_sur,
+      colindancia_este: viviendaForm.colindancia_este || rel.colindancia_este,
+      colindancia_oeste: viviendaForm.colindancia_oeste || rel.colindancia_oeste,
+    };
+    const propietario: Propietario | null =
+      propietarioForm.id_propietario !== undefined ||
+      propietarioForm.nombre_completo.trim().length > 0
+        ? {
+            id_propietario:
+              propietarioForm.id_propietario ?? rel.propietarios?.id_propietario ?? 0,
+            nombre_completo: propietarioForm.nombre_completo,
+            documento_identidad: propietarioForm.documento_identidad,
+            telefono: propietarioForm.telefono,
+            email: propietarioForm.email,
+          }
+        : rel.propietarios;
 
-        // Helper: dibuja una tabla y devuelve la posición Y siguiente.
-        const drawTable = (
-          head: (string | number)[][],
-          body: (string | number)[][],
-          startY: number,
-        ): number => {
-          autoTable(doc, { head, body, startY });
-          const last = (doc as unknown as { lastAutoTable?: { finalY?: number } }).lastAutoTable;
-          return last?.finalY ?? startY + 10;
-        };
-
-        doc.setFontSize(16);
-        doc.text('Ficha Catastral — Gobierno Autónomo Municipal de Pocoata', 14, 20, {
-          align: 'center',
-        });
-
-        // Propietario
-        doc.setFontSize(12);
-        doc.text('Propietario', 14, 35);
-        let y = drawTable(
-          [['Campo', 'Valor']],
-          [
-            ['Nombre completo', rel.propietarios?.nombre_completo ?? '—'],
-            ['Documento', rel.propietarios?.documento_identidad ?? '—'],
-            ['Teléfono', rel.propietarios?.telefono ?? '—'],
-            ['Email', rel.propietarios?.email ?? '—'],
-          ],
-          42,
-        );
-        y += 5;
-
-        // Vivienda y Avalúo
-        doc.setFontSize(12);
-        doc.text('Vivienda y Avalúo', 14, y);
-        const totalEstimado =
-          rel.metros_terreno * rel.valor_m2_terreno + rel.valor_m2_construido;
-        y = drawTable(
-          [['Dato', 'Valor']],
-          [
-            ['Dirección', rel.direccion],
-            ['Tipo propiedad', rel.tipo_propiedad],
-            ['Metros terreno', String(rel.metros_terreno)],
-            ['Valor m² terreno', String(rel.valor_m2_terreno)],
-            ['Valor m² construido', String(rel.valor_m2_construido)],
-            ['Total estimado', totalEstimado.toFixed(2)],
-          ],
-          y,
-        );
-        y += 5;
-
-        // Ambientes
-        doc.setFontSize(12);
-        doc.text('Ambientes', 14, y);
-        y = drawTable(
-          [['Nombre', 'Nivel piso', '¿Construido?', 'Dimensiones', 'm²']],
-          rel.ambientes.map((ambiente) => [
-            ambiente.nombre_ambiente,
-            String(ambiente.nivel_piso),
-            ambiente.es_construido ? 'Sí' : 'No',
-            `${ambiente.largo} × ${ambiente.ancho}`,
-            String(ambiente.metros_cuadrados),
-          ]),
-          y,
-        );
-        y += 5;
-
-        // Croquis vectorial del polígono seleccionado
-        const svg = this.construirSvgCroquis(selected.feature);
-        if (svg) {
-          doc.addSvgAsImage(svg, 14, y, 180, 100, 'croquis');
-        }
-
-        // Datos técnicos del CAD
-        const handle =
-          selected.feature.properties['EntityHandle'] ?? selected.feature.properties['_id'] ?? '—';
-        const centroWgs84 = featureCenter(selected.feature);
-        doc.setFontSize(10);
-        doc.text('Datos técnicos del CAD', 14, y + 115);
-        doc.text(`EntityHandle: ${handle}`, 14, y + 120);
-        if (centroWgs84) {
-          doc.text(`Centro WGS84: ${centroWgs84[0]}, ${centroWgs84[1]}`, 14, y + 125);
-        }
-
-        doc.save('Ficha Catastral Pocoata.pdf');
-      });
-    }).catch(() => undefined);
-  }
-
-  private construirSvgCroquis(feature: CatastroFeature): string | null {
-    const geom = feature.geometry;
-    if (!geom || geom.type !== 'Polygon' || !geom.coordinates) {
-      return null;
-    }
-    const coords = geom.coordinates as unknown as number[][][];
-    const ring = coords[0];
-    if (!Array.isArray(ring) || ring.length < 4) {
-      return null;
-    }
-    const points = ring.map((coord) => coord.join(',')).join(' ');
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="100"><polygon points="${points}" fill="rgba(37,99,235,0.3)" stroke="#2563eb" stroke-width="1" /></svg>`;
+    void this.fichaPdfService
+      .generar({
+        vivienda,
+        propietario,
+        ambientes: rel.ambientes,
+        feature: selected.feature,
+        centroWgs84: this.centro(),
+        fechaEmision: new Date(),
+      })
+      .catch(() => undefined);
   }
 }
