@@ -222,7 +222,9 @@ export class PortalCiudadanoComponent {
   }
 
   private async inicializarMapa(): Promise<void> {
-    const L = await import('leaflet');
+    // Normaliza el import dinámico (namespace/default) para evitar fallos en prod.
+    const leafletModule = await import('leaflet');
+    const L = ((leafletModule as any).default ?? leafletModule) as typeof import('leaflet');
     const contenedor = this.mapaContainer();
     if (this.destruido || !contenedor) {
       return;

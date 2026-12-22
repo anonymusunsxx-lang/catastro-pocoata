@@ -102,7 +102,10 @@ export class MapComponent {
     });
 
     afterNextRender(async () => {
-      const L = await import('leaflet');
+      // En producción (esbuild) el import dinámico puede exponer Leaflet como
+      // namespace o como default; se normaliza para evitar "canvas is not a function".
+      const leafletModule = await import('leaflet');
+      const L = ((leafletModule as any).default ?? leafletModule) as typeof import('leaflet');
       if (this.destroyed) {
         return;
       }
