@@ -40,7 +40,7 @@ function numeroCertificado(vivienda: Vivienda, fechaEmision: Date): string {
     return guardado;
   }
   const base = vivienda.id_vivienda > 0 ? vivienda.id_vivienda : 1;
-  return `NÂº ${String(base).padStart(4, '0')}/${fechaEmision.getFullYear()}`;
+  return `Nº ${String(base).padStart(4, '0')}/${fechaEmision.getFullYear()}`;
 }
 
 function obtenerAnilloExterior(feature: CatastroFeature): readonly Punto[] | null {
@@ -141,7 +141,7 @@ export class FichaCatastralPdfService {
       doc.text(titulo, margen, y);
     };
 
-    // ---- QR de verificaciÃ³n (esquina superior derecha) ----
+    // ---- QR de verificación (esquina superior derecha) ----
     const codigoParaQr = certificado.trim();
     const baseUrl =
       typeof window !== 'undefined' && window.location?.origin
@@ -168,11 +168,11 @@ export class FichaCatastralPdfService {
     doc.setFont('helvetica', 'bold');
     doc.setTextColor(15, 23, 42);
     doc.setFontSize(14);
-    doc.text('GOBIERNO AUTÃ“NOMO MUNICIPAL DE POCOATA', pageWidth / 2, y + 4, {
+    doc.text('GOBIERNO AUTÓNOMO MUNICIPAL DE POCOATA', pageWidth / 2, y + 4, {
       align: 'center',
     });
     doc.setFontSize(12);
-    doc.text('CERTIFICADO DE REGISTRO Y AVALÃšO CATASTRAL', pageWidth / 2, y + 11, {
+    doc.text('CERTIFICADO DE REGISTRO Y AVALÚO CATASTRAL', pageWidth / 2, y + 11, {
       align: 'center',
     });
 
@@ -185,12 +185,12 @@ export class FichaCatastralPdfService {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
     doc.setTextColor(51, 65, 85);
-    doc.text(`NÃºmero de Certificado: ${certificado}`, margen, y);
-    doc.text(`Fecha de emisiÃ³n: ${formatoFecha(fechaEmision)}`, pageWidth - margen, y, {
+    doc.text(`Número de Certificado: ${certificado}`, margen, y);
+    doc.text(`Fecha de emisión: ${formatoFecha(fechaEmision)}`, pageWidth - margen, y, {
       align: 'right',
     });
     y += 5;
-    doc.text(`CÃ³digo Catastral: ${texto(vivienda.codigo_catastral)}`, margen, y);
+    doc.text(`Código Catastral: ${texto(vivienda.codigo_catastral)}`, margen, y);
     const handle =
       feature.properties['EntityHandle'] ?? feature.properties['_id'] ?? '-';
     doc.text(`EntityHandle: ${handle}`, pageWidth - margen, y, { align: 'right' });
@@ -208,10 +208,10 @@ export class FichaCatastralPdfService {
       [
         ['Nombre completo', texto(propietario?.nombre_completo)],
         ['Documento de Identidad', texto(propietario?.documento_identidad)],
-        ['TelÃ©fono', texto(propietario?.telefono)],
-        ['Correo electrÃ³nico', texto(propietario?.email)],
-        ['NÂº MatrÃ­cula de Propiedad / DD.RR.', texto(vivienda.matricula_propiedad)],
-        ['NÂº de Testimonio', texto(vivienda.numero_testimonio)],
+        ['Teléfono', texto(propietario?.telefono)],
+        ['Correo electrónico', texto(propietario?.email)],
+        ['Nº Matrícula de Propiedad / DD.RR.', texto(vivienda.matricula_propiedad)],
+        ['Nº de Testimonio', texto(vivienda.numero_testimonio)],
       ],
       y + 6,
     );
@@ -223,24 +223,24 @@ export class FichaCatastralPdfService {
     const totalTerreno = vivienda.metros_terreno * vivienda.valor_m2_terreno;
     const avaluoTotal = totalTerreno + totalM2Construidos * vivienda.valor_m2_construido;
 
-    // ---- 2. Datos TÃ©cnicos, Superficies y Uso de Suelo ----
-    tituloSeccion('2. Datos TÃ©cnicos, Superficies y Uso de Suelo');
+    // ---- 2. Datos Técnicos, Superficies y Uso de Suelo ----
+    tituloSeccion('2. Datos Técnicos, Superficies y Uso de Suelo');
     y = drawTable(
       [['Dato', 'Valor']],
       [
-        ['DirecciÃ³n', texto(vivienda.direccion)],
+        ['Dirección', texto(vivienda.direccion)],
         ['Tipo de propiedad', texto(vivienda.tipo_propiedad)],
-        ['Uso de suelo / PatrÃ³n de asentamiento', texto(vivienda.patron_asentamiento)],
+        ['Uso de suelo / Patrón de asentamiento', texto(vivienda.patron_asentamiento)],
         [
           'Coordenadas georreferenciadas (WGS84)',
           centro ? `${centro[0].toFixed(7)}, ${centro[1].toFixed(7)}` : '-',
         ],
         [
-          'Superficie segÃºn Testimonio (mÂ²)',
-          vivienda.superficie_testimonio === null ? '-' : `${numero(vivienda.superficie_testimonio)} mÂ²`,
+          'Superficie según Testimonio (m²)',
+          vivienda.superficie_testimonio === null ? '-' : `${numero(vivienda.superficie_testimonio)} m²`,
         ],
-        ['Superficie de Terreno segÃºn Relevamiento (mÂ²)', `${numero(vivienda.metros_terreno)} mÂ²`],
-        ['Superficie Construida (mÂ²)', `${numero(totalM2Construidos)} mÂ²`],
+        ['Superficie de Terreno según Relevamiento (m²)', `${numero(vivienda.metros_terreno)} m²`],
+        ['Superficie Construida (m²)', `${numero(totalM2Construidos)} m²`],
       ],
       y + 6,
     );
@@ -260,20 +260,20 @@ export class FichaCatastralPdfService {
     );
     y += 6;
 
-    // ---- 4. AvalÃºo Catastral y Ambientes ----
-    tituloSeccion('4. AvalÃºo Catastral y Ambientes');
+    // ---- 4. Avalúo Catastral y Ambientes ----
+    tituloSeccion('4. Avalúo Catastral y Ambientes');
     const construidos = ambientes.filter((ambiente) => ambiente.es_construido);
     const ambienteBody: (string | number)[][] =
       construidos.length > 0
         ? construidos.map((ambiente) => [
             ambiente.nombre_ambiente,
             String(ambiente.nivel_piso),
-            `${ambiente.largo} Ã— ${ambiente.ancho}`,
+            `${ambiente.largo} × ${ambiente.ancho}`,
             numero(ambiente.metros_cuadrados),
           ])
         : [['Sin ambientes construidos registrados', '-', '-', '-']];
     y = drawTable(
-      [['Ambiente', 'Nivel piso', 'Dimensiones (m)', 'Superficie (mÂ²)']],
+      [['Ambiente', 'Nivel piso', 'Dimensiones (m)', 'Superficie (m²)']],
       ambienteBody,
       y + 6,
     );
@@ -285,20 +285,20 @@ export class FichaCatastralPdfService {
     y = drawTable(
       [['Concepto', 'Valor']],
       [
-        ['Valor mÂ² terreno (Bs.)', numero(vivienda.valor_m2_terreno)],
-        ['Valor mÂ² construido (Bs.)', numero(vivienda.valor_m2_construido)],
-        ['Superficie construida (mÂ²)', numero(totalM2Construidos)],
+        ['Valor m² terreno (Bs.)', numero(vivienda.valor_m2_terreno)],
+        ['Valor m² construido (Bs.)', numero(vivienda.valor_m2_construido)],
+        ['Superficie construida (m²)', numero(totalM2Construidos)],
         ['Valor total del terreno (Bs.)', numero(totalTerreno)],
-        ['AvalÃºo Total Estimado (Bs.)', numero(avaluoTotal)],
+        ['Avalúo Total Estimado (Bs.)', numero(avaluoTotal)],
       ],
       y + 6,
     );
     y += 8;
 
-    // ---- 5. GraficaciÃ³n del Predio y Norte MagnÃ©tico ----
+    // ---- 5. Graficación del Predio y Norte Magnético ----
     const cajaAlto = 82;
     ensureSpace(cajaAlto + 22);
-    tituloSeccion('5. GraficaciÃ³n del Predio y Norte MagnÃ©tico');
+    tituloSeccion('5. Graficación del Predio y Norte Magnético');
     const cajaY = y + 6;
     const cajaX = margen;
     const cajaAncho = anchoUtil;
@@ -385,7 +385,7 @@ export class FichaCatastralPdfService {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(7);
         doc.setTextColor(51, 65, 85);
-        doc.text('Escala grÃ¡fica aprox.', escalaX, escalaY - 2.5);
+        doc.text('Escala gráfica aprox.', escalaX, escalaY - 2.5);
         doc.setFillColor(15, 23, 42);
         doc.setDrawColor(15, 23, 42);
         doc.rect(escalaX, escalaY, tramoMm / 2, 1.4, 'F');
@@ -398,7 +398,7 @@ export class FichaCatastralPdfService {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(10);
       doc.setTextColor(100, 116, 139);
-      doc.text('Sin geometrÃ­a poligonal disponible para graficar', cajaX + cajaAncho / 2, cajaY + cajaAlto / 2, { align: 'center' });
+      doc.text('Sin geometría poligonal disponible para graficar', cajaX + cajaAncho / 2, cajaY + cajaAlto / 2, { align: 'center' });
     }
 
     y = cajaAbajo + 6;
@@ -406,7 +406,7 @@ export class FichaCatastralPdfService {
     doc.setFontSize(8);
     doc.setTextColor(100, 116, 139);
     const caption = centro
-      ? `Predio seleccionado Â· Centro WGS84: ${centro[0].toFixed(7)}, ${centro[1].toFixed(7)}`
+      ? `Predio seleccionado · Centro WGS84: ${centro[0].toFixed(7)}, ${centro[1].toFixed(7)}`
       : 'Predio seleccionado';
     doc.text(caption, margen, y);
     y += 10;
@@ -423,8 +423,8 @@ export class FichaCatastralPdfService {
     doc.line(centroX - 35, lineaFirmaY, centroX + 35, lineaFirmaY);
     doc.text('Firma y Sello', centroX, lineaFirmaY + 6, { align: 'center' });
     doc.setFontSize(9);
-    doc.text('Responsable de EmisiÃ³n del Certificado', centroX, lineaFirmaY + 11, { align: 'center' });
-    doc.text('Gobierno AutÃ³nomo Municipal de Pocoata', centroX, lineaFirmaY + 16, { align: 'center' });
+    doc.text('Responsable de Emisión del Certificado', centroX, lineaFirmaY + 11, { align: 'center' });
+    doc.text('Gobierno Autónomo Municipal de Pocoata', centroX, lineaFirmaY + 16, { align: 'center' });
 
     const nombreArchivo = `Certificado-Catastral-${certificado.replace(/[^A-Za-z0-9_-]+/g, '-')}.pdf`;
     doc.save(nombreArchivo);

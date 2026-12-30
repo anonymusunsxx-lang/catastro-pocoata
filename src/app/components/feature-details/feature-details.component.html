@@ -67,11 +67,11 @@
       } @else {
       <div class="flex flex-col gap-3">
         @if (loadingRelacion()) {
-          <p class="rounded-lg bg-gray-50 p-3 text-xs text-gray-600">Cargando relaciÃ³nâ€¦</p>
+          <p class="rounded-lg bg-gray-50 p-3 text-xs text-gray-600">Cargando relación…</p>
         } @else if (errorRelacion()) {
           <p class="rounded-lg bg-red-50 p-3 text-xs text-red-700">{{ errorRelacion() }}</p>
         } @else {
-          <!-- 1. Propietario y DocumentaciÃ³n Legal -->
+          <!-- 1. Propietario y Documentación Legal -->
           <section class="overflow-hidden rounded-lg border border-gray-200">
             <button
               type="button"
@@ -79,8 +79,19 @@
               [attr.aria-expanded]="seccionAbierta('propietario')"
               class="flex w-full items-center justify-between bg-gray-50 px-3 py-2.5 text-left text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-100"
             >
-              <span>1. Propietario y DocumentaciÃ³n Legal</span>
-              <span aria-hidden="true">{{ seccionAbierta('propietario') ? 'â–¾' : 'â–¸' }}</span>
+              <span>1. Propietario y Documentación Legal</span>
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="h-4 w-4 shrink-0 text-gray-500 transition-transform"
+                [class.rotate-180]="seccionAbierta('propietario')"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+              </svg>
             </button>
             @if (seccionAbierta('propietario')) {
               <div class="flex flex-col gap-2 p-3">
@@ -120,7 +131,7 @@
                 <div class="grid grid-cols-2 gap-2">
                   <div>
                     <label class="mb-1 block text-xs font-medium text-gray-500" for="propietario-documento">
-                      Documento de identidad (C.I./NIT)
+                      C.I. / NIT
                     </label>
                     <input
                       id="propietario-documento"
@@ -133,7 +144,7 @@
                   </div>
                   <div>
                     <label class="mb-1 block text-xs font-medium text-gray-500" for="propietario-telefono">
-                      TelÃ©fono
+                      Teléfono
                     </label>
                     <input
                       id="propietario-telefono"
@@ -141,14 +152,14 @@
                       class="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
                       [value]="formPropietario().telefono"
                       (input)="actualizarPropietario({ telefono: $event.target.value })"
-                      placeholder="TelÃ©fono"
+                      placeholder="Teléfono"
                     />
                   </div>
                 </div>
 
                 <div>
                   <label class="mb-1 block text-xs font-medium text-gray-500" for="propietario-email">
-                    Correo electrÃ³nico
+                    Correo electrónico
                   </label>
                   <input
                     id="propietario-email"
@@ -163,7 +174,7 @@
                 <div class="grid grid-cols-2 gap-2">
                   <div>
                     <label class="mb-1 block text-xs font-medium text-gray-500" for="vivienda-matricula">
-                      NÂ° MatrÃ­cula DD.RR.
+                      N° Matrícula DD.RR.
                     </label>
                     <input
                       id="vivienda-matricula"
@@ -171,12 +182,12 @@
                       class="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
                       [value]="formVivienda().matricula_propiedad"
                       (input)="actualizarVivienda({ matricula_propiedad: $event.target.value })"
-                      placeholder="NÂ° MatrÃ­cula de Propiedad / DD.RR."
+                      placeholder="N° Matrícula de Propiedad / DD.RR."
                     />
                   </div>
                   <div>
                     <label class="mb-1 block text-xs font-medium text-gray-500" for="vivienda-testimonio">
-                      NÂ° de Testimonio
+                      N° de Testimonio
                     </label>
                     <input
                       id="vivienda-testimonio"
@@ -184,7 +195,7 @@
                       class="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
                       [value]="formVivienda().numero_testimonio"
                       (input)="actualizarVivienda({ numero_testimonio: $event.target.value })"
-                      placeholder="NÂ° de Testimonio"
+                      placeholder="N° de Testimonio"
                     />
                   </div>
                 </div>
@@ -192,7 +203,7 @@
             }
           </section>
 
-          <!-- 2. Datos del Predio y AvalÃºo -->
+          <!-- 2. Datos del Predio y Avalúo -->
           <section class="overflow-hidden rounded-lg border border-gray-200">
             <button
               type="button"
@@ -200,14 +211,25 @@
               [attr.aria-expanded]="seccionAbierta('predio')"
               class="flex w-full items-center justify-between bg-gray-50 px-3 py-2.5 text-left text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-100"
             >
-              <span>2. Datos del Predio y AvalÃºo</span>
-              <span aria-hidden="true">{{ seccionAbierta('predio') ? 'â–¾' : 'â–¸' }}</span>
+              <span>2. Datos del Predio y Avalúo</span>
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="h-4 w-4 shrink-0 text-gray-500 transition-transform"
+                [class.rotate-180]="seccionAbierta('predio')"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+              </svg>
             </button>
             @if (seccionAbierta('predio')) {
               <div class="flex flex-col gap-2 p-3">
                 <div>
                   <label class="mb-1 block text-xs font-medium text-gray-500" for="vivienda-numero-certificado">
-                    NÃºmero de certificado
+                    Número de certificado
                   </label>
                   <input
                     id="vivienda-numero-certificado"
@@ -215,17 +237,17 @@
                     class="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
                     [value]="formVivienda().numero_certificado"
                     (input)="actualizarVivienda({ numero_certificado: $event.target.value })"
-                    placeholder="NÂ° 0001/2026"
+                    placeholder="N° 0001/2026"
                   />
                   <p class="mt-1 text-[11px] text-gray-400">
-                    Se genera automÃ¡ticamente, pero puedes editarlo.
+                    Se genera automáticamente, pero puedes editarlo.
                   </p>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2">
                   <div>
                     <label class="mb-1 block text-xs font-medium text-gray-500" for="vivienda-codigo-catastral">
-                      CÃ³digo Catastral
+                      Código Catastral
                     </label>
                     <input
                       id="vivienda-codigo-catastral"
@@ -233,7 +255,7 @@
                       class="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
                       [value]="formVivienda().codigo_catastral"
                       (input)="actualizarVivienda({ codigo_catastral: $event.target.value })"
-                      placeholder="CÃ³digo Catastral"
+                      placeholder="Código Catastral"
                     />
                   </div>
                   <div>
@@ -255,7 +277,7 @@
 
                 <div>
                   <label class="mb-1 block text-xs font-medium text-gray-500" for="vivienda-direccion">
-                    DirecciÃ³n
+                    Dirección
                   </label>
                   <input
                     id="vivienda-direccion"
@@ -263,13 +285,13 @@
                     class="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
                     [value]="formVivienda().direccion"
                     (input)="actualizarVivienda({ direccion: $event.target.value })"
-                    placeholder="DirecciÃ³n"
+                    placeholder="Dirección"
                   />
                 </div>
 
                 <div>
                   <label class="mb-1 block text-xs font-medium text-gray-500" for="vivienda-patron">
-                    Uso de suelo y patrÃ³n de asentamiento
+                    Uso de suelo y patrón de asentamiento
                   </label>
                   <input
                     id="vivienda-patron"
@@ -277,14 +299,14 @@
                     class="w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm"
                     [value]="formVivienda().patron_asentamiento"
                     (input)="actualizarVivienda({ patron_asentamiento: $event.target.value })"
-                    placeholder="Uso de suelo y patrÃ³n de asentamiento"
+                    placeholder="Uso de suelo y patrón de asentamiento"
                   />
                 </div>
 
                 <div class="grid grid-cols-2 gap-2">
                   <div>
                     <label class="mb-1 block text-xs font-medium text-gray-500" for="vivienda-superficie-testimonio">
-                      Superficie segÃºn Testimonio (mÂ²)
+                      Superficie según Testimonio (m²)
                     </label>
                     <input
                       id="vivienda-superficie-testimonio"
@@ -297,7 +319,7 @@
                   </div>
                   <div>
                     <label class="mb-1 block text-xs font-medium text-gray-500" for="vivienda-metros">
-                      Superficie Relevamiento (mÂ²)
+                      Superficie Relevamiento (m²)
                     </label>
                     <input
                       id="vivienda-metros"
@@ -307,14 +329,14 @@
                       [value]="formVivienda().metros_terreno"
                       placeholder="0"
                     />
-                    <p class="mt-1 text-[11px] text-gray-400">Calculada automÃ¡ticamente desde la geometrÃ­a.</p>
+                    <p class="mt-1 text-[11px] text-gray-400">Calculada automáticamente desde la geometría.</p>
                   </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2">
                   <div>
                     <label class="mb-1 block text-xs font-medium text-gray-500" for="vivienda-valor-terreno">
-                      Valor mÂ² Terreno (Bs.)
+                      Valor m² Terreno (Bs.)
                     </label>
                     <input
                       id="vivienda-valor-terreno"
@@ -328,7 +350,7 @@
                   @if (!esLoteBaldio()) {
                     <div>
                       <label class="mb-1 block text-xs font-medium text-gray-500" for="vivienda-valor-construido">
-                        Valor mÂ² Construido (Bs.)
+                        Valor m² Construido (Bs.)
                       </label>
                       <input
                         id="vivienda-valor-construido"
@@ -348,7 +370,7 @@
                     <strong>{{ resumenVivienda().totalTerreno | number: '1.2-2' }} Bs.</strong>
                   </p>
                   <p class="mt-1">
-                    AvalÃºo Total Estimado:
+                    Avalúo Total Estimado:
                     <strong class="text-sm text-blue-800">
                       {{ resumenVivienda().avaluoTotal | number: '1.2-2' }} Bs.
                     </strong>
@@ -367,7 +389,18 @@
               class="flex w-full items-center justify-between bg-gray-50 px-3 py-2.5 text-left text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-100"
             >
               <span>3. Deslindes y Colindancias</span>
-              <span aria-hidden="true">{{ seccionAbierta('colindancias') ? 'â–¾' : 'â–¸' }}</span>
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="h-4 w-4 shrink-0 text-gray-500 transition-transform"
+                [class.rotate-180]="seccionAbierta('colindancias')"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+              </svg>
             </button>
             @if (seccionAbierta('colindancias')) {
               <div class="grid grid-cols-2 gap-2 p-3">
@@ -427,7 +460,7 @@
             }
           </section>
 
-          <!-- 4. Ambientes Construidos (DinÃ¡mico). Oculta en Lote BaldÃ­o. -->
+          <!-- 4. Ambientes Construidos (Dinámico). Oculta en Lote Baldío. -->
           @if (!esLoteBaldio()) {
             <section class="overflow-hidden rounded-lg border border-gray-200">
               <button
@@ -437,7 +470,18 @@
                 class="flex w-full items-center justify-between bg-gray-50 px-3 py-2.5 text-left text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-100"
               >
                 <span>4. Ambientes Construidos ({{ ambientesConstruidos().length }})</span>
-                <span aria-hidden="true">{{ seccionAbierta('ambientes') ? 'â–¾' : 'â–¸' }}</span>
+                <svg
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  class="h-4 w-4 shrink-0 text-gray-500 transition-transform"
+                  [class.rotate-180]="seccionAbierta('ambientes')"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                </svg>
               </button>
               @if (seccionAbierta('ambientes')) {
                 <div class="flex flex-col gap-2 p-3">
@@ -457,12 +501,12 @@
                             <span class="min-w-0">
                               <span class="font-medium text-gray-800">{{ ambiente.nombre_ambiente }}</span>
                               <span class="text-gray-500">
-                                (piso {{ ambiente.nivel_piso }}) Â· {{ ambiente.largo }} Ã— {{ ambiente.ancho }} m
+                                (piso {{ ambiente.nivel_piso }}) · {{ ambiente.largo }} × {{ ambiente.ancho }} m
                               </span>
                             </span>
                             <span class="flex shrink-0 items-center gap-2">
                               <span class="rounded bg-blue-50 px-1.5 py-0.5 font-medium text-blue-700">
-                                {{ ambiente.metros_cuadrados | number: '1.2-2' }} mÂ²
+                                {{ ambiente.metros_cuadrados | number: '1.2-2' }} m²
                               </span>
                               <button
                                 type="button"
@@ -470,7 +514,7 @@
                                 (click)="eliminarAmbiente(ambiente.id_ambiente)"
                                 [attr.aria-label]="'Eliminar ' + ambiente.nombre_ambiente"
                               >
-                                Ã—
+                                ×
                               </button>
                             </span>
                           </li>
@@ -536,7 +580,7 @@
                       <div class="flex items-center justify-between gap-2">
                         <p class="text-xs text-gray-600">
                           Superficie:
-                          <strong class="text-blue-700">{{ areaNuevaAmbiente() | number: '1.2-2' }} mÂ²</strong>
+                          <strong class="text-blue-700">{{ areaNuevaAmbiente() | number: '1.2-2' }} m²</strong>
                         </p>
                         <button
                           type="button"
@@ -566,11 +610,11 @@
     }
   </div>
 
-  <!-- Barra de acciones fija: avalÃºo en vivo + botones siempre visibles. -->
+  <!-- Barra de acciones fija: avalúo en vivo + botones siempre visibles. -->
   @if (selected() && pestanaActiva() === 'ficha') {
     <footer class="sticky bottom-0 border-t border-gray-200 bg-white px-4 py-3 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
       <p class="mb-2 flex items-baseline justify-between text-xs text-gray-600">
-        <span>AvalÃºo Total Estimado</span>
+        <span>Avalúo Total Estimado</span>
         <strong class="text-sm text-blue-800">
           {{ resumenVivienda().avaluoTotal | number: '1.2-2' }} Bs.
         </strong>

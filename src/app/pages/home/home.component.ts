@@ -1,4 +1,4 @@
-﻿import { Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { AuthComponent } from '../../components/auth/auth.component';
 import { FeatureDetailsComponent } from '../../components/feature-details/feature-details.component';
 import { MapComponent } from '../../components/map/map.component';

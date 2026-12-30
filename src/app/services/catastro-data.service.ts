@@ -91,7 +91,7 @@ export class CatastroDataService {
       this.searchIndexPromise = fetch(`${DATA_ROOT}/search-index.json`)
         .then((response) => {
           if (!response.ok) {
-            throw new Error(`No se pudo cargar el Ã­ndice de bÃºsqueda (${response.status}).`);
+            throw new Error(`No se pudo cargar el índice de búsqueda (${response.status}).`);
           }
           return response.json() as Promise<CatastroSearchIndex>;
         })

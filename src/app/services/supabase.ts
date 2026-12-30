@@ -1,5 +1,5 @@
-﻿import { Injectable } from '@angular/core';
-import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { Injectable } from '@angular/core';
+import { createClient, type Session, type SupabaseClient } from '@supabase/supabase-js';
 import { environment } from '../../environments/environment';
 import type {
   CertificadoVerificacion,
@@ -16,8 +16,28 @@ export class SupabaseService {
   private supabase: SupabaseClient;
 
   constructor() {
-    // Inicializa el cliente local de Supabase
-    this.supabase = createClient(environment.supabaseUrl, environment.supabaseKey);
+    // Persiste la sesión en localStorage para que sobreviva a F5 / recargas.
+    // En SSR/prerender no existe `window`, por lo que se omite el storage.
+    const storage = typeof window !== 'undefined' ? window.localStorage : undefined;
+    this.supabase = createClient(environment.supabaseUrl, environment.supabaseKey, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+        storage,
+      },
+    });
+  }
+
+  /** Cliente crudo, expuesto para el AuthGuard y la sincronización de sesión. */
+  get client(): SupabaseClient {
+    return this.supabase;
+  }
+
+  /** Recupera la sesión persistida por Supabase (útil tras recargar la página). */
+  async getSession(): Promise<Session | null> {
+    const { data, error } = await this.supabase.auth.getSession();
+    return error ? null : data.session;
   }
 
   // Ejemplo: Obtener todos los registros de una tabla, opcionalmente filtrados.
