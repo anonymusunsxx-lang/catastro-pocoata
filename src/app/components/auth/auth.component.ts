@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
 export interface CredencialesAuth {
@@ -19,6 +19,7 @@ export class AuthComponent {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   readonly form = this.fb.group({
     usuario: ['', [Validators.required, Validators.email]],
@@ -27,25 +28,47 @@ export class AuthComponent {
 
   // Oculta la contraseña por defecto; el botón de ojo la alterna.
   readonly ocultarContrasena = signal(true);
+  readonly submitting = signal(false);
+  readonly errorAcceso = signal<string | null>(null);
+
+  constructor() {
+    // Si ya existe una sesión válida al recargar /login, regresa al visor.
+    void this.authService.restoreSession().then((autenticado) => {
+      if (autenticado && this.router.url.startsWith('/login')) {
+        void this.router.navigateByUrl('/');
+      }
+    });
+  }
 
   alternarVisibilidadContrasena(): void {
     this.ocultarContrasena.update((oculto) => !oculto);
   }
 
-  onSubmit(): void {
+  async onSubmit(): Promise<void> {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
 
-    const credenciales: CredencialesAuth = this.form.getRawValue();
-    console.log('Credenciales de acceso:', credenciales);
-    this.authService.login();
+    this.errorAcceso.set(null);
+    this.submitting.set(true);
+    try {
+      const credenciales: CredencialesAuth = this.form.getRawValue();
+      await this.authService.login(credenciales.usuario, credenciales.password);
 
-    // Al entrar por /login, el signal ya habilita el SIT; navegamos a la raíz
-    // para mostrarlo (en el home embebido la navegación es un no-op).
-    if (this.router.url.startsWith('/login')) {
-      void this.router.navigateByUrl('/');
+      if (this.router.url.startsWith('/login')) {
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+        const destino = returnUrl?.startsWith('/') && !returnUrl.startsWith('//') ? returnUrl : '/';
+        await this.router.navigateByUrl(destino);
+      }
+    } catch (error) {
+      this.errorAcceso.set(
+        error instanceof Error
+          ? error.message
+          : 'No se pudo iniciar sesión. Verifica tus credenciales.',
+      );
+    } finally {
+      this.submitting.set(false);
     }
   }
 }

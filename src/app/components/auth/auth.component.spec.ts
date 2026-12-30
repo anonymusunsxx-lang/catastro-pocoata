@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ActivatedRoute, provideRouter } from '@angular/router';
 import { vi } from 'vitest';
 import { AuthService } from '../../services/auth.service';
 import { AuthComponent } from './auth.component';
@@ -6,10 +7,18 @@ import { AuthComponent } from './auth.component';
 describe('AuthComponent', () => {
   let component: AuthComponent;
   let fixture: ComponentFixture<AuthComponent>;
+  let login: ReturnType<typeof vi.fn>;
 
   beforeEach(async () => {
+    login = vi.fn().mockResolvedValue({ id: 'user-1' });
+
     await TestBed.configureTestingModule({
       imports: [AuthComponent],
+      providers: [
+        provideRouter([]),
+        { provide: ActivatedRoute, useValue: { snapshot: { queryParamMap: new Map() } } },
+        { provide: AuthService, useValue: { login, restoreSession: () => Promise.resolve(false) } },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AuthComponent);
@@ -27,27 +36,25 @@ describe('AuthComponent', () => {
     expect(component.form.invalid).toBe(true);
   });
 
-  it('no imprime credenciales si el formulario es inválido', () => {
-    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+  it('no llama a login si el formulario es inválido', async () => {
+    await component.onSubmit();
 
-    component.onSubmit();
-
-    expect(log).not.toHaveBeenCalled();
-    expect(TestBed.inject(AuthService).isLoggedIn()).toBe(false);
-    log.mockRestore();
+    expect(login).not.toHaveBeenCalled();
   });
 
-  it('imprime credenciales al enviar un formulario válido', () => {
-    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
-
+  it('llama a login con correo y contraseña cuando el formulario es válido', async () => {
     component.form.setValue({ usuario: 'ana@example.com', password: 'secreta' });
-    component.onSubmit();
+    await component.onSubmit();
 
-    expect(log).toHaveBeenCalledWith('Credenciales de acceso:', {
-      usuario: 'ana@example.com',
-      password: 'secreta',
-    });
-    expect(TestBed.inject(AuthService).isLoggedIn()).toBe(true);
-    log.mockRestore();
+    expect(login).toHaveBeenCalledWith('ana@example.com', 'secreta');
+    expect(component.errorAcceso()).toBeNull();
+  });
+
+  it('muestra el error devuelto por Supabase Auth', async () => {
+    login.mockRejectedValueOnce(new Error('Invalid login credentials'));
+    component.form.setValue({ usuario: 'ana@example.com', password: 'incorrecta' });
+    await component.onSubmit();
+
+    expect(component.errorAcceso()).toBe('Invalid login credentials');
   });
 });

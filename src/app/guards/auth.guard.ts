@@ -5,9 +5,8 @@ import { AuthService } from '../services/auth.service';
 import { SupabaseService } from '../services/supabase';
 
 /**
- * Espera a `supabase.auth.getSession()` antes de decidir si el usuario sigue
- * autenticado, evitando redirigir a /login por un flag local aún no restaurado
- * cuando se recarga la página (F5).
+ * Espera a `supabase.auth.getSession()` antes de decidir si la sesión sigue
+ * activa, evitando redirigir a /login por un estado aún no restaurado al recargar.
  */
 export const authGuard: CanActivateFn = async (_route, state) => {
   // En SSR/prerender no hay window.localStorage ni sesión de navegador.
@@ -19,10 +18,10 @@ export const authGuard: CanActivateFn = async (_route, state) => {
   const supabaseService = inject(SupabaseService);
   const router = inject(Router);
 
-  const { data, error } = await supabaseService.client.auth.getSession();
-  authService.syncSession(error ? null : data.session);
+  const { data } = await supabaseService.client.auth.getSession();
+  authService.syncSession(data.session);
 
-  return authService.isLoggedIn()
+  return data.session
     ? true
     : router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
 };

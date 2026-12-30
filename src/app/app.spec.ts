@@ -1,5 +1,7 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { vi } from 'vitest';
 import type { CatastroManifest } from './data/catastro.types';
 import { App } from './app';
 import { AuthService } from './services/auth.service';
@@ -31,10 +33,23 @@ const dataStub = {
 };
 
 describe('App', () => {
+  let restoreSession: ReturnType<typeof vi.fn>;
+
   beforeEach(async () => {
+    restoreSession = vi.fn().mockResolvedValue(false);
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [{ provide: CatastroDataService, useValue: dataStub }],
+      providers: [
+        provideRouter([]),
+        { provide: CatastroDataService, useValue: dataStub },
+        {
+          provide: AuthService,
+          useValue: {
+            isLoggedIn: signal(false).asReadonly(),
+            restoreSession,
+          },
+        },
+      ],
     }).compileComponents();
   });
 
@@ -44,42 +59,11 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('muestra el login cuando no hay sesión', async () => {
+  it('restaura la sesión al arrancar y renderiza el router-outlet', () => {
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('app-auth')).toBeTruthy();
-    expect(compiled.querySelector('app-sidebar')).toBeNull();
-    expect(compiled.querySelector('app-search-form')).toBeNull();
-  });
-
-  it('muestra el shell cuando hay sesión iniciada', async () => {
-    TestBed.inject(AuthService).login();
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('app-sidebar')).toBeTruthy();
-    expect(compiled.querySelector('app-search-form')).toBeTruthy();
-    expect(compiled.querySelector('app-map')).toBeTruthy();
-    expect(compiled.querySelector('app-feature-details')).toBeTruthy();
-    expect(compiled.querySelector('app-auth')).toBeNull();
-    expect(compiled.textContent).toContain('SIT - Sistema de Información Territorial');
-  });
-
-  it('vuelve al login al cerrar sesión', async () => {
-    const authService = TestBed.inject(AuthService);
-    authService.login();
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-
-    authService.logout();
     fixture.detectChanges();
-    await fixture.whenStable();
 
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('app-auth')).toBeTruthy();
-    expect(compiled.querySelector('app-sidebar')).toBeNull();
+    expect(restoreSession).toHaveBeenCalled();
+    expect((fixture.nativeElement as HTMLElement).querySelector('router-outlet')).toBeTruthy();
   });
 });

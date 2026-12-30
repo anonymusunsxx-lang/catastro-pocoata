@@ -9,7 +9,10 @@ import { AuthService } from './services/auth.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  // Inicializa AuthService al arrancar la app para registrar onAuthStateChange
-  // y restaurar la sesión en cualquier ruta.
+  // Registra onAuthStateChange y restaura la sesión al arrancar cualquier ruta.
   private readonly authService = inject(AuthService);
+
+  constructor() {
+    void this.authService.restoreSession();
+  }
 }
